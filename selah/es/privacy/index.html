@@ -114,6 +114,8 @@
 
     a:hover { border-color: var(--text); }
 
+    td a, li a { overflow-wrap: anywhere; }
+
     footer {
       border-top: 1px solid var(--border);
       padding-top: 32px;
@@ -301,7 +303,7 @@
     <div class="table-wrap">
     <table>
       <tr><th>Destinatario (contacto)</th><th>País</th><th>Información</th><th>Finalidad</th><th>Conservación</th><th>Momento y forma</th></tr>
-      <tr><td>Google LLC — Firebase Authentication (googlekrsupport@google.com)</td><td>Estados Unidos</td><td>Dirección de correo electrónico, identificador de usuario del proveedor de inicio de sesión, identificador de cuenta de Selah Cloud, hora de inicio de sesión, dirección IP de inicio de sesión</td><td>Inicio de sesión y verificación de identidad</td><td>Hasta que se elimine la cuenta (después de la eliminación, se borra de los sistemas operativos y de copia de seguridad en un plazo de 180 días). La dirección IP, unas semanas</td><td>Se envía por HTTPS al iniciar sesión</td></tr>
+      <tr><td>Google LLC — Firebase Authentication (googlekrsupport@google.com)</td><td>Estados Unidos</td><td>Dirección de correo electrónico, identificador de usuario del proveedor de inicio de sesión, identificador de cuenta de Selah Cloud, hora de inicio de sesión, dirección IP de inicio de sesión</td><td>Inicio de sesión y verificación de identidad</td><td>Hasta que se elimine la cuenta (después de la eliminación, se borra de los sistemas de producción y de copia de seguridad en un plazo de 180 días). La dirección IP, unas semanas</td><td>Se envía por HTTPS al iniciar sesión</td></tr>
       <tr><td>Google LLC — Firebase Cloud Messaging (igual)</td><td>Estados Unidos y otros países donde Google tiene centros de datos</td><td>Token de notificaciones, mensajes de aviso sin contenido</td><td>Avisar de cambios a otros dispositivos</td><td>Hasta que se elimine la cuenta (se borra en un plazo de 180 días después de eliminar el token)</td><td>Se envía por HTTPS al abrir la App y cuando otro dispositivo envía cambios</td></tr>
       <tr><td>Google LLC — Cloud Logging (igual)</td><td>Estados Unidos y otros países donde Google tiene centros de datos</td><td>Registros de acceso (hora de la solicitud, dirección IP, información del token de inicio de sesión de la cuenta que hizo la solicitud)</td><td>Respuesta a incidentes de seguridad, auditoría del acceso de administradores</td><td>Registros de solicitudes de usuarios, 30 días; registros de acceso de cuentas de administrador, 2 años</td><td>Se registra automáticamente al usar Selah Cloud</td></tr>
       <tr><td>Google LLC — Cloud Firestore · Cloud Functions (igual)</td><td>Se guarda en la República de Corea (Seúl). El soporte de operaciones y seguridad de Google puede acceder desde el extranjero</td><td>Notas, categorías, perfil, información del dispositivo, ID de cuenta de suscripción</td><td>Sincronización y copia de seguridad</td><td>Hasta que se elimine la cuenta</td><td>Se envía por HTTPS al guardar</td></tr>
@@ -351,7 +353,7 @@
       <tr><th>Caso</th><th>Qué ocurre</th></tr>
       <tr><td>Eliminar la cuenta (Configuración de la App → Eliminar cuenta y datos)</td><td>Se borran las notas de este dispositivo y, de inmediato al solicitarlo, se eliminan del servidor las notas, categorías, perfil, información de dispositivos, ID de cuenta de suscripción y cuenta de inicio de sesión. Las copias que queden en las copias de seguridad programadas se borran automáticamente en un plazo de 7 días</td></tr>
       <tr><td>Registros que se conservan tras la eliminación</td><td>Para que la misma cuenta no pueda recuperar las notas eliminadas, conservamos el identificador de cuenta de Selah Cloud, la hora de eliminación y el ID de cuenta de suscripción durante 7 días después de la eliminación y luego los borramos</td></tr>
-      <tr><td>Cuenta de inicio de sesión (Firebase Authentication)</td><td>Se borra al eliminar la cuenta. Google borra la información de las cuentas eliminadas de sus sistemas operativos y de copia de seguridad en un plazo de 180 días</td></tr>
+      <tr><td>Cuenta de inicio de sesión (Firebase Authentication)</td><td>Se borra al eliminar la cuenta. Google borra la información de las cuentas eliminadas de sus sistemas de producción y de copia de seguridad en un plazo de 180 días</td></tr>
       <tr><td>Cerrar sesión o cambiar el almacenamiento</td><td>Los datos del servidor no se eliminan. Las notas del dispositivo también se conservan</td></tr>
       <tr><td>Termina la suscripción</td><td>La sincronización de Selah Cloud se detiene y los datos del servidor se conservan. Si durante 2 años después de que termine tu suscripción no inicias sesión ni sincronizas con esa cuenta, te avisamos al correo electrónico de inicio de sesión al menos 30 días antes de la eliminación y después eliminamos las notas y la cuenta del servidor. Si vuelves a suscribirte o a iniciar sesión durante ese tiempo, no las eliminamos</td></tr>
       <tr><td>Eliminar notas o categorías</td><td>El contenido de las notas y los nombres de las categorías se vacían en el dispositivo al eliminarlos y en el servidor en la siguiente sincronización. Para comunicar la eliminación a tus otros dispositivos, las marcas de eliminación sin contenido (identificador de la nota o categoría, hora de eliminación, identificador del dispositivo) se conservan hasta que elimines la cuenta</td></tr>
@@ -422,7 +424,7 @@
     </ul>
 
     <h3>Datos sensibles</h3>
-    <p>Las notas de culto pueden revelar tu fe (ideas y creencias). Cuando activas Selah Cloud, Studio HEVV te pide, por separado de otros tratamientos y con una casilla de consentimiento aparte, tu consentimiento para guardar tus notas. En ese momento te informamos de la finalidad del tratamiento, los datos, el plazo de conservación, tu derecho a no dar tu consentimiento y que, si no lo das, no podrás usar Selah Cloud. Aunque no des tu consentimiento, puedes seguir usando las demás funciones de la App y las notas del dispositivo.</p>
+    <p>Las notas de culto pueden revelar tu fe (ideas y creencias). Cuando activas Selah Cloud, Studio HEVV te pide, por separado de otros tratamientos y con una casilla de consentimiento propia, un consentimiento específico para guardar tus notas. En ese momento te informamos de la finalidad del tratamiento, los datos, el plazo de conservación, tu derecho a no dar tu consentimiento y que, si no lo das, no podrás usar Selah Cloud. Aunque no des tu consentimiento, puedes seguir usando las demás funciones de la App y las notas del dispositivo.</p>
     <p>Selah Cloud no tiene ninguna función para hacer públicas las notas a otras personas. Las notas solo se descargan en tus propios dispositivos en los que iniciaste sesión con la misma cuenta.</p>
 
     <h3>El personal no mira tus notas</h3>

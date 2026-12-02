@@ -114,6 +114,8 @@
 
     a:hover { border-color: var(--text); }
 
+    td a, li a { overflow-wrap: anywhere; }
+
     footer {
       border-top: 1px solid var(--border);
       padding-top: 32px;
@@ -301,7 +303,7 @@
     <div class="table-wrap">
     <table>
       <tr><th>Destinatário (contato)</th><th>País</th><th>Informações</th><th>Finalidade</th><th>Retenção</th><th>Momento e forma</th></tr>
-      <tr><td>Google LLC — Firebase Authentication (googlekrsupport@google.com)</td><td>Estados Unidos</td><td>Endereço de e-mail, identificador de usuário do provedor de login, identificador da conta do Selah Cloud, horário de login, endereço IP de login</td><td>Login e verificação de identidade</td><td>Até a exclusão da conta (após a exclusão, apagado dos sistemas operacionais e de backup em até 180 dias). O endereço IP, por algumas semanas</td><td>Enviado por HTTPS ao fazer login</td></tr>
+      <tr><td>Google LLC — Firebase Authentication (googlekrsupport@google.com)</td><td>Estados Unidos</td><td>Endereço de e-mail, identificador de usuário do provedor de login, identificador da conta do Selah Cloud, horário de login, endereço IP de login</td><td>Login e verificação de identidade</td><td>Até a exclusão da conta (após a exclusão, apagado dos sistemas de produção e de backup em até 180 dias). O endereço IP, por algumas semanas</td><td>Enviado por HTTPS ao fazer login</td></tr>
       <tr><td>Google LLC — Firebase Cloud Messaging (idem)</td><td>Estados Unidos e outros países onde o Google tem data centers</td><td>Token de notificação, mensagens de aviso sem conteúdo</td><td>Avisar outros dispositivos sobre mudanças</td><td>Até a exclusão da conta (apagado em até 180 dias após a exclusão do token)</td><td>Enviado por HTTPS ao abrir o App e quando outro dispositivo envia mudanças</td></tr>
       <tr><td>Google LLC — Cloud Logging (idem)</td><td>Estados Unidos e outros países onde o Google tem data centers</td><td>Registros de acesso (horário da solicitação, endereço IP, informações do token de login da conta que fez a solicitação)</td><td>Resposta a incidentes de segurança, auditoria do acesso de administradores</td><td>Registros de solicitações de usuários, 30 dias; registros de acesso de contas de administrador, 2 anos</td><td>Registrado automaticamente ao usar o Selah Cloud</td></tr>
       <tr><td>Google LLC — Cloud Firestore · Cloud Functions (idem)</td><td>Armazenado na República da Coreia (Seul). O suporte de operações e segurança do Google pode acessá-lo a partir do exterior</td><td>Anotações, categorias, perfil, informações do dispositivo, ID da conta de assinatura</td><td>Sincronização e backup</td><td>Até a exclusão da conta</td><td>Enviado por HTTPS ao salvar</td></tr>
@@ -351,7 +353,7 @@
       <tr><th>Caso</th><th>O que acontece</th></tr>
       <tr><td>Excluir a conta (Configurações do App → Apagar conta e dados (iOS) / Excluir conta e dados (Android))</td><td>As anotações deste dispositivo são apagadas e, imediatamente após a solicitação, as anotações, categorias, perfil, informações de dispositivos, ID da conta de assinatura e conta de login no servidor são excluídos. As cópias que restarem nos backups programados são apagadas automaticamente em até 7 dias</td></tr>
       <tr><td>Registros guardados após a exclusão</td><td>Para que a mesma conta não restaure as anotações excluídas, guardamos o identificador da conta do Selah Cloud, o horário da exclusão e o ID da conta de assinatura por 7 dias após a exclusão e depois os apagamos</td></tr>
-      <tr><td>Conta de login (Firebase Authentication)</td><td>Apagada quando a conta é excluída. O Google apaga as informações das contas excluídas dos seus sistemas operacionais e de backup em até 180 dias</td></tr>
+      <tr><td>Conta de login (Firebase Authentication)</td><td>Apagada quando a conta é excluída. O Google apaga as informações das contas excluídas dos seus sistemas de produção e de backup em até 180 dias</td></tr>
       <tr><td>Sair ou mudar o armazenamento</td><td>Os dados no servidor não são excluídos. As anotações do dispositivo também continuam nele</td></tr>
       <tr><td>A assinatura termina</td><td>A sincronização do Selah Cloud para e os dados no servidor são guardados. Se, durante 2 anos depois que a assinatura terminar, você não fizer login nem sincronizar com essa conta, avisamos você pelo e-mail de login pelo menos 30 dias antes da exclusão e depois excluímos as anotações e a conta no servidor. Se você assinar ou fizer login novamente nesse período, não as excluímos</td></tr>
       <tr><td>Excluir anotações ou categorias</td><td>O conteúdo das anotações e os nomes das categorias são esvaziados no dispositivo ao excluí-los e no servidor na sincronização seguinte. Para levar a exclusão aos seus outros dispositivos, as marcas de exclusão sem conteúdo (identificador da anotação ou categoria, horário da exclusão, identificador do dispositivo) são guardadas até você excluir a conta</td></tr>
@@ -422,7 +424,7 @@
     </ul>
 
     <h3>Dados sensíveis</h3>
-    <p>As anotações de culto podem revelar a sua fé (convicções e crenças). Quando você ativa o Selah Cloud, a Studio HEVV pede o seu consentimento para guardar suas anotações separadamente dos demais tratamentos, com uma caixa de consentimento à parte. Nesse momento, informamos a finalidade do tratamento, os itens, o período de retenção, o seu direito de recusar o consentimento e que, se recusar, você não poderá usar o Selah Cloud. Mesmo que você não dê o consentimento, pode continuar usando os outros recursos do App e as anotações do dispositivo.</p>
+    <p>As anotações de culto podem revelar a sua fé (convicções e crenças). Quando você ativa o Selah Cloud, a Studio HEVV pede, separado dos demais tratamentos e com uma caixa de consentimento própria, um consentimento específico para guardar suas anotações. Nesse momento, informamos a finalidade do tratamento, os itens, o período de retenção, o seu direito de recusar o consentimento e que, se recusar, você não poderá usar o Selah Cloud. Mesmo que você não dê o consentimento, pode continuar usando os outros recursos do App e as anotações do dispositivo.</p>
     <p>O Selah Cloud não tem nenhum recurso que torne as anotações públicas para outras pessoas. As anotações só são baixadas nos seus próprios dispositivos em que você entrou com a mesma conta.</p>
 
     <h3>A equipe não olha suas anotações</h3>

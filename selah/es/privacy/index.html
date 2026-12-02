@@ -189,14 +189,14 @@
     <table>
       <tr><th>Elemento</th><th>Ubicación</th></tr>
       <tr><td>Todo el contenido: notas de culto, compromisos, categorías, perfil, etc.</td><td>En el dispositivo y, si activas la sincronización, en tu propia cuenta de iCloud (iOS) o en Selah Cloud (iOS y Android). Cada dispositivo usa un solo almacenamiento. Para que tus dispositivos coincidan con Selah Cloud, debes iniciar sesión en cada dispositivo con el mismo método (Google o Apple).</td></tr>
-      <tr><td>Archivos de sincronización de Google Drive</td><td>Carpeta exclusiva de la App en Google Drive (iOS y Android). Cada dispositivo guarda un archivo con las notas (incluidas las eliminadas hace menos de 90 días y las copias conservadas en conflictos de sincronización), las categorías, el perfil (apodo, nombre de la iglesia, horario del culto dominical, identificador de usuario anónimo) y un identificador de dispositivo que crea la App para sincronizar.</td></tr>
+      <tr><td>Archivos de sincronización de Google Drive</td><td>Carpeta exclusiva de la App en Google Drive (iOS y Android). Cada dispositivo guarda un archivo con las notas (de las notas y categorías eliminadas solo guarda una marca de eliminación sin contenido, y no guarda el contenido anterior a un conflicto de sincronización), las categorías, el perfil (apodo, nombre de la iglesia, horario del culto dominical, identificador de usuario anónimo) y un identificador de dispositivo que crea la App para sincronizar.</td></tr>
       <tr><td>Datos de inicio de sesión de Google</td><td>iOS: llavero de este dispositivo (no pasa a copias de seguridad ni a otros dispositivos) / Android: servicios de Google Play del dispositivo</td></tr>
       <tr><td>Datos que se muestran en widgets y Live Activities (iOS)</td><td>App Group (en el dispositivo)</td></tr>
       <tr><td>Datos que se muestran en widgets (Android)</td><td>Almacenamiento de datos de la App (en el dispositivo)</td></tr>
       <tr><td>Información de la suscripción</td><td>Apple StoreKit (iOS, servidores de Apple) / Facturación de Google Play (Android, servidores de Google)</td></tr>
       <tr><td>Eventos de uso de la App</td><td>Firebase (servidores de Google, anonimizados) — común a iOS y Android</td></tr>
       <tr><td>Información de diagnóstico de fallas y errores</td><td>Firebase Crashlytics (servidores de Google) — común a iOS y Android</td></tr>
-      <tr><td>ID de cuenta de suscripción</td><td>Un archivo aparte en la carpeta exclusiva de la App en el Drive de la Cuenta de Google conectada (separado de los archivos de sincronización de notas) + servidores de RevenueCat — común a iOS y Android</td></tr>
+      <tr><td>ID de cuenta de suscripción</td><td>Tu cuenta de Selah Cloud + servidores de RevenueCat — común a iOS y Android. Si usabas la sincronización con Google Drive en la versión 1.10 o anterior de la App, también está en un archivo aparte en la carpeta exclusiva de la App en el Drive de la Cuenta de Google conectada (separado de los archivos de sincronización de notas).</td></tr>
       <tr><td>Análisis de suscripciones y pagos</td><td>Servidores de RevenueCat — común a iOS y Android</td></tr>
     </table>
     <p>Si activas Selah Cloud, las notas y el perfil se guardan en Selah Cloud (región de Seúl de Google Cloud), que opera Studio HEVV. Para más detalles, consulta la <a href="#selah-cloud">sección Selah Cloud</a>. El permiso de Google Drive que pide la App se limita a la carpeta exclusiva de la App (drive.appdata), así que la App no puede ver ni modificar tus demás archivos de Drive.</p>
@@ -367,7 +367,7 @@
       <li>Modificar y eliminar tus datos (con las funciones de edición y eliminación de la App)</li>
       <li>Eliminar la cuenta y los datos de la App (Configuración de la App → Eliminar cuenta y datos; consulta la sección 6 sobre el alcance de la eliminación local y remota y los reintentos)</li>
       <li>Eliminar todos los datos locales a la vez al eliminar la App</li>
-      <li>Desactivar la sincronización con iCloud (en la App para iOS, en Configuración → Sincronización → Almacenamiento, elige Solo en este dispositivo o Sincronización con Google Drive)</li>
+      <li>Desactivar la sincronización con iCloud (en la App para iOS, en Configuración → Sincronización → Almacenamiento, elige Solo en este dispositivo o Selah Cloud)</li>
       <li>Cerrar sesión en Selah Cloud (Configuración de la App → Sincronización → Cerrar sesión, o elegir Solo en este dispositivo como almacenamiento)</li>
       <li>Eliminar el archivo de sincronización guardado en Google Drive (Configuración de la App → Eliminar cuenta y datos, o borrar los datos ocultos de la app en Administrar apps de drive.google.com; consulta la sección 6)</li>
       <li>Rechazar el seguimiento publicitario (iOS: Configuración → Privacidad y seguridad → Rastreo / Android: restablecer el ID de publicidad o desactivar la personalización en la sección Anuncios de la configuración del dispositivo)</li>
@@ -384,7 +384,7 @@
     </table>
     <ul>
       <li>Los representantes (representantes legales o personas que hayas autorizado) también pueden hacer solicitudes al contacto que figura más abajo. El representante legal de un menor de 14 años puede solicitar el acceso a la información de ese menor o su eliminación.</li>
-      <li>Studio HEVV te informa del resultado en un plazo de 10 días a partir del día en que recibe la solicitud.</li>
+      <li>Studio HEVV te informa del resultado en un plazo de 10 días a partir del día en que termina de verificar tu identidad.</li>
     </ul>
 
     <h2>8. Permisos de la App</h2>

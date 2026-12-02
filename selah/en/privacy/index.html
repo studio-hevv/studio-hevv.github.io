@@ -189,14 +189,14 @@
     <table>
       <tr><th>Item</th><th>Storage location</th></tr>
       <tr><td>All content, including worship notes, commitments, categories and profile</td><td>On your device, plus, if you turn on sync, your own iCloud account (iOS) or Selah Cloud (iOS and Android). Each device uses only one storage location. To keep devices in sync with Selah Cloud, you must sign in with the same method (Google or Apple) on each device.</td></tr>
-      <tr><td>Google Drive sync files</td><td>The Google Drive app-only folder (iOS and Android). Each device keeps one file containing notes (including notes deleted less than 90 days ago and copies kept during sync conflicts), categories, profile (nickname, church name, Sunday service time, anonymous user identifier) and a device identifier the App creates for sync.</td></tr>
+      <tr><td>Google Drive sync files</td><td>The Google Drive app-only folder (iOS and Android). Each device keeps one file containing notes (deleted notes and categories only as deletion markers without content; content from before a sync conflict is not kept), categories, profile (nickname, church name, Sunday service time, anonymous user identifier) and a device identifier the App creates for sync.</td></tr>
       <tr><td>Google sign-in information</td><td>iOS: this device's Keychain (not moved to backups or other devices) / Android: Google Play services on your device</td></tr>
       <tr><td>Data shown in widgets and Live Activities (iOS)</td><td>App Group (on your device)</td></tr>
       <tr><td>Data shown in widgets (Android)</td><td>App data storage (on your device)</td></tr>
       <tr><td>Subscription information</td><td>Apple StoreKit (iOS, Apple servers) / Google Play Billing (Android, Google servers)</td></tr>
       <tr><td>App usage events</td><td>Firebase (Google servers, anonymized) — shared by iOS and Android</td></tr>
       <tr><td>Crash and error diagnostics</td><td>Firebase Crashlytics (Google servers) — shared by iOS and Android</td></tr>
-      <tr><td>Subscription account ID</td><td>A separate file in the app-only folder of the connected Google Account's Drive (kept apart from the note sync files) + RevenueCat servers — shared by iOS and Android</td></tr>
+      <tr><td>Subscription account ID</td><td>Your Selah Cloud account + RevenueCat servers — shared by iOS and Android. If you used Google Drive sync in App version 1.10 or earlier, it is also in a separate file in the app-only folder of the connected Google Account's Drive (kept apart from the note sync files).</td></tr>
       <tr><td>Subscription and purchase analytics</td><td>RevenueCat servers — shared by iOS and Android</td></tr>
     </table>
     <p>If you turn on Selah Cloud, your notes and profile are stored in Selah Cloud (Google Cloud Seoul region), operated by Studio HEVV. For details, see the <a href="#selah-cloud">Selah Cloud section</a>. The Google Drive permission the App requests is limited to the app-only folder (drive.appdata), so the App cannot see or change your other Drive files.</p>
@@ -367,7 +367,7 @@
       <li>Edit and delete your data (with the App's edit and delete features)</li>
       <li>Delete your account and the App's data (App Settings → Delete Account &amp; Data; see section 6 for what is deleted locally and remotely and how it is retried)</li>
       <li>Delete all local data at once by deleting the App</li>
-      <li>Turn off iCloud sync (in the iOS App's Settings → Sync → Storage Location, choose This Device Only or Google Drive Sync)</li>
+      <li>Turn off iCloud sync (in the iOS App's Settings → Sync → Storage Location, choose This Device Only or Selah Cloud)</li>
       <li>Sign out of Selah Cloud (App Settings → Sync → Sign out, or choose This Device Only as the storage location)</li>
       <li>Delete the sync file stored in Google Drive (App Settings → Delete Account &amp; Data, or Delete hidden app data in Manage apps on drive.google.com; see section 6)</li>
       <li>Opt out of ad tracking (iOS: Settings → Privacy &amp; Security → Tracking / Android: reset your advertising ID or turn off personalization under Ads in your device settings)</li>
@@ -384,7 +384,7 @@
     </table>
     <ul>
       <li>Representatives (legal guardians or persons you have authorized) can also make requests at the contact below. The legal guardian of a child under 14 can request access to or deletion of that child's information.</li>
-      <li>Studio HEVV notifies you of the result within 10 days from the day we receive your request.</li>
+      <li>Studio HEVV notifies you of the result within 10 days from the day we finish verifying your identity.</li>
     </ul>
 
     <h2>8. App permissions</h2>

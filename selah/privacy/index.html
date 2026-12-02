@@ -189,14 +189,14 @@
     <table>
       <tr><th>항목</th><th>저장 위치</th></tr>
       <tr><td>예배 노트, 다짐, 카테고리, 프로필 등 모든 콘텐츠</td><td>기기 로컬 + 동기화를 켠 경우 사용자 본인의 iCloud 계정(iOS) 또는 Selah Cloud(iOS·Android). 기기마다 하나의 저장 위치만 씁니다. Selah Cloud로 기기 사이를 맞추려면 각 기기에서 같은 방법(Google 또는 Apple)으로 로그인해야 합니다.</td></tr>
-      <tr><td>Google Drive 동기화 파일</td><td>Google Drive 앱 전용 폴더 (iOS·Android). 기기마다 파일 하나에 노트(삭제 후 90일이 지나지 않은 노트와 동기화 충돌 때 보관한 사본 포함), 카테고리, 프로필(닉네임, 교회 이름, 주일 예배 시간, 익명 사용자 식별자), 앱이 만든 동기화용 기기 식별자를 담습니다.</td></tr>
+      <tr><td>Google Drive 동기화 파일</td><td>Google Drive 앱 전용 폴더 (iOS·Android). 기기마다 파일 하나에 노트(삭제한 노트·카테고리는 내용 없는 삭제 표시만 담고, 동기화 충돌 때 바뀌기 전 내용은 담지 않음), 카테고리, 프로필(닉네임, 교회 이름, 주일 예배 시간, 익명 사용자 식별자), 앱이 만든 동기화용 기기 식별자를 담습니다.</td></tr>
       <tr><td>Google 로그인 정보</td><td>iOS: 이 기기의 키체인 (백업·다른 기기로 옮겨지지 않음) / Android: 기기의 Google Play 서비스</td></tr>
       <tr><td>위젯/Live Activity 표시용 데이터 (iOS)</td><td>App Group (기기 로컬)</td></tr>
       <tr><td>위젯 표시용 데이터 (Android)</td><td>앱 데이터 저장소 (기기 로컬)</td></tr>
       <tr><td>구독 정보</td><td>Apple StoreKit (iOS, Apple 서버) / Google Play 빌링 (Android, Google 서버)</td></tr>
       <tr><td>앱 사용 이벤트</td><td>Firebase (Google 서버, 익명화) — iOS·Android 공용</td></tr>
       <tr><td>크래시·오류 진단 정보</td><td>Firebase Crashlytics (Google 서버) — iOS·Android 공용</td></tr>
-      <tr><td>구독 계정 ID</td><td>연결한 Google 계정의 Drive 앱 전용 폴더에 있는 별도 파일(노트 동기화 파일과 따로 보관) + RevenueCat 서버 — iOS·Android 공용</td></tr>
+      <tr><td>구독 계정 ID</td><td>Selah Cloud 계정 + RevenueCat 서버 — iOS·Android 공용. 앱 1.10 이하에서 Google Drive 동기화를 쓰던 경우에는 연결한 Google 계정의 Drive 앱 전용 폴더에 있는 별도 파일(노트 동기화 파일과 따로 보관)에도 있습니다.</td></tr>
       <tr><td>구독·결제 분석</td><td>RevenueCat 서버 — iOS·Android 공용</td></tr>
     </table>
     <p>Selah Cloud를 켠 경우 노트와 프로필은 Studio HEVV가 운영하는 Selah Cloud(Google Cloud 서울 리전)에 저장됩니다. 자세한 내용은 <a href="#selah-cloud">Selah Cloud 절</a>을 보세요. 앱이 요청하는 Google Drive 권한은 앱 전용 폴더(drive.appdata)에 한정되어, 앱은 사용자의 다른 Drive 파일을 보거나 바꿀 수 없습니다.</p>
@@ -367,7 +367,7 @@
       <li>데이터 수정 및 삭제 (앱 내 편집/삭제 기능)</li>
       <li>계정 및 앱 내 데이터 삭제 (앱 설정 → 계정 및 데이터 삭제, 로컬 데이터와 원격 복사본의 삭제 범위·재시도는 제6항 참고)</li>
       <li>앱 삭제를 통한 모든 로컬 데이터 일괄 삭제</li>
-      <li>iCloud 동기화 비활성화 (iOS 앱 설정 → 동기화 → 저장 위치에서 '이 기기에만 저장' 또는 'Google Drive 동기화' 선택)</li>
+      <li>iCloud 동기화 비활성화 (iOS 앱 설정 → 동기화 → 저장 위치에서 '이 기기에만 저장' 또는 'Selah Cloud' 선택)</li>
       <li>Selah Cloud 로그아웃(앱 설정 → 동기화 → 로그아웃 또는 저장 위치 '이 기기에만 저장')</li>
       <li>Google Drive에 저장된 동기화 파일 삭제 (앱 설정 → 계정 및 데이터 삭제, 또는 drive.google.com의 앱 관리에서 숨겨진 앱 데이터 삭제, 제6항 참고)</li>
       <li>광고 추적 거부 (iOS: 설정 → 개인정보 보호 및 보안 → 추적 / Android: 기기 설정의 광고 항목에서 광고 ID 재설정·개인화 해제)</li>
@@ -384,7 +384,7 @@
     </table>
     <ul>
       <li>대리인(법정대리인·위임받은 사람)도 아래 연락처로 요청할 수 있습니다. 만 14세 미만 아동의 법정대리인은 그 아동의 정보 열람·삭제를 요청할 수 있습니다.</li>
-      <li>Studio HEVV는 요청을 받은 날부터 10일 안에 처리 결과를 알립니다.</li>
+      <li>Studio HEVV는 본인 확인을 마친 날부터 10일 안에 처리 결과를 알립니다.</li>
     </ul>
 
     <h2>8. 앱 권한</h2>

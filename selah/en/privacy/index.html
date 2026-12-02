@@ -189,14 +189,14 @@
     <table>
       <tr><th>Item</th><th>Storage location</th></tr>
       <tr><td>All content, including worship notes, commitments, categories and profile</td><td>On your device, plus, if you turn on sync, your own iCloud account (iOS) or Selah Cloud (iOS and Android). Each device uses only one storage location. To keep devices in sync with Selah Cloud, you must sign in with the same method (Google or Apple) on each device.</td></tr>
-      <tr><td>Google Drive sync files</td><td>The Google Drive app-only folder (iOS and Android). Each device keeps one file containing notes (deleted notes and categories only as deletion markers without content; content from before a sync conflict is not kept), categories, profile (nickname, church name, Sunday service time, anonymous user identifier) and a device identifier the App creates for sync.</td></tr>
+      <tr><td>Google Drive sync files</td><td>The Google Drive app-only folder (iOS and Android). Each device keeps one file containing notes (written by App version 1.10 or earlier, so it may contain the content of notes deleted in those versions and copies kept during sync conflicts; version 1.11.0 does not save new data to this file), categories, profile (nickname, church name, Sunday service time, anonymous user identifier) and a device identifier the App creates for sync.</td></tr>
       <tr><td>Google sign-in information</td><td>iOS: this device's Keychain (not moved to backups or other devices) / Android: Google Play services on your device</td></tr>
       <tr><td>Data shown in widgets and Live Activities (iOS)</td><td>App Group (on your device)</td></tr>
       <tr><td>Data shown in widgets (Android)</td><td>App data storage (on your device)</td></tr>
       <tr><td>Subscription information</td><td>Apple StoreKit (iOS, Apple servers) / Google Play Billing (Android, Google servers)</td></tr>
       <tr><td>App usage events</td><td>Firebase (Google servers, anonymized) — shared by iOS and Android</td></tr>
       <tr><td>Crash and error diagnostics</td><td>Firebase Crashlytics (Google servers) — shared by iOS and Android</td></tr>
-      <tr><td>Subscription account ID</td><td>Your Selah Cloud account + RevenueCat servers — shared by iOS and Android. If you used Google Drive sync in App version 1.10 or earlier, it is also in a separate file in the app-only folder of the connected Google Account's Drive (kept apart from the note sync files).</td></tr>
+      <tr><td>Subscription account ID</td><td>If you use Selah Cloud: your Selah Cloud account + RevenueCat servers — shared by iOS and Android. If you used Google Drive sync in App version 1.10 or earlier: a separate file in the app-only folder of the connected Google Account's Drive (kept apart from the note sync files) + RevenueCat servers.</td></tr>
       <tr><td>Subscription and purchase analytics</td><td>RevenueCat servers — shared by iOS and Android</td></tr>
     </table>
     <p>If you turn on Selah Cloud, your notes and profile are stored in Selah Cloud (Google Cloud Seoul region), operated by Studio HEVV. For details, see the <a href="#selah-cloud">Selah Cloud section</a>. The Google Drive permission the App requests is limited to the app-only folder (drive.appdata), so the App cannot see or change your other Drive files.</p>
@@ -427,8 +427,8 @@
     <p>Worship notes may reveal your faith (beliefs and convictions). When you turn on Selah Cloud, Studio HEVV asks for a separate consent to storing your notes, apart from your consent to other processing, using its own consent checkbox. At that time, we tell you the purpose of processing, the items, the retention period, your right to refuse consent, and that you can't use Selah Cloud if you refuse. Even if you don't consent, you can keep using the App's other features and the notes on your device.</p>
     <p>Selah Cloud has no feature that makes notes public to other people. Notes are downloaded only to your own devices signed in to the same account.</p>
 
-    <h3>Staff don't look at your notes</h3>
-    <p>Selah Cloud's servers store notes in a readable form for syncing. Studio HEVV does not monitor or view notes and has no admin tools that let staff see notes. Only when there is a demand under law, such as from a court or an investigative agency, may we check or provide notes, and only to the extent necessary for that demand.</p>
+    <h3>We don't look at or disclose your notes</h3>
+    <p>Selah Cloud's servers store notes in a readable form for syncing. Studio HEVV does not monitor or view notes and has no admin tools that let staff see notes. Studio HEVV does not provide or disclose the notes you write to third parties. Notes can be read only on devices signed in to your own account in Selah Cloud. There are only two exceptions: the processor entrusted with storing notes (Google LLC) keeps them (see outsourced processing and international transfers in section 4), and when there is a demand under law, such as from a court or an investigative agency, we may check or provide notes to the extent necessary for that demand. Notes you export yourself or send with the share sheet are your own actions and are not covered here.</p>
     <p>For customer support, we use only diagnostic records without note content and files you create and send yourself with the App's "Export Notes". Studio HEVV does not use note content for advertising, analytics or artificial intelligence training.</p>
 
     <h3>Purposes of processing</h3>
@@ -445,7 +445,7 @@
     <ul>
       <li>In transit: All communication between the App and Selah Cloud is encrypted with HTTPS (TLS).</li>
       <li>At rest: Google Cloud encrypts stored data by default.</li>
-      <li>Access control: Server security rules ensure that each account's data can be read and written only by the user signed in to that account. Only one operations account designated by Studio HEVV has admin privileges that reach Selah Cloud data.</li>
+      <li>Access control: Server security rules ensure that each account's data can be read and written only by the user signed in to that account. Only the designated Studio HEVV operations accounts used by the CEO and the service operations manager have admin privileges that reach Selah Cloud data.</li>
       <li>Access logs: Audit logs for data reads and writes are turned on so that admin account access is also recorded, and admin account access logs are kept for 2 years.</li>
     </ul>
 

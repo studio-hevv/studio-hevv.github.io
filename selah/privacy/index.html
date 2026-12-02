@@ -189,14 +189,14 @@
     <table>
       <tr><th>항목</th><th>저장 위치</th></tr>
       <tr><td>예배 노트, 다짐, 카테고리, 프로필 등 모든 콘텐츠</td><td>기기 로컬 + 동기화를 켠 경우 사용자 본인의 iCloud 계정(iOS) 또는 Selah Cloud(iOS·Android). 기기마다 하나의 저장 위치만 씁니다. Selah Cloud로 기기 사이를 맞추려면 각 기기에서 같은 방법(Google 또는 Apple)으로 로그인해야 합니다.</td></tr>
-      <tr><td>Google Drive 동기화 파일</td><td>Google Drive 앱 전용 폴더 (iOS·Android). 기기마다 파일 하나에 노트(삭제한 노트·카테고리는 내용 없는 삭제 표시만 담고, 동기화 충돌 때 바뀌기 전 내용은 담지 않음), 카테고리, 프로필(닉네임, 교회 이름, 주일 예배 시간, 익명 사용자 식별자), 앱이 만든 동기화용 기기 식별자를 담습니다.</td></tr>
+      <tr><td>Google Drive 동기화 파일</td><td>Google Drive 앱 전용 폴더 (iOS·Android). 기기마다 파일 하나에 노트(앱 1.10 이하가 쓴 파일이라 그 버전에서 삭제한 노트의 내용이나 동기화 충돌 때 보관한 사본이 들어 있을 수 있음. 1.11.0은 이 파일에 새로 저장하지 않음), 카테고리, 프로필(닉네임, 교회 이름, 주일 예배 시간, 익명 사용자 식별자), 앱이 만든 동기화용 기기 식별자를 담습니다.</td></tr>
       <tr><td>Google 로그인 정보</td><td>iOS: 이 기기의 키체인 (백업·다른 기기로 옮겨지지 않음) / Android: 기기의 Google Play 서비스</td></tr>
       <tr><td>위젯/Live Activity 표시용 데이터 (iOS)</td><td>App Group (기기 로컬)</td></tr>
       <tr><td>위젯 표시용 데이터 (Android)</td><td>앱 데이터 저장소 (기기 로컬)</td></tr>
       <tr><td>구독 정보</td><td>Apple StoreKit (iOS, Apple 서버) / Google Play 빌링 (Android, Google 서버)</td></tr>
       <tr><td>앱 사용 이벤트</td><td>Firebase (Google 서버, 익명화) — iOS·Android 공용</td></tr>
       <tr><td>크래시·오류 진단 정보</td><td>Firebase Crashlytics (Google 서버) — iOS·Android 공용</td></tr>
-      <tr><td>구독 계정 ID</td><td>Selah Cloud 계정 + RevenueCat 서버 — iOS·Android 공용. 앱 1.10 이하에서 Google Drive 동기화를 쓰던 경우에는 연결한 Google 계정의 Drive 앱 전용 폴더에 있는 별도 파일(노트 동기화 파일과 따로 보관)에도 있습니다.</td></tr>
+      <tr><td>구독 계정 ID</td><td>Selah Cloud를 쓰는 경우: Selah Cloud 계정 + RevenueCat 서버 — iOS·Android 공용. 앱 1.10 이하에서 Google Drive 동기화를 쓰던 경우: 연결한 Google 계정의 Drive 앱 전용 폴더에 있는 별도 파일(노트 동기화 파일과 따로 보관) + RevenueCat 서버.</td></tr>
       <tr><td>구독·결제 분석</td><td>RevenueCat 서버 — iOS·Android 공용</td></tr>
     </table>
     <p>Selah Cloud를 켠 경우 노트와 프로필은 Studio HEVV가 운영하는 Selah Cloud(Google Cloud 서울 리전)에 저장됩니다. 자세한 내용은 <a href="#selah-cloud">Selah Cloud 절</a>을 보세요. 앱이 요청하는 Google Drive 권한은 앱 전용 폴더(drive.appdata)에 한정되어, 앱은 사용자의 다른 Drive 파일을 보거나 바꿀 수 없습니다.</p>
@@ -427,8 +427,8 @@
     <p>예배 노트에는 사용자의 신앙(사상·신념)이 드러날 수 있습니다. Studio HEVV는 Selah Cloud를 켤 때 다른 처리와 구분해, 별도 동의 체크로 노트 저장에 대한 동의를 따로 받습니다. 이때 처리 목적, 항목, 보유 기간, 동의를 거부할 권리와 거부했을 때 Selah Cloud를 쓸 수 없다는 점을 알립니다. 동의하지 않아도 앱의 다른 기능과 기기 안의 노트는 그대로 쓸 수 있습니다.</p>
     <p>Selah Cloud는 노트를 다른 사람에게 공개하는 기능이 없습니다. 노트는 같은 계정으로 로그인한 사용자 본인의 기기에만 내려갑니다.</p>
 
-    <h3>직원은 노트를 보지 않습니다</h3>
-    <p>Selah Cloud의 서버는 동기화를 위해 노트를 읽을 수 있는 형태로 저장합니다. Studio HEVV는 노트를 감시하거나 열람하지 않고, 직원이 노트를 보는 관리 도구를 두지 않습니다. 법원·수사기관 등 법령에 따른 요구가 있는 경우에만 그 요구에 필요한 범위에서 노트를 확인하거나 제공할 수 있습니다.</p>
+    <h3>노트를 보거나 공개하지 않습니다</h3>
+    <p>Selah Cloud의 서버는 동기화를 위해 노트를 읽을 수 있는 형태로 저장합니다. Studio HEVV는 노트를 감시하거나 열람하지 않고, 직원이 노트를 보는 관리 도구를 두지 않습니다. Studio HEVV는 사용자가 작성한 노트를 제3자에게 제공하거나 공개하지 않습니다. 노트는 Selah Cloud에서 본인 계정으로 로그인한 기기에서만 읽을 수 있습니다. 예외는 두 가지뿐입니다. 노트 저장을 맡은 수탁사(Google LLC)가 노트를 보관하는 것(4절의 처리 위탁·국외 이전)과, 법원·수사기관 등 법령에 따른 요구가 있을 때 그 요구에 필요한 범위에서 노트를 확인하거나 제공하는 것입니다. 사용자가 직접 노트를 내보내거나 공유 시트로 보내는 것은 사용자의 행위이므로 여기에 해당하지 않습니다.</p>
     <p>고객 지원에는 노트 내용이 없는 진단 기록과, 사용자가 앱의 "노트 내보내기"로 직접 만들어 보낸 파일만 씁니다. Studio HEVV는 노트 내용을 광고, 분석, 인공지능 학습에 쓰지 않습니다.</p>
 
     <h3>처리 목적</h3>
@@ -445,7 +445,7 @@
     <ul>
       <li>전송: 앱과 Selah Cloud 사이의 모든 통신은 HTTPS(TLS)로 암호화합니다.</li>
       <li>저장: Google Cloud는 저장한 데이터를 기본으로 암호화합니다.</li>
-      <li>접근 통제: 각 계정의 데이터는 그 계정으로 로그인한 사용자만 읽고 쓸 수 있게 서버 보안 규칙으로 막습니다. Selah Cloud 데이터에 닿는 관리 권한은 Studio HEVV가 지정한 운영 계정 하나만 갖습니다.</li>
+      <li>접근 통제: 각 계정의 데이터는 그 계정으로 로그인한 사용자만 읽고 쓸 수 있게 서버 보안 규칙으로 막습니다. Selah Cloud 데이터에 닿는 관리 권한은 대표와 서비스 운영 담당이 쓰는 Studio HEVV 지정 운영 계정만 갖습니다.</li>
       <li>접근 기록: 데이터 읽기·쓰기 감사 로그를 켜 두어 관리자 계정의 접근도 기록하고, 관리자 계정의 접근 기록은 2년 동안 보관합니다.</li>
     </ul>
 

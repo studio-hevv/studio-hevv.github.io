@@ -90,7 +90,7 @@
     document.getElementById('source-link').textContent = t.original;
     document.getElementById('contact-label').textContent = key === 'support' ? t.supportContact : t.policyContact;
     const contact = document.querySelector('.document-end a');
-    const email = key === 'support' ? 'feedback@studio-hevv.com' : 'privacy@studio-hevv.com';
+    const email = key === 'support' ? 'feedback@studio-hevv.com' : 'contact@studio-hevv.com';
     contact.href = `mailto:${email}`; contact.textContent = email;
     nav.replaceChildren(); toc.replaceChildren();
     document.getElementById('toc-wrap').hidden = true;
@@ -129,8 +129,10 @@
         }
       });
       target.replaceChildren(...source.childNodes);
-      target.querySelectorAll('h2').forEach((heading, index) => {
-        heading.id = `section-${index + 1}`;
+      // Headings that bring their own id (e.g. #selah-cloud) keep it and don't shift the section-N ids of the rest.
+      let sectionNumber = 0;
+      target.querySelectorAll('h2').forEach(heading => {
+        if (!heading.id) heading.id = `section-${++sectionNumber}`;
         const link = document.createElement('a'); link.href = `#${heading.id}`; link.textContent = heading.textContent; toc.append(link);
       });
       document.getElementById('toc-wrap').hidden = !toc.children.length;

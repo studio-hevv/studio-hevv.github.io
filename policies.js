@@ -129,8 +129,10 @@
         }
       });
       target.replaceChildren(...source.childNodes);
-      target.querySelectorAll('h2').forEach((heading, index) => {
-        heading.id = heading.id || `section-${index + 1}`;
+      // Headings that bring their own id (e.g. #selah-cloud) keep it and don't shift the section-N ids of the rest.
+      let sectionNumber = 0;
+      target.querySelectorAll('h2').forEach(heading => {
+        if (!heading.id) heading.id = `section-${++sectionNumber}`;
         const link = document.createElement('a'); link.href = `#${heading.id}`; link.textContent = heading.textContent; toc.append(link);
       });
       document.getElementById('toc-wrap').hidden = !toc.children.length;

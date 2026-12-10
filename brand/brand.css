@@ -30,6 +30,7 @@
   position: relative;
   height: clamp(150px, 22vw, 240px);
 }
+.logo-tile__stage, .swatch { forced-color-adjust: none; }   /* these show colours, so they keep them */
 .logo-tile__stage--paper { background: #F6F6F4; }   /* fixed: shows the logo on its own ground in both themes */
 .logo-tile__stage--ink { background: #151515; }
 .logo-tile__stage img {

@@ -21,5 +21,5 @@ shot() {  # shot <url> <file> <width> <height>
 }
 
 shot "$BASE/tools/social/og.html" og-1200x630.png 1200 630
-shot "$BASE/tools/social/tile.html?size=1080" profile-1080.png 1080 1080
-shot "$BASE/tools/social/tile.html?size=180" apple-touch-icon.png 180 180
+shot "$BASE/tools/social/tile.html" profile-1080.png 1080 1080
+shot "$BASE/tools/social/tile.html" apple-touch-icon.png 180 180

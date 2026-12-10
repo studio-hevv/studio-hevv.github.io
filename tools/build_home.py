@@ -269,7 +269,7 @@ TEXT = {
         'more_label': 'Apps de loja', 'more_title': ['Também fazemos apps', 'para baixar nas lojas.'],
         'terms': 'Termos de serviço', 'privacy': 'Política de privacidade', 'korean_only': ' (coreano)',
         'store_label': '{name} na {store}', 'terms_label': 'Termos de serviço do {name}', 'privacy_label': 'Política de privacidade do {name}',
-        'contact_label': 'Contato', 'contact_title': ['Fale com a gente', 'por e-mail.'],
+        'contact_label': 'Contato', 'contact_title': ['Fale conosco', 'por e-mail.'],
         'contact_note': 'Propostas, parcerias e opiniões sobre nossos apps são bem-vindas.',
         'copy': 'Copiar endereço', 'copied': 'Copiado', 'copy_failed': 'Não foi possível copiar. Toque e segure o endereço para copiar.',
         'policies': 'Termos e políticas', 'brand': 'Marca', 'footer_label': 'Rodapé',
@@ -280,6 +280,8 @@ TEXT = {
 ICON_OUT = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>'
 ICON_DOWN = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"/></svg>'
 NEWLINE = '\n'
+# A 1px transparent GIF: screens that load later still need a valid src.
+BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 
 
 def e(value):
@@ -406,7 +408,7 @@ def hero(lang, t, count):
             slides.append(f'<img class="is-active" src="{src}" alt="{alt}" width="560" height="923" '
                           f'fetchpriority="high" decoding="async" data-name="{e(name)}">')
         else:   # later screens load just before they are shown (home.js)
-            slides.append(f'<img data-src="{src}" alt="{alt}" width="560" height="923" decoding="async" '
+            slides.append(f'<img src="{BLANK}" data-src="{src}" alt="{alt}" width="560" height="923" decoding="async" '
                           f'data-name="{e(name)}" aria-hidden="true">')
     total = len(screens)
     first = e(plain_name(screens[0], lang))
@@ -431,6 +433,7 @@ def hero(lang, t, count):
             <button type="button" data-stage-next aria-label="{e(t['next'])}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
           </span>
           <span class="stage__progress" aria-hidden="true"><span></span></span>
+          <span class="visually-hidden" aria-live="polite" data-stage-live></span>
         </figcaption>
       </figure>
     </section>

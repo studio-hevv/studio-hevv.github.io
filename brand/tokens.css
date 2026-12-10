@@ -10,7 +10,7 @@
 @font-face {
   font-family: "HEVV Text";
   src: url("fonts/hevv-text.woff2") format("woff2");
-  font-weight: 400 800;
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
@@ -58,7 +58,6 @@
   --tracking-display: -0.045em;
   --tracking-title: -0.035em;
   --tracking-text: -0.005em;
-  --tracking-label: 0.1em;
   --leading-display: 1.14;
   --leading-title: 1.24;
   --leading-text: 1.65;

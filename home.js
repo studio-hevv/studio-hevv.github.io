@@ -3,6 +3,16 @@
    The page reads fine without this file; it only adds movement. */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onMotionChange = handler => {   // Safari before 14 only has addListener
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', handler);
+    else if (reduceMotion.addListener) reduceMotion.addListener(handler);
+  };
+
+  /* What is already on screen stays as it is; only what comes later fades in. */
+  const revealItems = document.querySelectorAll('[data-reveal]');
+  revealItems.forEach(item => {
+    if (item.getBoundingClientRect().top < window.innerHeight) item.classList.add('is-in');
+  });
   document.documentElement.classList.add('js');
 
   /* ── Header: draw its bottom line once the page has scrolled ── */
@@ -14,7 +24,6 @@
   }
 
   /* ── Scroll reveal ── */
-  const revealItems = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window && !reduceMotion.matches) {
     const observer = new IntersectionObserver(entries => {
       let order = 0;
@@ -26,7 +35,7 @@
         order += 1;
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    revealItems.forEach(item => observer.observe(item));
+    revealItems.forEach(item => { if (!item.classList.contains('is-in')) observer.observe(item); });
   } else {
     revealItems.forEach(item => item.classList.add('is-in'));
   }
@@ -37,6 +46,7 @@
     const slides = [...stage.querySelectorAll('.device__screen img')];
     const name = stage.querySelector('[data-stage-name]');
     const index = stage.querySelector('[data-stage-index]');
+    const live = stage.querySelector('[data-stage-live]');
     const toggle = stage.querySelector('[data-stage-toggle]');
     const interval = 5000;
     let current = 0;
@@ -56,15 +66,17 @@
       next = (next + slides.length) % slides.length;
       load(slides[next]);
       load(slides[(next + 1) % slides.length]);
+      load(slides[(next - 1 + slides.length) % slides.length]);
       slides.forEach((slide, i) => {
         slide.classList.toggle('is-active', i === next);
         if (i === next) slide.removeAttribute('aria-hidden');
         else slide.setAttribute('aria-hidden', 'true');
       });
       current = next;
-      name.setAttribute('aria-live', announce ? 'polite' : 'off');
       name.textContent = slides[next].dataset.name;
       index.textContent = String(next + 1).padStart(2, '0');
+      // Screen readers hear a change only when the visitor asked for it, not on every automatic step.
+      if (live) live.textContent = announce ? `${slides[next].dataset.name}, ${next + 1} / ${slides.length}` : '';
     };
 
     const stop = () => {
@@ -110,15 +122,19 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; play(); }).observe(stage);
     }
-    reduceMotion.addEventListener('change', event => setPaused(event.matches));
+    onMotionChange(event => setPaused(event.matches));
 
     load(slides[1 % slides.length]);
+    // The last screen is what "previous" shows first, so fetch it once the page has settled.
+    const loadLast = () => load(slides[slides.length - 1]);
+    if (document.readyState === 'complete') loadLast();
+    else window.addEventListener('load', loadLast, { once: true });
     setPaused(userPaused);
   }
 
   /* ── Copy the email address ── */
   document.querySelectorAll('[data-copy]').forEach(button => {
-    const status = button.parentElement.querySelector('[data-copy-status]');
+    const status = (button.closest('section') || document).querySelector('[data-copy-status]');
     let reset = null;
     button.addEventListener('click', async () => {
       let message = button.dataset.copied;
@@ -127,6 +143,7 @@
       } catch (_) {
         message = button.dataset.copyFailed;
       }
+      if (!status) return;
       status.textContent = message;
       window.clearTimeout(reset);
       reset = window.setTimeout(() => { status.textContent = ''; }, 4000);

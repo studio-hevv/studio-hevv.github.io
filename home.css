@@ -118,7 +118,7 @@ em { font-style: normal; }
   top: 0;
   z-index: 10;
   background: var(--color-bg);
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 97%, transparent);   /* nearly solid: header text keeps its contrast over any block */
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
   backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: var(--line-width) solid transparent;
@@ -293,15 +293,14 @@ html:not([lang="ko"]) .display { font-size: clamp(2.5rem, .9rem + 7.6vw, 6.5rem)
   margin-top: 20px;
 }
 .stage__name {
-  overflow: hidden;
+  grid-column: 1 / -1;
   font-size: 1rem;
   font-weight: var(--weight-display);
   line-height: 1.4;
   letter-spacing: var(--tracking-title);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .stage__count {
+  display: none;   /* the position only means something once the buttons work */
   grid-column: 1;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
@@ -312,9 +311,9 @@ html:not([lang="ko"]) .display { font-size: clamp(2.5rem, .9rem + 7.6vw, 6.5rem)
 .stage__controls {
   display: none;
   grid-column: 2;
-  grid-row: 1 / span 2;
   gap: 4px;
 }
+.js .stage__count { display: block; }
 .js .stage__controls { display: flex; }
 .stage__controls button {
   display: grid;
@@ -588,7 +587,7 @@ html:not([lang="ko"]) .display--closing { font-size: clamp(2.125rem, .8rem + 5.8
   font-size: clamp(1.0625rem, .98rem + .42vw, 1.3rem);
 }
 .closing .actions { margin-top: clamp(28px, 4vw, 48px); }
-.closing .actions .btn { flex: 1 1 100%; white-space: nowrap; }
+.closing .actions .btn { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
 .btn--invert {
   background: var(--color-inverse-text);
   color: var(--color-inverse-bg);
@@ -733,6 +732,8 @@ html:not([lang="ko"]) .display--closing { font-size: clamp(2.125rem, .8rem + 5.8
 
 @media (forced-colors: active) {
   .btn, .stage__controls button { border: 1px solid ButtonText; }
+  .app, .product { border: 1px solid CanvasText; }
+  .stage__progress span { background: CanvasText; }
   .eyebrow i, .app__meta i { background: CanvasText; }
 }
 

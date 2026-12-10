@@ -10,7 +10,10 @@ from urllib.parse import urlsplit, unquote, parse_qs
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://studio-hevv.com'
 HOME = {'ko': '/', 'en': '/en/', 'es': '/es/', 'pt-BR': '/pt-br/'}
-SELAH = {'ko': '/selah/', 'en': '/selah/en/', 'es': '/selah/es/', 'pt-BR': '/selah/pt-br/'}
+SELAH_ORIGIN = 'https://selah.studio-hevv.com'
+# Selah moved to its own site. Left: old landing URL here, right: its path on selah.studio-hevv.com.
+SELAH = {'/selah/': '/', '/selah/en/': '/en/', '/selah/es/': '/es/', '/selah/pt-br/': '/pt-br/'}
+SELAH_DOCS = ['privacy', 'terms', 'support', 'delete-account']
 CAMERA = {'en': '/receipt-cam/', 'ko': '/receipt-cam/ko/', 'ja': '/receipt-cam/ja/',
           'zh-Hans': '/receipt-cam/zh-hans/', 'zh-Hant': '/receipt-cam/zh-hant/',
           'pt-PT': '/receipt-cam/pt-pt/', 'es': '/receipt-cam/es/'}
@@ -75,26 +78,33 @@ class SEOContractTests(unittest.TestCase):
     def test_camera_language_urls_are_independently_discoverable(self):
         self.check_locales(CAMERA, '/receipt-cam/')
 
-    def test_selah_language_urls_remain_reciprocal(self):
-        self.check_locales(SELAH, '/selah/')
+    def test_old_selah_landings_send_visitors_to_the_selah_site(self):
+        for old, new in SELAH.items():
+            with self.subTest(path=old):
+                doc = Document(old)
+                target = SELAH_ORIGIN + new
+                self.assertEqual(doc.attrs('link', rel='canonical')[0]['href'], target)
+                self.assertEqual(doc.attrs('meta', **{'http-equiv': 'refresh'})[0]['content'], f'0; url={target}')
+                self.assertIn(target, {a.get('href') for a in doc.attrs('a')})
 
-    def test_selah_english_browser_keeps_requested_korean_url(self):
-        scripts = [body for attrs, body in Document('/selah/').scripts if not attrs.get('type') and not attrs.get('src')]
-        # Execute the real inline scripts. A language-based redirect is observable,
-        # even if its implementation changes from replace() to assign().
-        runner = """
-const vm = require('node:vm');
-const fs = require('node:fs');
-let redirects = [];
-const location = {search:'', hash:'', replace:u=>redirects.push(u), assign:u=>redirects.push(u)};
-const storage = {getItem:()=>null,setItem:()=>{}};
-const context = {navigator:{languages:['en-US'],language:'en-US'},location,
-  window:{location,localStorage:storage},document:{querySelectorAll:()=>[],getElementById:()=>null,addEventListener:()=>{}}};
-for (const script of JSON.parse(fs.readFileSync(0,'utf8'))) vm.runInNewContext(script, context);
-process.stdout.write(JSON.stringify(redirects));
-"""
-        result = subprocess.run(['node', '-e', runner], input=json.dumps(scripts), text=True, capture_output=True, check=True)
-        self.assertEqual(json.loads(result.stdout), [], 'Opening Korean Selah must not navigate to English')
+    def test_old_selah_documents_stay_readable_and_name_the_new_address(self):
+        """The app and the store listings link to these URLs, so the text stays here; search engines get the new address."""
+        for old, new in SELAH.items():
+            for name in SELAH_DOCS:
+                with self.subTest(path=old + name):
+                    doc = Document(f'{old}{name}/')
+                    self.assertEqual(doc.attrs('link', rel='canonical')[0]['href'], f'{SELAH_ORIGIN}{new}{name}/')
+                    self.assertFalse(doc.attrs('meta', **{'http-equiv': 'refresh'}))
+                    text = (ROOT / old.strip('/') / name / 'index.html').read_text()
+                    self.assertGreater(len(text), 3000, 'the document body must still be published here')
+
+    def test_home_sends_selah_visitors_to_the_selah_site(self):
+        for lang, path in HOME.items():
+            with self.subTest(path=path):
+                hrefs = {a.get('href') for a in Document(path).attrs('a')}
+                self.assertIn(SELAH_ORIGIN + path, hrefs)
+                self.assertIn(f'{SELAH_ORIGIN}{path}privacy/', hrefs)
+                self.assertFalse([h for h in hrefs if h and h.startswith('/selah/')])
 
     def test_camera_download_buttons_open_the_current_app(self):
         for path in ['/', *CAMERA.values()]:
@@ -104,7 +114,7 @@ process.stdout.write(JSON.stringify(redirects));
                 self.assertFalse(any('id6742352829' in u for u in links))
 
     def test_app_schema_identifies_both_install_destinations(self):
-        for path in [*SELAH.values(), *CAMERA.values(), '/biblical-dict/']:
+        for path in [*CAMERA.values(), '/biblical-dict/']:
             with self.subTest(path=path):
                 app = Document(path).apps()[0]
                 for key in ['installUrl', 'downloadUrl']:
@@ -133,8 +143,9 @@ process.stdout.write(JSON.stringify(redirects));
         tree = ET.parse(ROOT / 'sitemap.xml')
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
         urls = {v.text for v in tree.findall('s:url/s:loc', ns)}
-        for path in [*HOME.values(), *SELAH.values(), *CAMERA.values(), '/biblical-dict/']:
+        for path in [*HOME.values(), *CAMERA.values(), '/biblical-dict/']:
             self.assertIn(ORIGIN + path, urls)
+        self.assertFalse([u for u in urls if '/selah/' in u], 'Selah pages are listed in the Selah site\'s own sitemap')
 
     def test_camera_document_links_preserve_the_selected_language(self):
         for lang, path in CAMERA.items():
@@ -192,7 +203,7 @@ process.stdout.write(JSON.stringify(results));
         self.assertFalse(any('/selah/app' in loc for loc in locs))
 
     def test_landing_links_and_assets_resolve_in_published_tree(self):
-        paths = set([*HOME.values(), *SELAH.values(), *CAMERA.values(), '/biblical-dict/', '/selah/app/'])
+        paths = set([*HOME.values(), *SELAH, *CAMERA.values(), '/biblical-dict/', '/selah/app/'])
         for path in paths:
             with self.subTest(path=path):
                 for tag, attrs in Document(path).tags:

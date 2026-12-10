@@ -1,0 +1,618 @@
+{
+ "ko": {
+  "title": "Studio HEVV — 작고 다정한 디지털 제품을 만드는 스튜디오",
+  "description": "Studio HEVV(스튜디오 헤브)는 예배 말씀 노트 앱 셀라, 영수증 감성 카메라 Receipt Roll, 성경 원어 사전, 인스타 DM 분석, 온라인 젠더리빌 등 작고 쓸모 있는 디지털 제품을 만드는 독립 소프트웨어 스튜디오입니다.",
+  "skip": "본문으로 건너뛰기",
+  "home_label": "Studio HEVV 홈",
+  "nav_label": "주 메뉴",
+  "nav_products": "서비스",
+  "nav_policies": "약관 및 정책",
+  "lang_label": "언어 선택",
+  "h1": "작고 세심한 디지털 제품을 만드는 독립 소프트웨어 스튜디오입니다.",
+  "intro": "명확함과 차분한 사용자 경험, 오래도록 이어지는 유용성을 중요하게 생각하며 소프트웨어를 디자인하고 개발합니다.",
+  "products_intro": "차분하고 유용하며, 오래도록 편안하게 사용할 수 있는 목적이 분명한 소프트웨어를 만듭니다.",
+  "products": [
+   {
+    "href": "/selah/",
+    "name": "셀라 (Selah)",
+    "desc": "예배 말씀 노트 앱. 말씀을 듣고, 기록하고, 삶으로 살아내도록.",
+    "links": [
+     [
+      "https://apps.apple.com/app/apple-store/id6779875313?pt=128948450&ct=studio-hevv-selah&mt=8",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.selah",
+      "Google Play",
+      false
+     ],
+     [
+      "/policies.html?product=selah&type=terms",
+      "이용약관",
+      false
+     ],
+     [
+      "/policies.html?product=selah&type=privacy",
+      "개인정보 처리방침",
+      false
+     ]
+    ]
+   },
+   {
+    "href": "/receipt-cam/ko/",
+    "name": "Receipt Roll",
+    "desc": "찍은 순간을 감열지 영수증 이미지로 남기는 레트로 감성 카메라 앱.",
+    "links": [
+     [
+      "https://apps.apple.com/app/id6793950109",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.receipt_cam",
+      "Google Play",
+      false
+     ],
+     [
+      "/receipt-cam/terms/?lang=ko",
+      "이용약관",
+      false
+     ],
+     [
+      "/receipt-cam/privacy/?lang=ko",
+      "개인정보 처리방침",
+      false
+     ]
+    ]
+   },
+   {
+    "href": "/biblical-dict/",
+    "name": "성경 원어 사전",
+    "desc": "히브리어·헬라어 스트롱 원어 사전 및 형태소 본문 검색.",
+    "links": [
+     [
+      "https://apps.apple.com/app/apple-store/id6785055025",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.biblical_dict",
+      "Google Play",
+      false
+     ],
+     [
+      "/biblical-dict/privacy/",
+      "개인정보 처리방침",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "https://minion.toss.im/VopskHmr",
+    "name": "우주 황금 모으기",
+    "desc": "토스 앱 내 우주 테마 자원 채굴 미니앱. 우주 황금을 모아 토스 포인트로 환전하세요.",
+    "links": [
+     [
+      "https://minion.toss.im/VopskHmr",
+      "앱 열기",
+      false
+     ],
+     [
+      "/space-goldrush/terms/",
+      "이용약관",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "/insta-dm/",
+    "name": "인스타 DM 분석하기",
+    "desc": "인스타 DM 데이터로 노력·애정을 진단. 우리 둘 중 누가 더 진심일까요?",
+    "links": [
+     [
+      "https://minion.toss.im/v8My6ttg",
+      "앱 열기",
+      false
+     ],
+     [
+      "/insta-dm/terms/",
+      "이용약관",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "/gender-reveal/",
+    "name": "온라인 젠더 리빌",
+    "desc": "링크로 보내는 성별 공개 초대장. 투표하고 공개 애니메이션으로 딸·아들을 확인하세요.",
+    "links": [
+     [
+      "https://minion.toss.im/L0puUEuy",
+      "앱 열기",
+      false
+     ],
+     [
+      "/gender-reveal/privacy/",
+      "개인정보 처리방침",
+      true
+     ]
+    ]
+   }
+  ],
+  "alts": [
+   "Receipt Roll 앱 아이콘",
+   "성경 원어 사전 앱 아이콘",
+   "우주 황금 모으기 썸네일",
+   "인스타 DM 분석하기 썸네일",
+   "온라인 젠더 리빌 썸네일"
+  ],
+  "toss_title": "토스 미니앱",
+  "toss_label": "토스 미니앱 가로 카드 목록",
+  "docs_title": "약관 및 정책",
+  "docs_link": "문서 전체 보기",
+  "languages_label": "언어"
+ },
+ "en": {
+  "title": "Studio HEVV — Small, thoughtful digital products",
+  "description": "Studio HEVV is an independent software studio creating small, thoughtful digital products, including Selah, Receipt Roll, Biblical Dictionary, Instagram DM Analysis, and Online Gender Reveal.",
+  "skip": "Skip to content",
+  "home_label": "Studio HEVV home",
+  "nav_label": "Main navigation",
+  "nav_products": "Products",
+  "nav_policies": "Terms & policies",
+  "lang_label": "Language",
+  "h1": "An independent software studio focused on building small, thoughtful digital products.",
+  "intro": "We design and develop software that values clarity, calm user experiences, and long-term usefulness.",
+  "products_intro": "We build focused software products designed to be calm, useful, and easy to live with over time.",
+  "products": [
+   {
+    "href": "/selah/en/",
+    "name": "Selah",
+    "desc": "A worship notes app. Listen to the Word, write it down, and live it out.",
+    "links": [
+     [
+      "https://apps.apple.com/app/apple-store/id6779875313?pt=128948450&ct=studio-hevv-selah&mt=8",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.selah",
+      "Google Play",
+      false
+     ],
+     [
+      "/policies.html?product=selah&type=terms",
+      "Terms of service",
+      false
+     ],
+     [
+      "/policies.html?product=selah&type=privacy",
+      "Privacy policy",
+      false
+     ]
+    ]
+   },
+   {
+    "href": "/receipt-cam/",
+    "name": "Receipt Roll",
+    "desc": "A retro camera app that turns your photos into thermal receipt images on screen, ready to save to your photo album.",
+    "links": [
+     [
+      "https://apps.apple.com/app/id6793950109",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.receipt_cam",
+      "Google Play",
+      false
+     ],
+     [
+      "/receipt-cam/terms/?lang=en",
+      "Terms of service",
+      false
+     ],
+     [
+      "/receipt-cam/privacy/?lang=en",
+      "Privacy policy",
+      false
+     ]
+    ]
+   },
+   {
+    "href": "/biblical-dict/",
+    "name": "Biblical Dictionary",
+    "desc": "A Hebrew and Greek Strong’s dictionary with morphological text search.",
+    "links": [
+     [
+      "https://apps.apple.com/app/apple-store/id6785055025",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.biblical_dict",
+      "Google Play",
+      false
+     ],
+     [
+      "/biblical-dict/privacy/",
+      "Privacy policy (Korean)",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "https://minion.toss.im/VopskHmr",
+    "name": "Space Goldrush",
+    "desc": "A space-themed resource-mining mini app in Toss. Collect space gold and exchange it for Toss points.",
+    "links": [
+     [
+      "https://minion.toss.im/VopskHmr",
+      "Open app",
+      false
+     ],
+     [
+      "/space-goldrush/terms/",
+      "Terms of service (Korean)",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "/insta-dm/",
+    "name": "Instagram DM Analysis",
+    "desc": "Explore effort and affection through your Instagram DM data. Which of you is more invested?",
+    "links": [
+     [
+      "https://minion.toss.im/v8My6ttg",
+      "Open app",
+      false
+     ],
+     [
+      "/insta-dm/terms/",
+      "Terms of service (Korean)",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "/gender-reveal/",
+    "name": "Online Gender Reveal",
+    "desc": "Send a gender-reveal invitation by link. Vote, then discover the answer with a reveal animation.",
+    "links": [
+     [
+      "https://minion.toss.im/L0puUEuy",
+      "Open app",
+      false
+     ],
+     [
+      "/gender-reveal/privacy/",
+      "Privacy policy (Korean)",
+      true
+     ]
+    ]
+   }
+  ],
+  "alts": [
+   "Receipt Roll app icon",
+   "Biblical Dictionary app icon",
+   "Space Goldrush thumbnail",
+   "Instagram DM Analysis thumbnail",
+   "Online Gender Reveal thumbnail"
+  ],
+  "toss_title": "Toss mini apps",
+  "toss_label": "Horizontal card list of Toss mini apps",
+  "docs_title": "Terms & policies",
+  "docs_link": "View all documents",
+  "languages_label": "Languages"
+ },
+ "es": {
+  "title": "Studio HEVV: productos digitales pequeños y bien pensados",
+  "description": "Studio HEVV es un estudio de software independiente que crea productos digitales pequeños y bien pensados, como Selah, Receipt Roll, el Diccionario bíblico de idiomas originales, el análisis de mensajes de Instagram y el anuncio virtual del sexo del bebé.",
+  "skip": "Saltar al contenido",
+  "home_label": "Inicio de Studio HEVV",
+  "nav_label": "Navegación principal",
+  "nav_products": "Productos",
+  "nav_policies": "Términos y políticas",
+  "lang_label": "Idioma",
+  "h1": "Un estudio de software independiente dedicado a crear productos digitales pequeños y bien pensados.",
+  "intro": "Diseñamos y desarrollamos software con claridad, experiencias tranquilas y utilidad a largo plazo.",
+  "products_intro": "Creamos productos de software enfocados, tranquilos, útiles y fáciles de incorporar a la vida diaria.",
+  "products": [
+   {
+    "href": "/selah/es/",
+    "name": "Selah",
+    "desc": "Una app para tomar notas durante el culto. Escucha la Palabra, anótala y ponla en práctica.",
+    "links": [
+     [
+      "https://apps.apple.com/app/apple-store/id6779875313?pt=128948450&ct=studio-hevv-selah&mt=8",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.selah",
+      "Google Play",
+      false
+     ],
+     [
+      "/policies.html?product=selah&type=terms",
+      "Términos del servicio",
+      false
+     ],
+     [
+      "/policies.html?product=selah&type=privacy",
+      "Política de privacidad",
+      false
+     ]
+    ]
+   },
+   {
+    "href": "/receipt-cam/es/",
+    "name": "Receipt Roll",
+    "desc": "Una app de cámara retro que convierte tus fotos en imágenes de recibos térmicos en pantalla, para que puedas guardarlas en tu álbum de fotos.",
+    "links": [
+     [
+      "https://apps.apple.com/app/id6793950109",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.receipt_cam",
+      "Google Play",
+      false
+     ],
+     [
+      "/receipt-cam/terms/?lang=es",
+      "Términos del servicio",
+      false
+     ],
+     [
+      "/receipt-cam/privacy/?lang=es",
+      "Política de privacidad",
+      false
+     ]
+    ]
+   },
+   {
+    "href": "/biblical-dict/",
+    "name": "Diccionario bíblico de idiomas originales",
+    "desc": "Un diccionario Strong de hebreo y griego con búsqueda morfológica en el texto.",
+    "links": [
+     [
+      "https://apps.apple.com/app/apple-store/id6785055025",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.biblical_dict",
+      "Google Play",
+      false
+     ],
+     [
+      "/biblical-dict/privacy/",
+      "Política de privacidad (coreano)",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "https://minion.toss.im/VopskHmr",
+    "name": "Fiebre del oro espacial",
+    "desc": "Una miniapp de minería espacial en Toss. Reúne oro espacial y cámbialo por puntos de Toss.",
+    "links": [
+     [
+      "https://minion.toss.im/VopskHmr",
+      "Abrir app",
+      false
+     ],
+     [
+      "/space-goldrush/terms/",
+      "Términos del servicio (coreano)",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "/insta-dm/",
+    "name": "Análisis de mensajes de Instagram",
+    "desc": "Descubre cuánto esfuerzo y cariño hay en sus mensajes de Instagram. ¿Quién de los dos se implica más?",
+    "links": [
+     [
+      "https://minion.toss.im/v8My6ttg",
+      "Abrir app",
+      false
+     ],
+     [
+      "/insta-dm/terms/",
+      "Términos del servicio (coreano)",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "/gender-reveal/",
+    "name": "Anuncio virtual del sexo del bebé",
+    "desc": "Envía un enlace de invitación para revelar el sexo del bebé. Voten y descubran el resultado con una animación.",
+    "links": [
+     [
+      "https://minion.toss.im/L0puUEuy",
+      "Abrir app",
+      false
+     ],
+     [
+      "/gender-reveal/privacy/",
+      "Política de privacidad (coreano)",
+      true
+     ]
+    ]
+   }
+  ],
+  "alts": [
+   "Icono de Receipt Roll",
+   "Icono del Diccionario bíblico",
+   "Miniatura de Fiebre del oro espacial",
+   "Miniatura del análisis de mensajes de Instagram",
+   "Miniatura del anuncio virtual del sexo del bebé"
+  ],
+  "toss_title": "Miniapps de Toss",
+  "toss_label": "Lista horizontal de miniapps de Toss",
+  "docs_title": "Términos y políticas",
+  "docs_link": "Ver todos los documentos",
+  "languages_label": "Idiomas"
+ },
+ "pt-BR": {
+  "title": "Studio HEVV: produtos digitais pequenos e bem pensados",
+  "description": "Studio HEVV é um estúdio independente de software que cria produtos digitais pequenos e bem pensados, como Selah, Receipt Roll, o Dicionário bíblico de línguas originais, a análise de mensagens do Instagram e a revelação virtual do sexo do bebê.",
+  "skip": "Pular para o conteúdo",
+  "home_label": "Início do Studio HEVV",
+  "nav_label": "Navegação principal",
+  "nav_products": "Produtos",
+  "nav_policies": "Termos e políticas",
+  "lang_label": "Idioma",
+  "h1": "Um estúdio independente de software dedicado a criar produtos digitais pequenos e bem pensados.",
+  "intro": "Criamos e desenvolvemos software que valoriza a clareza, experiências tranquilas e utilidade duradoura.",
+  "products_intro": "Criamos produtos de software objetivos, tranquilos, úteis e fáceis de incorporar ao dia a dia.",
+  "products": [
+   {
+    "href": "/selah/pt-br/",
+    "name": "Selah",
+    "desc": "Um app para fazer anotações durante o culto. Ouça a Palavra, registre-a e coloque-a em prática.",
+    "links": [
+     [
+      "https://apps.apple.com/app/apple-store/id6779875313?pt=128948450&ct=studio-hevv-selah&mt=8",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.selah",
+      "Google Play",
+      false
+     ],
+     [
+      "/policies.html?product=selah&type=terms",
+      "Termos de serviço",
+      false
+     ],
+     [
+      "/policies.html?product=selah&type=privacy",
+      "Política de privacidade",
+      false
+     ]
+    ]
+   },
+   {
+    "href": "/receipt-cam/pt-pt/",
+    "name": "Receipt Roll",
+    "desc": "Um app de câmera retrô que transforma suas fotos em imagens de recibos térmicos na tela, para salvar no álbum de fotos.",
+    "links": [
+     [
+      "https://apps.apple.com/app/id6793950109",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.receipt_cam",
+      "Google Play",
+      false
+     ],
+     [
+      "/receipt-cam/terms/?lang=pt-PT",
+      "Termos de serviço",
+      false
+     ],
+     [
+      "/receipt-cam/privacy/?lang=pt-PT",
+      "Política de privacidade",
+      false
+     ]
+    ]
+   },
+   {
+    "href": "/biblical-dict/",
+    "name": "Dicionário bíblico de línguas originais",
+    "desc": "Um dicionário Strong de hebraico e grego com busca morfológica no texto.",
+    "links": [
+     [
+      "https://apps.apple.com/app/apple-store/id6785055025",
+      "App Store",
+      false
+     ],
+     [
+      "https://play.google.com/store/apps/details?id=com.studio_hevv.biblical_dict",
+      "Google Play",
+      false
+     ],
+     [
+      "/biblical-dict/privacy/",
+      "Política de privacidade (coreano)",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "https://minion.toss.im/VopskHmr",
+    "name": "Corrida do ouro espacial",
+    "desc": "Um miniapp de mineração espacial no Toss. Colete ouro espacial e troque por pontos Toss.",
+    "links": [
+     [
+      "https://minion.toss.im/VopskHmr",
+      "Abrir app",
+      false
+     ],
+     [
+      "/space-goldrush/terms/",
+      "Termos de serviço (coreano)",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "/insta-dm/",
+    "name": "Análise de mensagens do Instagram",
+    "desc": "Descubra quanto esforço e carinho há nas mensagens do Instagram. Qual de vocês se dedica mais?",
+    "links": [
+     [
+      "https://minion.toss.im/v8My6ttg",
+      "Abrir app",
+      false
+     ],
+     [
+      "/insta-dm/terms/",
+      "Termos de serviço (coreano)",
+      true
+     ]
+    ]
+   },
+   {
+    "href": "/gender-reveal/",
+    "name": "Revelação virtual do sexo do bebê",
+    "desc": "Envie um convite por link para revelar o sexo do bebê. Votem e descubram o resultado com uma animação.",
+    "links": [
+     [
+      "https://minion.toss.im/L0puUEuy",
+      "Abrir app",
+      false
+     ],
+     [
+      "/gender-reveal/privacy/",
+      "Política de privacidade (coreano)",
+      true
+     ]
+    ]
+   }
+  ],
+  "alts": [
+   "Ícone do Receipt Roll",
+   "Ícone do Dicionário bíblico",
+   "Miniatura da Corrida do ouro espacial",
+   "Miniatura da análise de mensagens do Instagram",
+   "Miniatura da revelação virtual do sexo do bebê"
+  ],
+  "toss_title": "Miniapps do Toss",
+  "toss_label": "Lista horizontal de miniapps do Toss",
+  "docs_title": "Termos e políticas",
+  "docs_link": "Ver todos os documentos",
+  "languages_label": "Idiomas"
+ }
+}

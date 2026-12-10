@@ -1,8 +1,17 @@
 'use strict';
-/* Home page behaviour: the phone stage, scroll reveals and the copy button.
+/* Home page behaviour: the header line, the phone stage, scroll reveals and the copy button.
    The page reads fine without this file; it only adds movement. */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.add('js');
+
+  /* ── Header: draw its bottom line once the page has scrolled ── */
+  const header = document.querySelector('[data-header]');
+  if (header) {
+    const mark = () => header.classList.toggle('is-stuck', window.scrollY > 4);
+    window.addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
 
   /* ── Scroll reveal ── */
   const revealItems = document.querySelectorAll('[data-reveal]');

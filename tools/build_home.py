@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://studio-hevv.com'
-ASSET_VERSION = '20261211'
+ASSET_VERSION = '20261211b'
 EMAIL = 'contact@studio-hevv.com'
 CURRENT = ' aria-current="page"'
 HREFLANG_KO = ' hreflang="ko"'
@@ -151,130 +151,135 @@ PRODUCTS = [
 
 TEXT = {
     'ko': {
-        'title': 'Studio HEVV — 토스 안에서 돌아가는 작고 세심한 미니앱',
+        'title': 'Studio HEVV — 작고 세심한 미니앱을 만드는 스튜디오',
         'description': 'Studio HEVV(스튜디오 헤브)는 토스 앱 안에서 바로 열리는 작고 세심한 미니앱을 만드는 스튜디오입니다. 한 줄 일기 편지, 마니또, 삼행시 백일장 등 미니앱 {count}개와 Receipt Roll, 성경 원어 사전을 만듭니다.',
         'skip': '본문으로 건너뛰기',
         'home_label': 'Studio HEVV 홈',
         'nav_label': '주 메뉴', 'lang_label': '언어',
-        'nav_apps': '미니앱', 'nav_how': '만드는 방식', 'nav_contact': '문의',
-        'eyebrow': '미니앱 스튜디오',
-        'h1': ['토스 안에서 돌아가는', '작고 세심한 미니앱을 만듭니다.'],
-        'lead': 'Studio HEVV는 토스 앱 안에서 바로 열리는 작은 앱을 만드는 스튜디오예요. 작게 만들고, 두 번 확인합니다.',
-        'cta': '미니앱 {count}개 보기',
+        'nav_apps': '미니앱', 'nav_how': '만드는 방식', 'nav_more': '스토어 앱', 'nav_contact': '문의하기',
+        'eyebrow': ['미니앱 스튜디오', '토스 앱 안에서', '{count}개 운영 중'],
+        'h1': ['작고 세심한', '미니앱을', '만듭니다.'],
+        'lead': 'Studio HEVV는 토스 앱 안에서 바로 열리는 작은 앱을 만드는 스튜디오예요. 따로 설치하지 않아도 토스에서 바로 쓸 수 있어요.',
+        'cta': '미니앱 {count}개 보기', 'cta_mail': '메일 보내기',
         'stage_label': '미니앱 화면 미리보기',
         'screen_alt': '{name} 화면',
         'prev': '이전 화면', 'next': '다음 화면', 'pause': '자동 넘김 멈추기', 'play': '자동 넘김 켜기',
-        'apps_label': '미니앱', 'apps_title': '지금 토스 앱 안에서 열리는 미니앱',
-        'apps_note': '따로 설치하지 않고 토스 앱 안에서 바로 열려요. 링크가 없는 앱은 토스 앱에서 이름으로 검색해 보세요.',
-        'apps_order': '최근 출시순',
-        'col_no': 'No.', 'col_app': '미니앱', 'col_desc': '한 줄 소개', 'col_category': '분류', 'col_released': '출시',
-        'open': '토스에서 열기', 'open_label': '{name} 토스에서 열기',
-        'how_label': '만드는 방식', 'how_title': '작게 만들고, 두 번 확인합니다.',
+        'statement_label': '우리가 믿는 것',
+        'statement': ('기능이 많은 앱보다 한 가지를 잘하는 앱이 좋다고 믿어요.', '그래서 작게 만들고, 두 번 확인합니다.'),
+        'apps_label': '미니앱', 'apps_title': ['지금 토스 앱 안에서', '열리는 미니앱 {count}개'],
+        'apps_note': '최근에 나온 순서예요. 링크가 없는 앱은 토스 앱에서 이름으로 검색해 보세요.',
+        'open': '토스에서 열기', 'open_label': '토스에서 열기: {name}',
+        'how_label': '만드는 방식', 'how_title': ['세 가지를 지키며', '만듭니다.'],
         'how': [('작게', '한 앱은 한 가지 일만 해요. 설명 없이도 바로 쓸 수 있는 크기로 만듭니다.'),
                 ('세심하게', '버튼 하나, 문장 하나를 두 번씩 확인해요. 화면이 작을수록 작은 차이가 크게 보이니까요.'),
                 ('꾸준히', '내놓은 뒤에도 계속 고치고 다듬어요. 쓰는 분들의 의견이 다음 수정이 됩니다.')],
-        'more_label': '토스 밖에서', 'more_title': '스토어에서 받는 앱도 만들어요.',
+        'more_label': '스토어 앱', 'more_title': ['스토어에서 받는', '앱도 만들어요.'],
         'terms': '이용약관', 'privacy': '개인정보 처리방침', 'korean_only': '',
         'store_label': '{name} {store}', 'terms_label': '{name} 이용약관', 'privacy_label': '{name} 개인정보 처리방침',
-        'contact_label': '문의', 'contact_title': '메일로 이야기해요.',
+        'contact_label': '문의', 'contact_title': ['메일로', '이야기해요.'],
         'contact_note': '제안, 제휴, 앱에 대한 의견 모두 반가워요.',
         'copy': '주소 복사', 'copied': '복사했어요', 'copy_failed': '복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.',
         'policies': '약관 및 정책', 'brand': '브랜드', 'footer_label': '바닥글',
     },
     'en': {
-        'title': 'Studio HEVV — Small, careful mini apps inside the Toss app',
+        'title': 'Studio HEVV — A studio for small, careful mini apps',
         'description': 'Studio HEVV is a studio that makes small, careful mini apps that open right inside the Toss app in Korea: {count} mini apps including One Line Diary, Manito and Samhaengsi, plus Receipt Roll and Biblical Dictionary.',
         'skip': 'Skip to content',
         'home_label': 'Studio HEVV home',
         'nav_label': 'Main menu', 'lang_label': 'Language',
-        'nav_apps': 'Mini apps', 'nav_how': 'How we work', 'nav_contact': 'Contact',
-        'eyebrow': 'Mini app studio',
-        'h1': ['Small, careful mini apps', 'that live inside the Toss app.'],
-        'lead': 'Studio HEVV makes small apps that open right inside Toss, the Korean finance app. We keep them small and check them twice.',
-        'cta': 'See all {count} mini apps',
+        'nav_apps': 'Mini apps', 'nav_how': 'How we work', 'nav_more': 'Store apps', 'nav_contact': 'Contact',
+        'eyebrow': ['Mini app studio', 'Inside the Toss app', '{count} live'],
+        'h1': ['Small,', 'careful', 'mini apps.'],
+        'lead': 'Studio HEVV makes small apps that open right inside Toss, the Korean finance app. There is nothing extra to install: they just open in Toss.',
+        'cta': 'See all {count} mini apps', 'cta_mail': 'Email us',
         'stage_label': 'Mini app screen preview',
         'screen_alt': '{name} screen',
         'prev': 'Previous screen', 'next': 'Next screen', 'pause': 'Pause auto-advance', 'play': 'Start auto-advance',
-        'apps_label': 'Mini apps', 'apps_title': 'Mini apps open inside the Toss app right now',
-        'apps_note': 'They open inside the Toss app with nothing extra to install, and are in Korean. Where there is no link, search for the app by its Korean name in the Toss app.',
-        'apps_order': 'Newest first',
-        'col_no': 'No.', 'col_app': 'Mini app', 'col_desc': 'In one line', 'col_category': 'Category', 'col_released': 'Released',
-        'open': 'Open in Toss', 'open_label': 'Open {name} in Toss',
-        'how_label': 'How we work', 'how_title': 'Keep it small. Check it twice.',
+        'statement_label': 'What we believe',
+        'statement': ('We would rather make an app that does one thing well than one that does everything.', 'So we keep it small and check it twice.'),
+        'apps_label': 'Mini apps', 'apps_title': ['{count} mini apps open inside', 'the Toss app right now'],
+        'apps_note': 'Newest first. The apps are in Korean. Where there is no link, search for the app by its Korean name in the Toss app.',
+        'open': 'Open in Toss', 'open_label': 'Open in Toss: {name}',
+        'how_label': 'How we work', 'how_title': ['Three things', 'we hold to.'],
         'how': [('Small', 'One app does one thing. We size it so you can use it right away, with no explanation.'),
                 ('Careful', 'We check every button and every sentence twice. The smaller the screen, the more a small difference shows.'),
                 ('Steady', 'We keep fixing and polishing after launch. What people tell us becomes the next change.')],
-        'more_label': 'Outside Toss', 'more_title': 'We also make apps you get from the stores.',
+        'more_label': 'Store apps', 'more_title': ['We also make apps', 'you get from the stores.'],
         'terms': 'Terms of service', 'privacy': 'Privacy policy', 'korean_only': ' (Korean)',
         'store_label': '{name} on {store}', 'terms_label': '{name} terms of service', 'privacy_label': '{name} privacy policy',
-        'contact_label': 'Contact', 'contact_title': 'Talk to us by email.',
+        'contact_label': 'Contact', 'contact_title': ['Talk to us', 'by email.'],
         'contact_note': 'Proposals, partnerships and thoughts on our apps are all welcome.',
         'copy': 'Copy address', 'copied': 'Copied', 'copy_failed': 'Could not copy. Press and hold the address to copy it.',
         'policies': 'Terms & policies', 'brand': 'Brand', 'footer_label': 'Footer',
     },
     'es': {
-        'title': 'Studio HEVV — Miniapps pequeñas y cuidadas dentro de la app Toss',
+        'title': 'Studio HEVV — Un estudio de miniapps pequeñas y cuidadas',
         'description': 'Studio HEVV es un estudio que crea miniapps pequeñas y cuidadas que se abren dentro de la app Toss en Corea: {count} miniapps, entre ellas One Line Diary, Manito y Samhaengsi, además de Receipt Roll y el Diccionario bíblico.',
         'skip': 'Saltar al contenido',
         'home_label': 'Inicio de Studio HEVV',
         'nav_label': 'Menú principal', 'lang_label': 'Idioma',
-        'nav_apps': 'Miniapps', 'nav_how': 'Cómo trabajamos', 'nav_contact': 'Contacto',
-        'eyebrow': 'Estudio de miniapps',
-        'h1': ['Miniapps pequeñas y cuidadas', 'que viven dentro de la app Toss.'],
-        'lead': 'Studio HEVV crea apps pequeñas que se abren dentro de Toss, la app financiera coreana. Las hacemos pequeñas y las revisamos dos veces.',
-        'cta': 'Ver las {count} miniapps',
+        'nav_apps': 'Miniapps', 'nav_how': 'Cómo trabajamos', 'nav_more': 'Apps de tienda', 'nav_contact': 'Contacto',
+        'eyebrow': ['Estudio de miniapps', 'Dentro de la app Toss', '{count} en marcha'],
+        'h1': ['Miniapps', 'pequeñas', 'y cuidadas.'],
+        'lead': 'Studio HEVV crea apps pequeñas que se abren dentro de Toss, la app financiera coreana. No hay que instalar nada más: se abren directamente en Toss.',
+        'cta': 'Ver las {count} miniapps', 'cta_mail': 'Escríbenos',
         'stage_label': 'Vista previa de pantallas de miniapps',
         'screen_alt': 'Pantalla de {name}',
         'prev': 'Pantalla anterior', 'next': 'Pantalla siguiente', 'pause': 'Pausar el avance automático', 'play': 'Activar el avance automático',
-        'apps_label': 'Miniapps', 'apps_title': 'Miniapps abiertas ahora dentro de la app Toss',
-        'apps_note': 'Se abren dentro de la app Toss sin instalar nada más y están en coreano. Si una app no tiene enlace, búscala por su nombre coreano en la app Toss.',
-        'apps_order': 'Las más recientes primero',
-        'col_no': 'N.º', 'col_app': 'Miniapp', 'col_desc': 'En una línea', 'col_category': 'Categoría', 'col_released': 'Lanzamiento',
-        'open': 'Abrir en Toss', 'open_label': 'Abrir {name} en Toss',
-        'how_label': 'Cómo trabajamos', 'how_title': 'Hazlo pequeño. Revísalo dos veces.',
+        'statement_label': 'Lo que creemos',
+        'statement': ('Preferimos una app que hace bien una sola cosa a una que lo hace todo.', 'Por eso las hacemos pequeñas y las revisamos dos veces.'),
+        'apps_label': 'Miniapps', 'apps_title': ['{count} miniapps abiertas ahora', 'dentro de la app Toss'],
+        'apps_note': 'Las más recientes primero. Están en coreano. Si una app no tiene enlace, búscala por su nombre coreano en la app Toss.',
+        'open': 'Abrir en Toss', 'open_label': 'Abrir en Toss: {name}',
+        'how_label': 'Cómo trabajamos', 'how_title': ['Tres cosas', 'que mantenemos.'],
         'how': [('Pequeño', 'Cada app hace una sola cosa. La dejamos en un tamaño que se usa al instante, sin explicaciones.'),
                 ('Cuidado', 'Revisamos dos veces cada botón y cada frase. Cuanto más pequeña es la pantalla, más se nota una pequeña diferencia.'),
                 ('Constante', 'Seguimos corrigiendo y puliendo después del lanzamiento. Lo que nos cuentan se convierte en el siguiente cambio.')],
-        'more_label': 'Fuera de Toss', 'more_title': 'También hacemos apps que se descargan de las tiendas.',
+        'more_label': 'Apps de tienda', 'more_title': ['También hacemos apps', 'para descargar de las tiendas.'],
         'terms': 'Términos del servicio', 'privacy': 'Política de privacidad', 'korean_only': ' (coreano)',
         'store_label': '{name} en {store}', 'terms_label': 'Términos del servicio de {name}', 'privacy_label': 'Política de privacidad de {name}',
-        'contact_label': 'Contacto', 'contact_title': 'Hablemos por correo.',
+        'contact_label': 'Contacto', 'contact_title': ['Hablemos', 'por correo.'],
         'contact_note': 'Propuestas, colaboraciones y opiniones sobre nuestras apps: todo es bienvenido.',
         'copy': 'Copiar dirección', 'copied': 'Copiada', 'copy_failed': 'No se pudo copiar. Mantén pulsada la dirección para copiarla.',
         'policies': 'Términos y políticas', 'brand': 'Marca', 'footer_label': 'Pie de página',
     },
     'pt': {
-        'title': 'Studio HEVV — Miniapps pequenos e caprichados dentro do app Toss',
+        'title': 'Studio HEVV — Um estúdio de miniapps pequenos e caprichados',
         'description': 'O Studio HEVV é um estúdio que cria miniapps pequenos e caprichados que abrem dentro do app Toss na Coreia: {count} miniapps, entre eles One Line Diary, Manito e Samhaengsi, além do Receipt Roll e do Dicionário bíblico.',
         'skip': 'Pular para o conteúdo',
         'home_label': 'Início do Studio HEVV',
         'nav_label': 'Menu principal', 'lang_label': 'Idioma',
-        'nav_apps': 'Miniapps', 'nav_how': 'Como trabalhamos', 'nav_contact': 'Contato',
-        'eyebrow': 'Estúdio de miniapps',
-        'h1': ['Miniapps pequenos e caprichados', 'que vivem dentro do app Toss.'],
-        'lead': 'O Studio HEVV cria apps pequenos que abrem dentro do Toss, o app financeiro coreano. Fazemos pequeno e conferimos duas vezes.',
-        'cta': 'Ver os {count} miniapps',
+        'nav_apps': 'Miniapps', 'nav_how': 'Como trabalhamos', 'nav_more': 'Apps de loja', 'nav_contact': 'Contato',
+        'eyebrow': ['Estúdio de miniapps', 'Dentro do app Toss', '{count} no ar'],
+        'h1': ['Miniapps', 'pequenos e', 'caprichados.'],
+        'lead': 'O Studio HEVV cria apps pequenos que abrem dentro do Toss, o app financeiro coreano. Não precisa instalar mais nada: eles abrem direto no Toss.',
+        'cta': 'Ver os {count} miniapps', 'cta_mail': 'Mande um e-mail',
         'stage_label': 'Prévia das telas dos miniapps',
         'screen_alt': 'Tela do {name}',
         'prev': 'Tela anterior', 'next': 'Próxima tela', 'pause': 'Pausar o avanço automático', 'play': 'Ativar o avanço automático',
-        'apps_label': 'Miniapps', 'apps_title': 'Miniapps abertos agora dentro do app Toss',
-        'apps_note': 'Eles abrem dentro do app Toss sem instalar mais nada e estão em coreano. Se um app não tiver link, procure pelo nome em coreano no app Toss.',
-        'apps_order': 'Mais recentes primeiro',
-        'col_no': 'N.º', 'col_app': 'Miniapp', 'col_desc': 'Em uma linha', 'col_category': 'Categoria', 'col_released': 'Lançamento',
-        'open': 'Abrir no Toss', 'open_label': 'Abrir {name} no Toss',
-        'how_label': 'Como trabalhamos', 'how_title': 'Faça pequeno. Confira duas vezes.',
+        'statement_label': 'No que acreditamos',
+        'statement': ('Preferimos um app que faz bem uma coisa só a um que faz de tudo.', 'Por isso fazemos pequeno e conferimos duas vezes.'),
+        'apps_label': 'Miniapps', 'apps_title': ['{count} miniapps abertos agora', 'dentro do app Toss'],
+        'apps_note': 'Os mais recentes primeiro. Estão em coreano. Se um app não tiver link, procure pelo nome em coreano no app Toss.',
+        'open': 'Abrir no Toss', 'open_label': 'Abrir no Toss: {name}',
+        'how_label': 'Como trabalhamos', 'how_title': ['Três coisas', 'que mantemos.'],
         'how': [('Pequeno', 'Cada app faz uma coisa só. Deixamos em um tamanho que dá para usar na hora, sem explicação.'),
                 ('Caprichado', 'Conferimos duas vezes cada botão e cada frase. Quanto menor a tela, mais uma pequena diferença aparece.'),
                 ('Constante', 'Continuamos corrigindo e polindo depois do lançamento. O que as pessoas nos contam vira a próxima mudança.')],
-        'more_label': 'Fora do Toss', 'more_title': 'Também fazemos apps para baixar nas lojas.',
+        'more_label': 'Apps de loja', 'more_title': ['Também fazemos apps', 'para baixar nas lojas.'],
         'terms': 'Termos de serviço', 'privacy': 'Política de privacidade', 'korean_only': ' (coreano)',
         'store_label': '{name} na {store}', 'terms_label': 'Termos de serviço do {name}', 'privacy_label': 'Política de privacidade do {name}',
-        'contact_label': 'Contato', 'contact_title': 'Fale com a gente por e-mail.',
+        'contact_label': 'Contato', 'contact_title': ['Fale com a gente', 'por e-mail.'],
         'contact_note': 'Propostas, parcerias e opiniões sobre nossos apps são bem-vindas.',
         'copy': 'Copiar endereço', 'copied': 'Copiado', 'copy_failed': 'Não foi possível copiar. Toque e segure o endereço para copiar.',
         'policies': 'Termos e políticas', 'brand': 'Marca', 'footer_label': 'Rodapé',
     },
 }
+
+# Small line icons, drawn on a 16px grid.
+ICON_OUT = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>'
+ICON_DOWN = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"/></svg>'
+NEWLINE = '\n'
 
 
 def e(value):
@@ -285,7 +290,7 @@ def app_name(app, lang):
     """Visible name. Outside Korean the English title leads and the Korean name follows."""
     if lang == 'ko':
         return e(app['ko'])
-    return f'{e(app["en"])} <span class="row__native" lang="ko">{e(app["ko"])}</span>'
+    return f'{e(app["en"])} <span class="app__native" lang="ko">{e(app["ko"])}</span>'
 
 
 def plain_name(app, lang):
@@ -299,11 +304,26 @@ def logo(name, width, height, alt, cls=''):
             f'<img src="/brand/logo/{name}.svg" width="{width}" height="{height}" alt="{e(alt)}"></picture>')
 
 
+def lines(parts, count=None):
+    """Stack headline lines as blocks, with a space between them for screen readers and copy-paste."""
+    return ' '.join(f'<span class="line">{e(part.format(count=count))}</span>' for part in parts)
+
+
+def section_head(number, label, title, title_id, count=None, note=''):
+    note = f'{NEWLINE}        <p class="section__note">{e(note)}</p>' if note else ''
+    return f'''      <header class="section__head" data-reveal>
+        <p class="num"><span aria-hidden="true">{number:02d}</span>{e(label)}</p>
+        <h2 class="title" id="{title_id}">{lines(title, count)}</h2>{note}
+      </header>
+'''
+
+
 def head(lang, t, count):
     html_lang, path, og_locale, _, _ = LOCALES[lang]
     description = t['description'].format(count=count)
     alternates = ''.join(
-        f'  <link rel="alternate" hreflang="{LOCALES[code][0]}" href="{ORIGIN}{LOCALES[code][1]}">\n' for code in LOCALES)
+        f'  <link rel="alternate" hreflang="{LOCALES[code][0]}" href="{ORIGIN}{LOCALES[code][1]}">{NEWLINE}'
+        for code in LOCALES)
     schema = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
@@ -327,8 +347,8 @@ def head(lang, t, count):
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{e(t['title'])}</title>
   <meta name="description" content="{e(description)}">
-  <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/brand/social/apple-touch-icon.png">
   <link rel="canonical" href="{ORIGIN}{path}">
@@ -348,7 +368,6 @@ def head(lang, t, count):
   <link rel="preload" href="/assets/miniapps/{first_screen['slug']}/screen-1.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="/brand/tokens.css?v={ASSET_VERSION}">
   <link rel="stylesheet" href="/home.css?v={ASSET_VERSION}">
-  <script>document.documentElement.className = 'js';</script>
   <script src="/locale.js?v=seo-20261030" defer></script>
   <script src="/home.js?v={ASSET_VERSION}" defer></script>
   <script type="application/ld+json">
@@ -365,10 +384,13 @@ def header(lang, t):
         f'{CURRENT if code == lang else ""}>{label}<span class="visually-hidden"> {e(name)}</span></a>'
         for code, (html_lang, route, _, label, name) in LOCALES.items())
     return f'''  <a class="skip" href="#main">{e(t['skip'])}</a>
-  <header class="site-header wrap">
-    <a class="site-header__logo" href="{path}" aria-label="{e(t['home_label'])}">{logo('hevv-lockup', 117, 16, '')}</a>
-    <nav class="site-nav" aria-label="{e(t['nav_label'])}"><a href="#apps">{e(t['nav_apps'])}</a><a href="#how">{e(t['nav_how'])}</a><a href="#contact">{e(t['nav_contact'])}</a></nav>
-    <nav class="lang" aria-label="{e(t['lang_label'])}">{languages}</nav>
+  <header class="site-header" data-header>
+    <div class="wrap site-header__in">
+      <a class="site-header__logo" href="{path}" aria-label="{e(t['home_label'])}">{logo('hevv-wordmark', 137, 18, '')}</a>
+      <nav class="site-nav" aria-label="{e(t['nav_label'])}"><a href="#apps">{e(t['nav_apps'])}</a><a href="#how">{e(t['nav_how'])}</a><a href="#more">{e(t['nav_more'])}</a></nav>
+      <nav class="lang" aria-label="{e(t['lang_label'])}">{languages}</nav>
+      <a class="btn btn--sm site-header__cta" href="#contact">{e(t['nav_contact'])}</a>
+    </div>
   </header>
 '''
 
@@ -388,62 +410,61 @@ def hero(lang, t, count):
                           f'data-name="{e(name)}" aria-hidden="true">')
     total = len(screens)
     first = e(plain_name(screens[0], lang))
-    lines = ''.join(f'<span class="hero__line">{e(line)}</span> ' for line in t['h1']).strip()
+    eyebrow = '<i></i>'.join(f'<span>{e(part.format(count=count))}</span>' for part in t['eyebrow'])
     return f'''    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero__text">
-        <p class="eyebrow">{e(t['eyebrow'])}</p>
-        <h1 id="hero-title">{lines}</h1>
-        <p class="hero__lead">{e(t['lead'])}</p>
-        <p class="hero__cta"><a class="arrow-link" href="#apps">{e(t['cta'].format(count=count))} <span aria-hidden="true">↓</span></a></p>
+      <div class="hero__copy">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="display" id="hero-title">{lines(t['h1'])}</h1>
+        <p class="lead">{e(t['lead'])}</p>
+        <p class="actions"><a class="btn btn--lg" href="#apps">{e(t['cta'].format(count=count))}{ICON_DOWN}</a><a class="btn btn--lg btn--line" href="mailto:{EMAIL}">{e(t['cta_mail'])}{ICON_OUT}</a></p>
       </div>
       <figure class="stage" data-stage data-label-pause="{e(t['pause'])}" data-label-play="{e(t['play'])}" aria-label="{e(t['stage_label'])}">
         <div class="device"><div class="device__screen">
-          {(chr(10) + '          ').join(slides)}
+          {(NEWLINE + '          ').join(slides)}
         </div></div>
-        <p class="stage__meter" aria-hidden="true"><span class="stage__progress"><span></span></span><span class="stage__count"><span data-stage-index>01</span> / {total:02d}</span></p>
         <figcaption class="stage__bar">
           <span class="stage__name" data-stage-name>{first}</span>
+          <span class="stage__count" aria-hidden="true"><span data-stage-index>01</span> / {total:02d}</span>
           <span class="stage__controls">
-            <button type="button" data-stage-prev aria-label="{e(t['prev'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
-            <button type="button" data-stage-toggle aria-label="{e(t['pause'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M9.5 7v10M14.5 7v10"/><path class="icon-play" d="M9.5 7v10l8-5z"/></svg></button>
-            <button type="button" data-stage-next aria-label="{e(t['next'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+            <button type="button" data-stage-prev aria-label="{e(t['prev'])}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+            <button type="button" data-stage-toggle aria-label="{e(t['pause'])}"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-pause" d="M6 3.5v9M10 3.5v9"/><path class="icon-play" d="M5.5 3.5v9l7-4.5z"/></svg></button>
+            <button type="button" data-stage-next aria-label="{e(t['next'])}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
           </span>
+          <span class="stage__progress" aria-hidden="true"><span></span></span>
         </figcaption>
       </figure>
     </section>
 '''
 
 
+def statement_section(t):
+    quiet, strong = t['statement']
+    return f'''    <section class="statement wrap" aria-label="{e(t['statement_label'])}">
+      <p data-reveal>{e(quiet)} <em>{e(strong)}</em></p>
+    </section>
+'''
+
+
 def apps_section(lang, t, count):
-    rows = []
+    cards = []
     for number, app in enumerate(APPS, start=1):
         name = plain_name(app, lang)
         year, month = app['released'].split('-')
         link = ''
         if app['link']:
-            link = (f'<a class="row__open" href="{app["link"]}" rel="noopener" '
-                    f'aria-label="{e(t["open_label"].format(name=name))}">'
-                    f'<span class="row__open-text">{e(t["open"])}</span> <span aria-hidden="true">↗</span></a>')
-        rows.append(f'''          <li class="row{' row--link' if app['link'] else ''}" data-reveal>
-            <span class="row__no" aria-hidden="true">{number:02d}</span>
-            <img class="row__icon" src="/assets/miniapps/{app['slug']}/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
-            <h3 class="row__name">{app_name(app, lang)}</h3>
-            <p class="row__desc">{e(app['desc'][lang])}</p>
-            <p class="row__meta"><span class="row__category">{e(CATEGORIES[app['category']][lang])}</span><time class="row__date" datetime="{app['released']}">{year}.{month}</time></p>
-            {link}
+            link = (f'{NEWLINE}            <a class="app__open" href="{app["link"]}" rel="noopener" '
+                    f'aria-label="{e(t["open_label"].format(name=name))}">{e(t["open"])}{ICON_OUT}</a>')
+        cards.append(f'''          <li class="app{' app--link' if app['link'] else ''}" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/{app['slug']}/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">{number:02d}</span>
+            <h3 class="app__name">{app_name(app, lang)}</h3>
+            <p class="app__desc">{e(app['desc'][lang])}</p>
+            <p class="app__meta"><span>{e(CATEGORIES[app['category']][lang])}</span><i></i><time datetime="{app['released']}">{year}.{month}</time></p>{link}
           </li>''')
     return f'''    <section class="section wrap" id="apps" aria-labelledby="apps-title">
-      <p class="label" data-reveal><span>{e(t['apps_label'])}</span><span>{count:02d}</span></p>
-      <div class="section__head" data-reveal>
-        <h2 id="apps-title">{e(t['apps_title'])}</h2>
-        <p>{e(t['apps_note'])}</p>
-      </div>
-      <div class="index">
-        <p class="index__head" aria-hidden="true"><span>{e(t['col_no'])}</span><span>{e(t['col_app'])}</span><span>{e(t['col_desc'])}</span><span>{e(t['col_category'])}</span><span>{e(t['col_released'])}</span><span>{e(t['apps_order'])}</span></p>
-        <ol class="index__list">
-{chr(10).join(rows)}
-        </ol>
-      </div>
+{section_head(1, t['apps_label'], t['apps_title'], 'apps-title', count, t['apps_note'])}      <ol class="apps">
+{NEWLINE.join(cards)}
+      </ol>
     </section>
 '''
 
@@ -451,22 +472,17 @@ def apps_section(lang, t, count):
 def how_section(t):
     items = ''.join(
         f'''
-        <li data-reveal><span class="how__no" aria-hidden="true">{number:02d}</span><h3>{e(title)}</h3><p>{e(body)}</p></li>'''
+        <li data-reveal><span class="num" aria-hidden="true">{number:02d}</span><h3>{e(title)}</h3><p>{e(body)}</p></li>'''
         for number, (title, body) in enumerate(t['how'], start=1))
     return f'''    <section class="section wrap" id="how" aria-labelledby="how-title">
-      <p class="label" data-reveal><span>{e(t['how_label'])}</span></p>
-      <div class="statement" data-reveal>
-        <h2 id="how-title">{e(t['how_title'])}</h2>
-        <span class="statement__mark" aria-hidden="true"></span>
-      </div>
-      <ol class="how">{items}
+{section_head(2, t['how_label'], t['how_title'], 'how-title')}      <ol class="principles">{items}
       </ol>
     </section>
 '''
 
 
 def more_section(lang, t):
-    rows = []
+    cards = []
     for product in PRODUCTS:
         name = product['name'][lang]
         suffix = t['korean_only'] if product['docs_korean_only'] else ''
@@ -475,33 +491,29 @@ def more_section(lang, t):
             docs.append(f'<a href="{e(product["terms"][lang])}" aria-label="{e(t["terms_label"].format(name=name))}">{e(t["terms"])}</a>')
         docs.append(f'<a href="{e(product["privacy"][lang])}" aria-label="{e(t["privacy_label"].format(name=name) + suffix)}"'
                     f'{HREFLANG_KO if suffix else ""}>{e(t["privacy"] + suffix)}</a>')
-        rows.append(f'''          <li class="row row--product" data-reveal>
-            <img class="row__icon" src="{product['icon']}" alt="" width="40" height="40" loading="lazy" decoding="async">
-            <h3 class="row__name"><a href="{product['page'][lang]}">{e(name)}</a></h3>
-            <p class="row__desc">{e(product['desc'][lang])}</p>
-            <p class="row__stores"><a href="{e(product['app_store'])}" rel="noopener" aria-label="{e(t['store_label'].format(name=name, store='App Store'))}">App Store <span aria-hidden="true">↗</span></a><a href="{e(product['google_play'])}" rel="noopener" aria-label="{e(t['store_label'].format(name=name, store='Google Play'))}">Google Play <span aria-hidden="true">↗</span></a></p>
-            <p class="row__docs">{''.join(docs)}</p>
-          </li>''')
+        cards.append(f'''        <li class="product" data-reveal>
+          <img class="product__icon" src="{product['icon']}" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <h3 class="product__name"><a href="{product['page'][lang]}">{e(name)}</a></h3>
+          <p class="product__desc">{e(product['desc'][lang])}</p>
+          <p class="product__stores"><a class="btn btn--sm btn--line" href="{e(product['app_store'])}" rel="noopener" aria-label="{e(t['store_label'].format(name=name, store='App Store'))}">App Store{ICON_OUT}</a><a class="btn btn--sm btn--line" href="{e(product['google_play'])}" rel="noopener" aria-label="{e(t['store_label'].format(name=name, store='Google Play'))}">Google Play{ICON_OUT}</a></p>
+          <p class="product__docs">{''.join(docs)}</p>
+        </li>''')
     return f'''    <section class="section wrap" id="more" aria-labelledby="more-title">
-      <p class="label" data-reveal><span>{e(t['more_label'])}</span><span>{len(PRODUCTS):02d}</span></p>
-      <div class="section__head" data-reveal>
-        <h2 id="more-title">{e(t['more_title'])}</h2>
-      </div>
-      <ul class="index__list index__list--products">
-{chr(10).join(rows)}
+{section_head(3, t['more_label'], t['more_title'], 'more-title')}      <ul class="products">
+{NEWLINE.join(cards)}
       </ul>
     </section>
 '''
 
 
 def contact_section(t):
-    return f'''    <section class="section wrap" id="contact" aria-labelledby="contact-title">
-      <p class="label" data-reveal><span>{e(t['contact_label'])}</span><span class="mark" aria-hidden="true"></span></p>
-      <div class="contact" data-reveal>
-        <h2 id="contact-title">{e(t['contact_title'])}</h2>
-        <p class="contact__note">{e(t['contact_note'])}</p>
-        <p class="contact__mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-        <p class="contact__copy"><button type="button" class="text-button" data-copy="{EMAIL}" data-copied="{e(t['copied'])}" data-copy-failed="{e(t['copy_failed'])}">{e(t['copy'])}</button><span class="contact__status" role="status" data-copy-status></span></p>
+    return f'''    <section class="section section--closing wrap" id="contact" aria-labelledby="contact-title">
+      <div class="closing" data-reveal>
+        <p class="num"><span aria-hidden="true">04</span>{e(t['contact_label'])}</p>
+        <h2 class="display display--closing" id="contact-title">{lines(t['contact_title'])}</h2>
+        <p class="closing__note">{e(t['contact_note'])}</p>
+        <p class="actions"><a class="btn btn--lg btn--invert" href="mailto:{EMAIL}">{EMAIL}{ICON_OUT}</a><button type="button" class="btn btn--lg btn--ghost" data-copy="{EMAIL}" data-copied="{e(t['copied'])}" data-copy-failed="{e(t['copy_failed'])}">{e(t['copy'])}</button></p>
+        <p class="closing__status" role="status" data-copy-status></p>
       </div>
     </section>
 '''
@@ -513,7 +525,7 @@ def footer(lang, t):
         for code, (html_lang, route, _, _, name) in LOCALES.items())
     return f'''  <footer class="site-footer wrap">
     <div class="site-footer__row">
-      {logo('hevv-mark', 26, 21, '', 'site-footer__mark')}
+      {logo('hevv-wordmark', 137, 18, 'Studio HEVV', 'site-footer__logo')}
       <nav class="site-footer__links" aria-label="{e(t['footer_label'])}"><a href="/policies.html">{e(t['policies'])}</a><a href="/brand/">{e(t['brand'])}</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
     </div>
     <div class="site-footer__row site-footer__row--meta">
@@ -527,9 +539,10 @@ def footer(lang, t):
 def page(lang):
     t = TEXT[lang]
     count = len(APPS)
-    return (head(lang, t, count) + '<body>\n' + header(lang, t) + '  <main id="main">\n'
-            + hero(lang, t, count) + apps_section(lang, t, count) + how_section(t)
-            + more_section(lang, t) + contact_section(t) + '  </main>\n' + footer(lang, t) + '</body>\n</html>\n')
+    return (head(lang, t, count) + '<body>' + NEWLINE + header(lang, t) + '  <main id="main">' + NEWLINE
+            + hero(lang, t, count) + statement_section(t) + apps_section(lang, t, count) + how_section(t)
+            + more_section(lang, t) + contact_section(t) + '  </main>' + NEWLINE + footer(lang, t)
+            + '</body>' + NEWLINE + '</html>' + NEWLINE)
 
 
 def main():

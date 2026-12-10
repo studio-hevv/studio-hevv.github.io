@@ -5,7 +5,7 @@
 
 Pretendard (SIL Open Font License 1.1, see brand/fonts/OFL.txt) covers 11,000+
 Hangul syllables and weighs about 2 MB. The home, brand and 404 pages use a few
-hundred characters, so this keeps only those and the weights 400-600. Run it
+hundred characters, so this keeps only those and the weights 400-800. Run it
 again after changing any wording on those pages, otherwise a new character falls
 back to the system font.
 
@@ -39,7 +39,7 @@ def main(source):
     text = ''.join(sorted(ch for ch in text if ch.isprintable()))
 
     font = TTFont(source)
-    font = instancer.instantiateVariableFont(font, {'wght': (400, 600)})
+    font = instancer.instantiateVariableFont(font, {'wght': (400, 800)})
     options = subset.Options()
     options.flavor = 'woff2'
     options.layout_features = ['kern', 'liga', 'calt', 'ccmp', 'locl', 'mark', 'mkmk', 'tnum', 'case']

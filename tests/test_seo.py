@@ -191,14 +191,42 @@ process.stdout.write(JSON.stringify(results));
         locs = ET.parse(ROOT / 'sitemap.xml').getroot().itertext()
         self.assertFalse(any('/selah/app' in loc for loc in locs))
 
+    def test_home_is_the_generated_page(self):
+        # The four home pages are written by tools/build_home.py; a hand edit would be lost on the next run.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('build_home', ROOT / 'tools' / 'build_home.py')
+        build_home = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(build_home)
+        for lang, (_, path, *_rest) in build_home.LOCALES.items():
+            with self.subTest(path=path):
+                self.assertEqual((ROOT / path.strip('/') / 'index.html').read_text(), build_home.page(lang))
+
+    def test_home_leaves_selah_out_and_makes_no_reward_claims(self):
+        # Selah has its own site; mini app one-liners must not promise prizes, points or money.
+        banned = ['selah', '셀라', '상금', '포인트', '돈 벌', '현금', 'prize', 'reward', 'cash', 'points',
+                  'premio', 'prêmio', 'puntos', 'pontos', 'dinero', 'dinheiro']
+        for path in HOME.values():
+            with self.subTest(path=path):
+                text = (ROOT / path.lstrip('/') / 'index.html').read_text().lower()
+                for word in banned:
+                    self.assertNotIn(word, text)
+
+    def test_home_social_image_and_icons_exist(self):
+        for path in [*HOME.values(), '/brand/']:
+            with self.subTest(path=path):
+                doc = Document(path)
+                image = doc.attrs('meta', property='og:image')[0]['content']
+                self.assertTrue(image.startswith(ORIGIN + '/'))
+                self.assertTrue((ROOT / image[len(ORIGIN) + 1:]).is_file(), f'{path}: missing og:image {image}')
+
     def test_landing_links_and_assets_resolve_in_published_tree(self):
-        paths = set([*HOME.values(), *SELAH.values(), *CAMERA.values(), '/biblical-dict/', '/selah/app/'])
+        paths = set([*HOME.values(), *SELAH.values(), *CAMERA.values(), '/biblical-dict/', '/selah/app/', '/brand/'])
         for path in paths:
             with self.subTest(path=path):
                 for tag, attrs in Document(path).tags:
-                    keys = ['src', 'href'] if tag in ['a', 'link', 'script', 'img', 'source'] else []
+                    keys = ['src', 'href', 'srcset', 'data-src'] if tag in ['a', 'link', 'script', 'img', 'source'] else []
                     for key in keys:
-                        url = attrs.get(key, '')
+                        url = attrs.get(key, '').split(' ')[0]
                         parsed = urlsplit(url)
                         if not url or parsed.scheme or parsed.netloc or not parsed.path:
                             continue

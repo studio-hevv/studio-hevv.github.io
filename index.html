@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Studio HEVV — 토스 안에서 돌아가는 작고 세심한 미니앱</title>
+  <meta name="description" content="Studio HEVV(스튜디오 헤브)는 토스 앱 안에서 바로 열리는 작고 세심한 미니앱을 만드는 스튜디오입니다. 한 줄 일기 편지, 마니또, 삼행시 백일장 등 미니앱 12개와 Receipt Roll, 성경 원어 사전을 만듭니다.">
+  <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
-  <script src="/locale.js?v=seo-20261030"></script>
-  <title>Studio HEVV — 작고 다정한 디지털 제품을 만드는 스튜디오</title>
-  <meta name="description" content="Studio HEVV(스튜디오 헤브)는 예배 말씀 노트 앱 셀라, 영수증 감성 카메라 Receipt Roll, 성경 원어 사전, 인스타 DM 분석, 온라인 젠더리빌 등 작고 쓸모 있는 디지털 제품을 만드는 독립 소프트웨어 스튜디오입니다.">
+  <link rel="apple-touch-icon" href="/brand/social/apple-touch-icon.png">
   <link rel="canonical" href="https://studio-hevv.com/">
   <link rel="alternate" hreflang="ko" href="https://studio-hevv.com/">
   <link rel="alternate" hreflang="en" href="https://studio-hevv.com/en/">
@@ -16,11 +18,21 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Studio HEVV">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="Studio HEVV — 작고 다정한 디지털 제품을 만드는 스튜디오">
-  <meta property="og:description" content="Studio HEVV(스튜디오 헤브)는 예배 말씀 노트 앱 셀라, 영수증 감성 카메라 Receipt Roll, 성경 원어 사전, 인스타 DM 분석, 온라인 젠더리빌 등 작고 쓸모 있는 디지털 제품을 만드는 독립 소프트웨어 스튜디오입니다.">
+  <meta property="og:title" content="Studio HEVV — 토스 안에서 돌아가는 작고 세심한 미니앱">
+  <meta property="og:description" content="Studio HEVV(스튜디오 헤브)는 토스 앱 안에서 바로 열리는 작고 세심한 미니앱을 만드는 스튜디오입니다. 한 줄 일기 편지, 마니또, 삼행시 백일장 등 미니앱 12개와 Receipt Roll, 성경 원어 사전을 만듭니다.">
   <meta property="og:url" content="https://studio-hevv.com/">
-  <meta property="og:image" content="https://studio-hevv.com/assets/og/selah.png">
+  <meta property="og:image" content="https://studio-hevv.com/brand/social/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Studio HEVV">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/brand/fonts/hevv-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/miniapps/diary-letter/screen-1.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="/brand/tokens.css?v=20261211">
+  <link rel="stylesheet" href="/home.css?v=20261211">
+  <script>document.documentElement.className = 'js';</script>
+  <script src="/locale.js?v=seo-20261030" defer></script>
+  <script src="/home.js?v=20261211" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,31 +40,16 @@
   "name": "Studio HEVV",
   "alternateName": "스튜디오 헤브",
   "url": "https://studio-hevv.com/",
+  "logo": "https://studio-hevv.com/brand/social/profile-1080.png",
   "email": "contact@studio-hevv.com",
-  "description": "Studio HEVV(스튜디오 헤브)는 예배 말씀 노트 앱 셀라, 영수증 감성 카메라 Receipt Roll, 성경 원어 사전, 인스타 DM 분석, 온라인 젠더리빌 등 작고 쓸모 있는 디지털 제품을 만드는 독립 소프트웨어 스튜디오입니다.",
+  "description": "Studio HEVV(스튜디오 헤브)는 토스 앱 안에서 바로 열리는 작고 세심한 미니앱을 만드는 스튜디오입니다. 한 줄 일기 편지, 마니또, 삼행시 백일장 등 미니앱 12개와 Receipt Roll, 성경 원어 사전을 만듭니다.",
   "makesOffer": [
     {
       "@type": "Offer",
       "itemOffered": {
-        "@type": "WebApplication",
-        "name": "인스타 DM 분석하기",
-        "url": "https://studio-hevv.com/insta-dm/"
-      }
-    },
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "WebApplication",
-        "name": "온라인 젠더 리빌",
-        "url": "https://studio-hevv.com/gender-reveal/"
-      }
-    },
-    {
-      "@type": "Offer",
-      "itemOffered": {
         "@type": "MobileApplication",
-        "name": "셀라 (Selah)",
-        "url": "https://studio-hevv.com/selah/"
+        "name": "Receipt Roll",
+        "url": "https://studio-hevv.com/receipt-cam/ko/"
       }
     },
     {
@@ -62,77 +59,207 @@
         "name": "성경 원어 사전",
         "url": "https://studio-hevv.com/biblical-dict/"
       }
-    },
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "MobileApplication",
-        "name": "Receipt Roll",
-        "url": "https://studio-hevv.com/receipt-cam/ko/"
-      }
     }
   ]
 }
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="/style.css?v=product-images-1">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-  <div class="page">
-    <header class="header">
-      <a class="wordmark" href="/" aria-label="Studio HEVV 홈">Studio HEVV</a>
-      <nav aria-label="주 메뉴"><a href="#products">서비스</a><a href="/policies.html">약관 및 정책</a><select class="language-select" data-language-select aria-label="언어 선택"><option value="ko" lang="ko" selected="selected">한국어</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option><option value="pt" lang="pt-BR">Português</option></select></nav>
-    </header>
-    <main id="main">
-      <section class="intro" id="studio" aria-labelledby="intro-title">
-        <h1 id="intro-title">작고 세심한 디지털 제품을 만드는 독립 소프트웨어 스튜디오입니다.</h1>
-        <p>명확함과 차분한 사용자 경험, 오래도록 이어지는 유용성을 중요하게 생각하며 소프트웨어를 디자인하고 개발합니다.</p>
-      </section>
-      <section class="products" id="products" aria-labelledby="products-title">
-        <h2 id="products-title" lang="en">What we build</h2>
-        <p class="products-intro">차분하고 유용하며, 오래도록 편안하게 사용할 수 있는 목적이 분명한 소프트웨어를 만듭니다.</p>
-        <ul class="product-list">
-          <li class="product-entry">
-            <a class="product-visual" href="/selah/" aria-label="셀라 (Selah)"><div class="product-image card-thumbnail-selah" aria-hidden="true">✳</div></a>
-            <div class="product-name"><h3><a href="/selah/"><span>셀라 (Selah)</span></a></h3></div>
-            <div class="product-info"><p>예배 말씀 노트 앱. 말씀을 듣고, 기록하고, 삶으로 살아내도록.</p><div class="links"><a href="https://apps.apple.com/app/apple-store/id6779875313?pt=128948450&amp;ct=studio-hevv-selah&amp;mt=8" aria-label="셀라 App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.studio_hevv.selah" aria-label="셀라 Google Play">Google Play</a><a href="/policies.html?product=selah&amp;type=terms" aria-label="셀라 이용약관">이용약관</a><a href="/policies.html?product=selah&amp;type=privacy" aria-label="셀라 개인정보 처리방침">개인정보 처리방침</a></div></div>
+  <header class="site-header wrap">
+    <a class="site-header__logo" href="/" aria-label="Studio HEVV 홈"><picture><source srcset="/brand/logo/hevv-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="/brand/logo/hevv-lockup.svg" width="117" height="16" alt=""></picture></a>
+    <nav class="site-nav" aria-label="주 메뉴"><a href="#apps">미니앱</a><a href="#how">만드는 방식</a><a href="#contact">문의</a></nav>
+    <nav class="lang" aria-label="언어"><a href="/" lang="ko" hreflang="ko" aria-current="page">KO<span class="visually-hidden"> 한국어</span></a><a href="/en/" lang="en" hreflang="en">EN<span class="visually-hidden"> English</span></a><a href="/es/" lang="es" hreflang="es">ES<span class="visually-hidden"> Español</span></a><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">PT<span class="visually-hidden"> Português</span></a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow">미니앱 스튜디오</p>
+        <h1 id="hero-title"><span class="hero__line">토스 안에서 돌아가는</span> <span class="hero__line">작고 세심한 미니앱을 만듭니다.</span></h1>
+        <p class="hero__lead">Studio HEVV는 토스 앱 안에서 바로 열리는 작은 앱을 만드는 스튜디오예요. 작게 만들고, 두 번 확인합니다.</p>
+        <p class="hero__cta"><a class="arrow-link" href="#apps">미니앱 12개 보기 <span aria-hidden="true">↓</span></a></p>
+      </div>
+      <figure class="stage" data-stage data-label-pause="자동 넘김 멈추기" data-label-play="자동 넘김 켜기" aria-label="미니앱 화면 미리보기">
+        <div class="device"><div class="device__screen">
+          <img class="is-active" src="/assets/miniapps/diary-letter/screen-1.webp" alt="한 줄 일기 편지 화면" width="560" height="923" fetchpriority="high" decoding="async" data-name="한 줄 일기 편지">
+          <img data-src="/assets/miniapps/manito/screen-1.webp" alt="마니또 화면" width="560" height="923" decoding="async" data-name="마니또" aria-hidden="true">
+          <img data-src="/assets/miniapps/samhaengsi/screen-1.webp" alt="삼행시 백일장 화면" width="560" height="923" decoding="async" data-name="삼행시 백일장" aria-hidden="true">
+          <img data-src="/assets/miniapps/gender-reveal/screen-1.webp" alt="온라인 젠더리빌 화면" width="560" height="923" decoding="async" data-name="온라인 젠더리빌" aria-hidden="true">
+          <img data-src="/assets/miniapps/pn-mania/screen-1.webp" alt="평냉마니아 화면" width="560" height="923" decoding="async" data-name="평냉마니아" aria-hidden="true">
+          <img data-src="/assets/miniapps/phone-kkabwa/screen-1.webp" alt="내폰까봐 화면" width="560" height="923" decoding="async" data-name="내폰까봐" aria-hidden="true">
+        </div></div>
+        <p class="stage__meter" aria-hidden="true"><span class="stage__progress"><span></span></span><span class="stage__count"><span data-stage-index>01</span> / 06</span></p>
+        <figcaption class="stage__bar">
+          <span class="stage__name" data-stage-name>한 줄 일기 편지</span>
+          <span class="stage__controls">
+            <button type="button" data-stage-prev aria-label="이전 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+            <button type="button" data-stage-toggle aria-label="자동 넘김 멈추기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M9.5 7v10M14.5 7v10"/><path class="icon-play" d="M9.5 7v10l8-5z"/></svg></button>
+            <button type="button" data-stage-next aria-label="다음 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="section wrap" id="apps" aria-labelledby="apps-title">
+      <p class="label" data-reveal><span>미니앱</span><span>12</span></p>
+      <div class="section__head" data-reveal>
+        <h2 id="apps-title">지금 토스 앱 안에서 열리는 미니앱</h2>
+        <p>따로 설치하지 않고 토스 앱 안에서 바로 열려요. 링크가 없는 앱은 토스 앱에서 이름으로 검색해 보세요.</p>
+      </div>
+      <div class="index">
+        <p class="index__head" aria-hidden="true"><span>No.</span><span>미니앱</span><span>한 줄 소개</span><span>분류</span><span>출시</span><span>최근 출시순</span></p>
+        <ol class="index__list">
+          <li class="row" data-reveal>
+            <span class="row__no" aria-hidden="true">01</span>
+            <img class="row__icon" src="/assets/miniapps/diary-letter/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">한 줄 일기 편지</h3>
+            <p class="row__desc">매일 한 줄 쓰면 AI가 편지를 써요</p>
+            <p class="row__meta"><span class="row__category">일상</span><time class="row__date" datetime="2026-12">2026.12</time></p>
+            
           </li>
-          <li class="product-entry">
-            <a class="product-visual" href="/receipt-cam/ko/" aria-label="Receipt Roll"><img class="product-image product-app-icon" src="/assets/icons/receipt-cam.png" alt="Receipt Roll 앱 아이콘" loading="lazy" width="1024" height="1024"></a>
-            <div class="product-name"><h3><a href="/receipt-cam/ko/">Receipt Roll</a></h3></div>
-            <div class="product-info"><p>찍은 순간을 감열지 영수증 이미지로 남기는 레트로 감성 카메라 앱.</p><div class="links"><a href="https://apps.apple.com/app/id6793950109" aria-label="Receipt Roll App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.studio_hevv.receipt_cam" aria-label="Receipt Roll Google Play">Google Play</a><a href="/receipt-cam/terms/?lang=ko" aria-label="Receipt Roll 이용약관">이용약관</a><a href="/receipt-cam/privacy/?lang=ko" aria-label="Receipt Roll 개인정보 처리방침">개인정보 처리방침</a></div></div>
+          <li class="row" data-reveal>
+            <span class="row__no" aria-hidden="true">02</span>
+            <img class="row__icon" src="/assets/miniapps/manito/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">마니또</h3>
+            <p class="row__desc">비밀 친구에게 마음을 전해요</p>
+            <p class="row__meta"><span class="row__category">소셜</span><time class="row__date" datetime="2026-12">2026.12</time></p>
+            
           </li>
-          <li class="product-entry">
-            <a class="product-visual" href="/biblical-dict/" aria-label="성경 원어 사전"><img class="product-image product-app-icon" src="/assets/icons/biblical-dict.png" alt="성경 원어 사전 앱 아이콘" loading="lazy" width="512" height="512"></a>
-            <div class="product-name"><h3><a href="/biblical-dict/"><span>성경 원어 사전</span></a></h3></div>
-            <div class="product-info"><p>히브리어·헬라어 스트롱 원어 사전 및 형태소 본문 검색.</p><div class="links"><a href="https://apps.apple.com/app/apple-store/id6785055025" aria-label="성경 원어 사전 App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.studio_hevv.biblical_dict" aria-label="성경 원어 사전 Google Play">Google Play</a><a href="/biblical-dict/privacy/" aria-label="성경 원어 사전 개인정보 처리방침" hreflang="ko">개인정보 처리방침</a></div></div>
+          <li class="row" data-reveal>
+            <span class="row__no" aria-hidden="true">03</span>
+            <img class="row__icon" src="/assets/miniapps/samhaengsi/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">삼행시 백일장</h3>
+            <p class="row__desc">매일 열리는 삼행시 글짓기 대회</p>
+            <p class="row__meta"><span class="row__category">취미</span><time class="row__date" datetime="2026-12">2026.12</time></p>
+            
           </li>
-        </ul>
-      </section>
-      <section class="toss-apps" aria-labelledby="toss-title">
-        <h2 id="toss-title">토스 미니앱</h2>
-        <ul class="toss-cards" tabindex="0" aria-label="토스 미니앱 가로 카드 목록">
-          <li class="product-entry toss-card">
-            <a class="product-visual" href="https://minion.toss.im/VopskHmr" aria-label="우주 황금 모으기"><img class="product-image" src="/assets/thumbnails/space-goldrush.png" alt="우주 황금 모으기 썸네일" loading="lazy" width="144" height="72"></a>
-            <div class="toss-card-body"><div class="product-name"><h3><a href="https://minion.toss.im/VopskHmr"><span>우주 황금 모으기</span></a></h3></div>
-            <div class="product-info"><p>토스 앱 내 우주 테마 자원 채굴 미니앱. 우주 황금을 모아 토스 포인트로 환전하세요.</p><div class="links"><a href="https://minion.toss.im/VopskHmr" aria-label="우주 황금 모으기 토스에서 열기">앱 열기</a><a href="/space-goldrush/terms/" aria-label="우주 황금 모으기 이용약관" hreflang="ko">이용약관</a></div></div></div>
+          <li class="row" data-reveal>
+            <span class="row__no" aria-hidden="true">04</span>
+            <img class="row__icon" src="/assets/miniapps/ddabongdochi/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">따봉도치</h3>
+            <p class="row__desc">오늘의 행운을 알려주는 따봉도치</p>
+            <p class="row__meta"><span class="row__category">콘텐츠</span><time class="row__date" datetime="2026-08">2026.08</time></p>
+            
           </li>
-          <li class="product-entry toss-card">
-            <a class="product-visual" href="/insta-dm/" aria-label="인스타 DM 분석하기"><img class="product-image" src="/assets/og/insta-dm.png" alt="인스타 DM 분석하기 썸네일" loading="lazy" width="144" height="72"></a>
-            <div class="toss-card-body"><div class="product-name"><h3><a href="/insta-dm/"><span>인스타 DM 분석하기</span></a></h3></div>
-            <div class="product-info"><p>인스타 DM 데이터로 노력·애정을 진단. 우리 둘 중 누가 더 진심일까요?</p><div class="links"><a href="https://minion.toss.im/v8My6ttg" aria-label="인스타 DM 분석하기 토스에서 열기">앱 열기</a><a href="/insta-dm/terms/" aria-label="인스타 DM 분석하기 이용약관" hreflang="ko">이용약관</a></div></div></div>
+          <li class="row row--link" data-reveal>
+            <span class="row__no" aria-hidden="true">05</span>
+            <img class="row__icon" src="/assets/miniapps/gender-reveal/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">온라인 젠더리빌</h3>
+            <p class="row__desc">우리 아기 젠더리빌 초대장 만들기</p>
+            <p class="row__meta"><span class="row__category">가족</span><time class="row__date" datetime="2026-07">2026.07</time></p>
+            <a class="row__open" href="https://minion.toss.im/L0puUEuy" rel="noopener" aria-label="온라인 젠더리빌 토스에서 열기"><span class="row__open-text">토스에서 열기</span> <span aria-hidden="true">↗</span></a>
           </li>
-          <li class="product-entry toss-card">
-            <a class="product-visual" href="/gender-reveal/" aria-label="온라인 젠더 리빌"><img class="product-image" src="/assets/og/gender-reveal.png" alt="온라인 젠더 리빌 썸네일" loading="lazy" width="144" height="72"></a>
-            <div class="toss-card-body"><div class="product-name"><h3><a href="/gender-reveal/"><span>온라인 젠더 리빌</span></a></h3></div>
-            <div class="product-info"><p>링크로 보내는 성별 공개 초대장. 투표하고 공개 애니메이션으로 딸·아들을 확인하세요.</p><div class="links"><a href="https://minion.toss.im/L0puUEuy" aria-label="온라인 젠더 리빌 토스에서 열기">앱 열기</a><a href="/gender-reveal/privacy/" aria-label="온라인 젠더 리빌 개인정보 처리방침" hreflang="ko">개인정보 처리방침</a></div></div></div>
+          <li class="row" data-reveal>
+            <span class="row__no" aria-hidden="true">06</span>
+            <img class="row__icon" src="/assets/miniapps/pn-mania/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">평냉마니아</h3>
+            <p class="row__desc">나의 평양냉면 덕력은 상위 몇 프로?</p>
+            <p class="row__meta"><span class="row__category">음식</span><time class="row__date" datetime="2026-07">2026.07</time></p>
+            
           </li>
-        </ul>
-      </section>
-      <section class="documents" aria-labelledby="documents-title"><div><h2 id="documents-title">약관 및 정책</h2></div><a href="/policies.html"><span>문서 전체 보기</span> <span aria-hidden="true">↗</span></a></section>
-    </main>
-    <footer><div class="footer-main"><a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a></div><nav aria-label="언어" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 24px;font-size:11px"><a href="/" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a></nav><div class="footer-meta"><span>© 2026 Studio HEVV</span></div></footer>
-  </div>
+          <li class="row row--link" data-reveal>
+            <span class="row__no" aria-hidden="true">07</span>
+            <img class="row__icon" src="/assets/miniapps/phone-kkabwa/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">내폰까봐</h3>
+            <p class="row__desc">폰 홈화면이 알려주는 내 진짜 모습</p>
+            <p class="row__meta"><span class="row__category">소셜</span><time class="row__date" datetime="2026-06">2026.06</time></p>
+            <a class="row__open" href="https://minion.toss.im/l6wcL8Ie" rel="noopener" aria-label="내폰까봐 토스에서 열기"><span class="row__open-text">토스에서 열기</span> <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="row row--link" data-reveal>
+            <span class="row__no" aria-hidden="true">08</span>
+            <img class="row__icon" src="/assets/miniapps/onestroke/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">한붓 그리기</h3>
+            <p class="row__desc">모든 선을 한 번에 잇는 한붓 그리기 퍼즐</p>
+            <p class="row__meta"><span class="row__category">교육</span><time class="row__date" datetime="2026-06">2026.06</time></p>
+            <a class="row__open" href="https://minion.toss.im/fSffmFlz" rel="noopener" aria-label="한붓 그리기 토스에서 열기"><span class="row__open-text">토스에서 열기</span> <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="row row--link" data-reveal>
+            <span class="row__no" aria-hidden="true">09</span>
+            <img class="row__icon" src="/assets/miniapps/space-goldrush/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">우주 황금 모으기</h3>
+            <p class="row__desc">우주선을 띄워 우주 황금을 모으는 방치형 앱</p>
+            <p class="row__meta"><span class="row__category">일상</span><time class="row__date" datetime="2026-05">2026.05</time></p>
+            <a class="row__open" href="https://minion.toss.im/VopskHmr" rel="noopener" aria-label="우주 황금 모으기 토스에서 열기"><span class="row__open-text">토스에서 열기</span> <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="row" data-reveal>
+            <span class="row__no" aria-hidden="true">10</span>
+            <img class="row__icon" src="/assets/miniapps/my-type/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">이상형 확률 계산기</h3>
+            <p class="row__desc">내 이상형이 실존할 확률은?</p>
+            <p class="row__meta"><span class="row__category">소셜</span><time class="row__date" datetime="2026-05">2026.05</time></p>
+            
+          </li>
+          <li class="row" data-reveal>
+            <span class="row__no" aria-hidden="true">11</span>
+            <img class="row__icon" src="/assets/miniapps/wish-paper-crane/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">소원 종이학 접기</h3>
+            <p class="row__desc">종이학 100마리 접고 소원 빌어요</p>
+            <p class="row__meta"><span class="row__category">취미</span><time class="row__date" datetime="2026-05">2026.05</time></p>
+            
+          </li>
+          <li class="row" data-reveal>
+            <span class="row__no" aria-hidden="true">12</span>
+            <img class="row__icon" src="/assets/miniapps/quick-shower/icon.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name">오늘의 샤워</h3>
+            <p class="row__desc">목표 시간을 정해 씻는 샤워 타이머</p>
+            <p class="row__meta"><span class="row__category">건강</span><time class="row__date" datetime="2026-04">2026.04</time></p>
+            
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="section wrap" id="how" aria-labelledby="how-title">
+      <p class="label" data-reveal><span>만드는 방식</span></p>
+      <div class="statement" data-reveal>
+        <h2 id="how-title">작게 만들고, 두 번 확인합니다.</h2>
+        <span class="statement__mark" aria-hidden="true"></span>
+      </div>
+      <ol class="how">
+        <li data-reveal><span class="how__no" aria-hidden="true">01</span><h3>작게</h3><p>한 앱은 한 가지 일만 해요. 설명 없이도 바로 쓸 수 있는 크기로 만듭니다.</p></li>
+        <li data-reveal><span class="how__no" aria-hidden="true">02</span><h3>세심하게</h3><p>버튼 하나, 문장 하나를 두 번씩 확인해요. 화면이 작을수록 작은 차이가 크게 보이니까요.</p></li>
+        <li data-reveal><span class="how__no" aria-hidden="true">03</span><h3>꾸준히</h3><p>내놓은 뒤에도 계속 고치고 다듬어요. 쓰는 분들의 의견이 다음 수정이 됩니다.</p></li>
+      </ol>
+    </section>
+    <section class="section wrap" id="more" aria-labelledby="more-title">
+      <p class="label" data-reveal><span>토스 밖에서</span><span>02</span></p>
+      <div class="section__head" data-reveal>
+        <h2 id="more-title">스토어에서 받는 앱도 만들어요.</h2>
+      </div>
+      <ul class="index__list index__list--products">
+          <li class="row row--product" data-reveal>
+            <img class="row__icon" src="/assets/icons/receipt-cam.png" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name"><a href="/receipt-cam/ko/">Receipt Roll</a></h3>
+            <p class="row__desc">찍은 순간을 감열지 영수증 이미지로 남기는 레트로 감성 카메라 앱.</p>
+            <p class="row__stores"><a href="https://apps.apple.com/app/id6793950109" rel="noopener" aria-label="Receipt Roll App Store">App Store <span aria-hidden="true">↗</span></a><a href="https://play.google.com/store/apps/details?id=com.studio_hevv.receipt_cam" rel="noopener" aria-label="Receipt Roll Google Play">Google Play <span aria-hidden="true">↗</span></a></p>
+            <p class="row__docs"><a href="/receipt-cam/terms/?lang=ko" aria-label="Receipt Roll 이용약관">이용약관</a><a href="/receipt-cam/privacy/?lang=ko" aria-label="Receipt Roll 개인정보 처리방침">개인정보 처리방침</a></p>
+          </li>
+          <li class="row row--product" data-reveal>
+            <img class="row__icon" src="/assets/icons/biblical-dict.png" alt="" width="40" height="40" loading="lazy" decoding="async">
+            <h3 class="row__name"><a href="/biblical-dict/">성경 원어 사전</a></h3>
+            <p class="row__desc">히브리어·헬라어 스트롱 원어 사전 및 형태소 본문 검색.</p>
+            <p class="row__stores"><a href="https://apps.apple.com/app/apple-store/id6785055025" rel="noopener" aria-label="성경 원어 사전 App Store">App Store <span aria-hidden="true">↗</span></a><a href="https://play.google.com/store/apps/details?id=com.studio_hevv.biblical_dict" rel="noopener" aria-label="성경 원어 사전 Google Play">Google Play <span aria-hidden="true">↗</span></a></p>
+            <p class="row__docs"><a href="/biblical-dict/privacy/" aria-label="성경 원어 사전 개인정보 처리방침">개인정보 처리방침</a></p>
+          </li>
+      </ul>
+    </section>
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <p class="label" data-reveal><span>문의</span><span class="mark" aria-hidden="true"></span></p>
+      <div class="contact" data-reveal>
+        <h2 id="contact-title">메일로 이야기해요.</h2>
+        <p class="contact__note">제안, 제휴, 앱에 대한 의견 모두 반가워요.</p>
+        <p class="contact__mail"><a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a></p>
+        <p class="contact__copy"><button type="button" class="text-button" data-copy="contact@studio-hevv.com" data-copied="복사했어요" data-copy-failed="복사하지 못했어요. 주소를 길게 눌러 복사해 주세요.">주소 복사</button><span class="contact__status" role="status" data-copy-status></span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <div class="site-footer__row">
+      <picture class="site-footer__mark"><source srcset="/brand/logo/hevv-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="/brand/logo/hevv-mark.svg" width="26" height="21" alt=""></picture>
+      <nav class="site-footer__links" aria-label="바닥글"><a href="/policies.html">약관 및 정책</a><a href="/brand/">브랜드</a><a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a></nav>
+    </div>
+    <div class="site-footer__row site-footer__row--meta">
+      <span>© 2026 Studio HEVV</span>
+      <nav class="site-footer__lang" aria-label="언어"><a href="/" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a></nav>
+    </div>
+  </footer>
 </body>
 </html>

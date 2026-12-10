@@ -1,0 +1,112 @@
+/* Brand page. Builds on /home.css; only the pieces this page adds live here. */
+.site-nav--always { display: flex; }
+
+.brand-intro { padding-block: clamp(72px, 13vw, 200px) 0; }
+.brand-intro h1 {
+  max-width: 15em;
+  font-size: clamp(32px, 5.3vw, 72px);
+  font-weight: var(--weight-display);
+  line-height: 1.28;
+  letter-spacing: var(--tracking-display);
+}
+
+/* Logos */
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 20px;
+}
+.logo-tile--wide { grid-column: span 2; }
+.logo-tile__stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: var(--line-width) solid var(--color-line);
+}
+.logo-tile--wide .logo-tile__stage { aspect-ratio: 16 / 4.88; }
+/* These two show the logo on its own ground, so they keep their colours in dark mode. */
+.logo-tile__stage--paper { background: var(--hevv-paper); }
+.logo-tile__stage--ink { background: var(--hevv-ink); border-color: var(--color-line-strong); }
+.logo-tile__stage img {
+  position: absolute;
+  inset: 24% 20%;
+  width: 60%;
+  height: 52%;
+  object-fit: contain;
+}
+.logo-tile--wide .logo-tile__stage img { inset: 30% 22%; width: 56%; height: 40%; }
+.logo-tile__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+.logo-tile__caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.logo-tile__caption a span { transition: transform .5s var(--ease); }
+.logo-tile__caption a:hover span { transform: translateY(3px); }
+
+/* Colours */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+.swatches li { display: grid; gap: 2px; font-size: 13px; color: var(--color-text-muted); }
+.swatches strong { margin-top: 14px; color: var(--color-text); font-size: 15px; font-weight: var(--weight-medium); }
+.swatches code { font: inherit; font-variant-numeric: tabular-nums; }
+.swatch { display: block; aspect-ratio: 1; border: var(--line-width) solid transparent; }
+.swatch--edge { border-color: var(--color-line-strong); }
+.swatch--dot {
+  border-color: var(--color-line);
+  background: radial-gradient(circle, var(--hevv-dot) 0 5px, transparent 5.5px);
+}
+
+/* Type */
+.specimen__display {
+  padding-bottom: clamp(40px, 6vw, 88px);
+  font-size: clamp(30px, 5.3vw, 72px);
+  line-height: 1.28;
+  letter-spacing: var(--tracking-display);
+}
+.specimen__rows { margin: 0; border-top: var(--line-width) solid var(--color-text); }
+.specimen__rows div {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
+  gap: 4px 20px;
+  align-items: baseline;
+  padding-block: 20px;
+  border-bottom: var(--line-width) solid var(--color-line);
+}
+.specimen__rows dt { color: var(--color-text-muted); font-size: 13px; }
+.specimen__rows dd { margin: 0; }
+.specimen__title { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.34; letter-spacing: var(--tracking-display); }
+.specimen__name { font-size: 17px; font-weight: var(--weight-medium); letter-spacing: -0.02em; }
+.specimen__body { color: var(--color-text-muted); font-size: 15px; }
+.specimen__figures { font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.how--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 1040px) {
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .how--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .logo-tile--wide { grid-column: span 2; }
+  .logo-tile--wide .logo-tile__stage { aspect-ratio: 16 / 7; }
+  .logo-tile--wide .logo-tile__stage img { inset: 30% 14%; width: 72%; }
+  .specimen__rows div { grid-template-columns: minmax(0, 1fr); }
+  .how--four { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

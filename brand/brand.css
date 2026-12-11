@@ -1,0 +1,147 @@
+/* Brand page. Builds on /home.css; only the pieces this page adds live here. */
+.site-nav--always {
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+}
+.site-nav--always a { min-width: 28px; }
+.site-nav--always a[aria-current] { color: var(--color-text); font-weight: var(--weight-strong); }
+.site-nav--always + .site-header__cta { margin-left: 8px; }
+
+.brand-intro { padding-block: clamp(48px, 8vw, 112px) clamp(64px, 10vw, 136px); }
+.brand-intro .display { margin-top: clamp(20px, 2.4vw, 32px); }
+.brand-intro .lead { margin-top: clamp(24px, 2.6vw, 36px); }
+
+/* ── Logo tiles ── */
+.logos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--line-width);
+  border: var(--line-width) solid var(--color-line);
+  background: var(--color-line);
+}
+.logo-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+.logo-tile--wide { grid-column: 1 / -1; }
+.logo-tile__stage {
+  position: relative;
+  height: clamp(150px, 22vw, 240px);
+}
+.logo-tile__stage, .swatch { forced-color-adjust: none; }   /* these show colours, so they keep them */
+.logo-tile__stage--paper { background: #F6F6F4; }   /* fixed: shows the logo on its own ground in both themes */
+.logo-tile__stage--ink { background: #151515; }
+.logo-tile__stage img {
+  position: absolute;
+  inset: 0;
+  width: 56%;
+  max-width: 380px;
+  height: 44%;
+  margin: auto;
+  object-fit: contain;
+}
+.logo-tile:not(.logo-tile--wide) .logo-tile__stage img { width: 96px; max-width: 46%; height: 96px; }
+.logo-tile__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 6px 16px;
+  border-top: var(--line-width) solid var(--color-line);
+  color: var(--color-text-muted);
+  font-size: .875rem;
+}
+.logo-tile__caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.logo-tile__caption a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Colours ── */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 16px;
+}
+.swatches li {
+  display: grid;
+  gap: 2px;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.swatches strong { font-weight: var(--weight-display); }
+.swatches li > span:not(.swatch) { color: var(--color-text-muted); }
+.swatches code {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .02em;
+}
+.swatch {
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  box-shadow: inset 0 0 0 var(--line-width) var(--color-line);
+}
+
+/* ── Type ── */
+.specimen__display {
+  font-size: clamp(2.25rem, 1.2rem + 5vw, 5rem);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+.specimen__rows {
+  margin: clamp(36px, 5vw, 64px) 0 0;
+  border-bottom: var(--line-width) solid var(--color-line);
+}
+.specimen__rows > div {
+  display: grid;
+  gap: 4px 24px;
+  padding-block: 20px;
+  border-top: var(--line-width) solid var(--color-line);
+}
+.specimen__rows dt {
+  color: var(--color-text-muted);
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+.specimen__rows dd { margin: 0; }
+.specimen__title {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+}
+.specimen__name { font-size: 1.25rem; font-weight: var(--weight-display); letter-spacing: var(--tracking-title); }
+.specimen__button { font-size: 1rem; font-weight: var(--weight-strong); }
+.specimen__body { max-width: 34em; }
+.specimen__figures { font-family: var(--font-mono); font-size: .9375rem; letter-spacing: .02em; }
+
+@media (min-width: 600px) {
+  .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .logo-tile--wide { grid-column: span 2; }
+  .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .specimen__rows > div { grid-template-columns: 140px minmax(0, 1fr); align-items: baseline; }
+}
+
+@media (min-width: 760px) {
+  .principles--four { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+}
+
+@media (min-width: 1024px) {
+  .swatches { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .principles--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .principles--four h3 { font-size: 1.75rem; }
+}

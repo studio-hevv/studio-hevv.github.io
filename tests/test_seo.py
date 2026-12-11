@@ -98,13 +98,34 @@ class SEOContractTests(unittest.TestCase):
                     text = (ROOT / old.strip('/') / name / 'index.html').read_text()
                     self.assertGreater(len(text), 3000, 'the document body must still be published here')
 
-    def test_home_sends_selah_visitors_to_the_selah_site(self):
-        for lang, path in HOME.items():
+    def test_home_is_the_generated_page(self):
+        # The four home pages are written by tools/build_home.py; a hand edit would be lost on the next run.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('build_home', ROOT / 'tools' / 'build_home.py')
+        build_home = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(build_home)
+        for lang, (_, path, *_rest) in build_home.LOCALES.items():
             with self.subTest(path=path):
-                hrefs = {a.get('href') for a in Document(path).attrs('a')}
-                self.assertIn(SELAH_ORIGIN + path, hrefs)
-                self.assertIn(f'{SELAH_ORIGIN}{path}privacy/', hrefs)
-                self.assertFalse([h for h in hrefs if h and h.startswith('/selah/')])
+                self.assertEqual((ROOT / path.strip('/') / 'index.html').read_text(), build_home.page(lang))
+
+    def test_home_leaves_selah_out_and_makes_no_reward_claims(self):
+        # Selah has its own site (selah.studio-hevv.com) and is not shown on the studio home.
+        # Mini app one-liners must not promise prizes, points or money.
+        banned = ['selah', '셀라', '상금', '포인트', '돈 벌', '현금', 'prize', 'reward', 'cash', 'points',
+                  'premio', 'prêmio', 'puntos', 'pontos', 'dinero', 'dinheiro']
+        for path in HOME.values():
+            with self.subTest(path=path):
+                text = (ROOT / path.lstrip('/') / 'index.html').read_text().lower()
+                for word in banned:
+                    self.assertNotIn(word, text)
+
+    def test_home_social_image_and_icons_exist(self):
+        for path in [*HOME.values(), '/brand/']:
+            with self.subTest(path=path):
+                doc = Document(path)
+                image = doc.attrs('meta', property='og:image')[0]['content']
+                self.assertTrue(image.startswith(ORIGIN + '/'))
+                self.assertTrue((ROOT / image[len(ORIGIN) + 1:]).is_file(), f'{path}: missing og:image {image}')
 
     def test_camera_download_buttons_open_the_current_app(self):
         for path in ['/', *CAMERA.values()]:
@@ -203,13 +224,13 @@ process.stdout.write(JSON.stringify(results));
         self.assertFalse(any('/selah/app' in loc for loc in locs))
 
     def test_landing_links_and_assets_resolve_in_published_tree(self):
-        paths = set([*HOME.values(), *SELAH, *CAMERA.values(), '/biblical-dict/', '/selah/app/'])
+        paths = set([*HOME.values(), *SELAH, *CAMERA.values(), '/biblical-dict/', '/selah/app/', '/brand/'])
         for path in paths:
             with self.subTest(path=path):
                 for tag, attrs in Document(path).tags:
-                    keys = ['src', 'href'] if tag in ['a', 'link', 'script', 'img', 'source'] else []
+                    keys = ['src', 'href', 'srcset', 'data-src'] if tag in ['a', 'link', 'script', 'img', 'source'] else []
                     for key in keys:
-                        url = attrs.get(key, '')
+                        url = attrs.get(key, '').split(' ')[0]
                         parsed = urlsplit(url)
                         if not url or parsed.scheme or parsed.netloc or not parsed.path:
                             continue

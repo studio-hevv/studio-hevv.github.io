@@ -1,74 +1,260 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-language="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Studio HEVV — An independent software studio for small, careful digital products</title>
+  <meta name="description" content="Studio HEVV is an independent software studio that makes small, careful digital products. We design and develop software with care for clarity, a calm user experience and usefulness that lasts. We make 12 mini apps that open inside the Toss app in Korea, plus Receipt Roll and Biblical Dictionary.">
+  <meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
-  <title>Studio HEVV — Small, thoughtful digital products</title>
-  <meta name="description" content="Studio HEVV is an independent software studio creating small, thoughtful digital products, including Selah, Receipt Roll, Biblical Dictionary, Instagram DM Analysis, and Online Gender Reveal.">
+  <link rel="apple-touch-icon" href="/brand/social/apple-touch-icon.png">
   <link rel="canonical" href="https://studio-hevv.com/en/">
   <link rel="alternate" hreflang="ko" href="https://studio-hevv.com/">
   <link rel="alternate" hreflang="en" href="https://studio-hevv.com/en/">
   <link rel="alternate" hreflang="es" href="https://studio-hevv.com/es/">
   <link rel="alternate" hreflang="pt-BR" href="https://studio-hevv.com/pt-br/">
   <link rel="alternate" hreflang="x-default" href="https://studio-hevv.com/">
-  <meta name="theme-color" content="#F8F8F6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Studio HEVV">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Studio HEVV — Small, thoughtful digital products">
-  <meta property="og:description" content="Studio HEVV is an independent software studio creating small, thoughtful digital products, including Selah, Receipt Roll, Biblical Dictionary, Instagram DM Analysis, and Online Gender Reveal.">
+  <meta property="og:title" content="Studio HEVV — An independent software studio for small, careful digital products">
+  <meta property="og:description" content="Studio HEVV is an independent software studio that makes small, careful digital products. We design and develop software with care for clarity, a calm user experience and usefulness that lasts. We make 12 mini apps that open inside the Toss app in Korea, plus Receipt Roll and Biblical Dictionary.">
   <meta property="og:url" content="https://studio-hevv.com/en/">
-  <meta property="og:image" content="https://studio-hevv.com/assets/og/selah.png">
+  <meta property="og:image" content="https://studio-hevv.com/brand/social/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Studio HEVV">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Studio HEVV", "alternateName": "스튜디오 헤브", "url": "https://studio-hevv.com/", "email": "contact@studio-hevv.com", "description": "Studio HEVV is an independent software studio creating small, thoughtful digital products, including Selah, Receipt Roll, Biblical Dictionary, Instagram DM Analysis, and Online Gender Reveal.", "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "MobileApplication", "name": "Selah", "url": "https://selah.studio-hevv.com/en/"}}, {"@type": "Offer", "itemOffered": {"@type": "MobileApplication", "name": "Receipt Roll", "url": "https://studio-hevv.com/receipt-cam/"}}, {"@type": "Offer", "itemOffered": {"@type": "MobileApplication", "name": "Biblical Dictionary", "url": "https://studio-hevv.com/biblical-dict/"}}, {"@type": "Offer", "itemOffered": {"@type": "WebApplication", "name": "Space Goldrush", "url": "https://minion.toss.im/VopskHmr"}}, {"@type": "Offer", "itemOffered": {"@type": "WebApplication", "name": "Instagram DM Analysis", "url": "https://studio-hevv.com/insta-dm/"}}, {"@type": "Offer", "itemOffered": {"@type": "WebApplication", "name": "Online Gender Reveal", "url": "https://studio-hevv.com/gender-reveal/"}}]}</script>
-  <link rel="stylesheet" href="/home.css?v=1">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+  <link rel="preload" href="/brand/fonts/hevv-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/miniapps/diary-letter/screen-1.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="/brand/tokens.css?v=20261211b">
+  <link rel="stylesheet" href="/home.css?v=20261211b">
+  <script src="/locale.js?v=seo-20261030" defer></script>
+  <script src="/home.js?v=20261211b" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Studio HEVV",
+  "alternateName": "스튜디오 헤브",
+  "url": "https://studio-hevv.com/",
+  "logo": "https://studio-hevv.com/brand/social/profile-1080.png",
+  "email": "contact@studio-hevv.com",
+  "description": "Studio HEVV is an independent software studio that makes small, careful digital products. We design and develop software with care for clarity, a calm user experience and usefulness that lasts. We make 12 mini apps that open inside the Toss app in Korea, plus Receipt Roll and Biblical Dictionary.",
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "MobileApplication",
+        "name": "Receipt Roll",
+        "url": "https://studio-hevv.com/receipt-cam/"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "MobileApplication",
+        "name": "Biblical Dictionary",
+        "url": "https://studio-hevv.com/biblical-dict/"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="wordmark" href="/en/" aria-label="Studio HEVV home">Studio HEVV</a>
-    <nav aria-label="Main navigation"><a href="#products">Products</a><a href="/policies.html">Terms &amp; policies</a><a href="mailto:contact@studio-hevv.com">Contact</a></nav>
+  <header class="site-header" data-header>
+    <div class="wrap site-header__in">
+      <a class="site-header__logo" href="/en/" aria-label="Studio HEVV home"><picture><source srcset="/brand/logo/hevv-wordmark-dark.svg" media="(prefers-color-scheme: dark)"><img src="/brand/logo/hevv-wordmark.svg" width="137" height="18" alt=""></picture></a>
+      <nav class="site-nav" aria-label="Main menu"><a href="#apps">Mini apps</a><a href="#how">How we work</a><a href="#more">Store apps</a></nav>
+      <nav class="lang" aria-label="Language"><a href="/" lang="ko" hreflang="ko">KO<span class="visually-hidden"> 한국어</span></a><a href="/en/" lang="en" hreflang="en" aria-current="page">EN<span class="visually-hidden"> English</span></a><a href="/es/" lang="es" hreflang="es">ES<span class="visually-hidden"> Español</span></a><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">PT<span class="visually-hidden"> Português</span></a></nav>
+      <a class="btn btn--sm site-header__cta" href="#contact">Contact</a>
+    </div>
   </header>
   <main id="main">
-    <section class="intro wrap" aria-labelledby="intro-title">
-      <h1 id="intro-title">An independent software studio focused on building small, thoughtful digital products.</h1>
-      <p>We design and develop software that values clarity, calm user experiences, and long-term usefulness.</p>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow"><span>Independent software studio</span><i></i><span>12 mini apps live in the Toss app</span></p>
+        <h1 class="display" id="hero-title"><span class="line">Small, careful</span> <span class="line">digital</span> <span class="line">products.</span></h1>
+        <p class="lead">Studio HEVV is an independent software studio that makes small, careful digital products. We design and develop software with care for clarity, a calm user experience and usefulness that lasts.</p>
+        <p class="actions"><a class="btn btn--lg" href="#apps">See all 12 mini apps<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"/></svg></a><a class="btn btn--lg btn--line" href="mailto:contact@studio-hevv.com">Email us<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
+      </div>
+      <figure class="stage" data-stage data-label-pause="Pause auto-advance" data-label-play="Start auto-advance" aria-label="Mini app screen preview">
+        <div class="device"><div class="device__screen">
+          <img class="is-active" src="/assets/miniapps/diary-letter/screen-1.webp" alt="One Line Diary screen" width="560" height="923" fetchpriority="high" decoding="async" data-name="One Line Diary">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/miniapps/manito/screen-1.webp" alt="Manito screen" width="560" height="923" decoding="async" data-name="Manito" aria-hidden="true">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/miniapps/samhaengsi/screen-1.webp" alt="Samhaengsi screen" width="560" height="923" decoding="async" data-name="Samhaengsi" aria-hidden="true">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/miniapps/gender-reveal/screen-1.webp" alt="Gender Reveal screen" width="560" height="923" decoding="async" data-name="Gender Reveal" aria-hidden="true">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/miniapps/pn-mania/screen-1.webp" alt="Naengmyeon Mania screen" width="560" height="923" decoding="async" data-name="Naengmyeon Mania" aria-hidden="true">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/assets/miniapps/phone-kkabwa/screen-1.webp" alt="Phone Xposed screen" width="560" height="923" decoding="async" data-name="Phone Xposed" aria-hidden="true">
+        </div></div>
+        <figcaption class="stage__bar">
+          <span class="stage__name" data-stage-name>One Line Diary</span>
+          <span class="stage__count" aria-hidden="true"><span data-stage-index>01</span> / 06</span>
+          <span class="stage__controls">
+            <button type="button" data-stage-prev aria-label="Previous screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+            <button type="button" data-stage-toggle aria-label="Pause auto-advance"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-pause" d="M6 3.5v9M10 3.5v9"/><path class="icon-play" d="M5.5 3.5v9l7-4.5z"/></svg></button>
+            <button type="button" data-stage-next aria-label="Next screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+          </span>
+          <span class="stage__progress" aria-hidden="true"><span></span></span>
+          <span class="visually-hidden" aria-live="polite" data-stage-live></span>
+        </figcaption>
+      </figure>
     </section>
-
-    <section class="wrap" id="products" aria-labelledby="products-title">
-      <div class="section-head"><h2 id="products-title" lang="en">What we build</h2><p>We build focused software products designed to be calm, useful, and easy to live with over time.</p></div>
-
-      <article class="feature">
-        <a class="feature-visual" href="https://selah.studio-hevv.com/en/" tabindex="-1" aria-hidden="true"><svg class="mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7.8" aria-hidden="true"><path d="M0 50H100M25 6.7 75 93.3M75 6.7 25 93.3"/></svg><span>Selah</span></a>
-        <div class="feature-body">
-          <p class="kicker">Sermon & church notes · iPhone · iPad · Android</p>
-          <h3><a href="https://selah.studio-hevv.com/en/">Selah</a></h3>
-          <p>A worship notes app. Listen to the Word, write it down, and live it out.</p>
-          <a class="button" href="https://selah.studio-hevv.com/en/">Visit the Selah site <span aria-hidden="true">↗</span></a>
-          <div class="links"><a href="https://apps.apple.com/app/apple-store/id6779875313?pt=128948450&amp;ct=studio-hevv-selah&amp;mt=8" aria-label="Selah App Store" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.studio_hevv.selah" aria-label="Selah Google Play" rel="noopener">Google Play</a><a href="https://selah.studio-hevv.com/en/terms/" aria-label="Selah Terms of service" rel="noopener">Terms of service</a><a href="https://selah.studio-hevv.com/en/privacy/" aria-label="Selah Privacy policy" rel="noopener">Privacy policy</a></div>
-        </div>
-      </article>
-
-      <h2 class="label">Apps</h2>
-      <ul class="cards apps"><li class="card app"><a class="card-visual" href="/receipt-cam/" tabindex="-1" aria-hidden="true"><img src="/assets/icons/receipt-cam.png" alt="" loading="lazy" width="1024" height="1024"></a><div class="card-body"><h3><a href="/receipt-cam/">Receipt Roll</a></h3><p>A retro camera app that turns your photos into thermal receipt images on screen, ready to save to your photo album.</p><div class="links"><a href="https://apps.apple.com/app/id6793950109" aria-label="Receipt Roll App Store" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.studio_hevv.receipt_cam" aria-label="Receipt Roll Google Play" rel="noopener">Google Play</a><a href="/receipt-cam/terms/?lang=en" aria-label="Receipt Roll Terms of service">Terms of service</a><a href="/receipt-cam/privacy/?lang=en" aria-label="Receipt Roll Privacy policy">Privacy policy</a></div></div></li><li class="card app"><a class="card-visual" href="/biblical-dict/" tabindex="-1" aria-hidden="true"><img src="/assets/icons/biblical-dict.png" alt="" loading="lazy" width="512" height="512"></a><div class="card-body"><h3><a href="/biblical-dict/">Biblical Dictionary</a></h3><p>A Hebrew and Greek Strong’s dictionary with morphological text search.</p><div class="links"><a href="https://apps.apple.com/app/apple-store/id6785055025" aria-label="Biblical Dictionary App Store" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.studio_hevv.biblical_dict" aria-label="Biblical Dictionary Google Play" rel="noopener">Google Play</a><a href="/biblical-dict/privacy/" aria-label="Biblical Dictionary Privacy policy (Korean)" hreflang="ko">Privacy policy (Korean)</a></div></div></li></ul>
-
-      <h2 class="label" id="toss-title">Toss mini apps</h2>
-      <ul class="cards minis"><li class="card mini"><a class="card-visual" href="https://minion.toss.im/VopskHmr" tabindex="-1" aria-hidden="true"><img src="/assets/thumbnails/space-goldrush.png" alt="" loading="lazy" width="144" height="72"></a><div class="card-body"><h3><a href="https://minion.toss.im/VopskHmr">Space Goldrush</a></h3><p>A space-themed resource-mining mini app in Toss. Collect space gold and exchange it for Toss points.</p><div class="links"><a href="https://minion.toss.im/VopskHmr" aria-label="Space Goldrush Open app" rel="noopener">Open app</a><a href="/space-goldrush/terms/" aria-label="Space Goldrush Terms of service (Korean)" hreflang="ko">Terms of service (Korean)</a></div></div></li><li class="card mini"><a class="card-visual" href="/insta-dm/" tabindex="-1" aria-hidden="true"><img src="/assets/og/insta-dm.png" alt="" loading="lazy" width="144" height="72"></a><div class="card-body"><h3><a href="/insta-dm/">Instagram DM Analysis</a></h3><p>Explore effort and affection through your Instagram DM data. Which of you is more invested?</p><div class="links"><a href="https://minion.toss.im/v8My6ttg" aria-label="Instagram DM Analysis Open app" rel="noopener">Open app</a><a href="/insta-dm/terms/" aria-label="Instagram DM Analysis Terms of service (Korean)" hreflang="ko">Terms of service (Korean)</a></div></div></li><li class="card mini"><a class="card-visual" href="/gender-reveal/" tabindex="-1" aria-hidden="true"><img src="/assets/og/gender-reveal.png" alt="" loading="lazy" width="144" height="72"></a><div class="card-body"><h3><a href="/gender-reveal/">Online Gender Reveal</a></h3><p>Send a gender-reveal invitation by link. Vote, then discover the answer with a reveal animation.</p><div class="links"><a href="https://minion.toss.im/L0puUEuy" aria-label="Online Gender Reveal Open app" rel="noopener">Open app</a><a href="/gender-reveal/privacy/" aria-label="Online Gender Reveal Privacy policy (Korean)" hreflang="ko">Privacy policy (Korean)</a></div></div></li></ul>
+    <section class="statement wrap" aria-label="What we believe">
+      <p data-reveal>We believe software should be clear, calm and useful for a long time. <em>So we keep it small and keep fixing it after launch.</em></p>
     </section>
-
-    <section class="wrap documents" aria-labelledby="documents-title">
-      <h2 id="documents-title">Terms &amp; policies</h2>
-      <a href="/policies.html">View all documents <span aria-hidden="true">↗</span></a>
+    <section class="section wrap" id="apps" aria-labelledby="apps-title">
+      <header class="section__head" data-reveal>
+        <p class="num"><span aria-hidden="true">01</span>Mini apps</p>
+        <h2 class="title" id="apps-title"><span class="line">12 mini apps open inside</span> <span class="line">the Toss app right now</span></h2>
+        <p class="section__note">Newest first. The apps are in Korean. Where there is no link, search for the app by its Korean name in the Toss app.</p>
+      </header>
+      <ol class="apps">
+          <li class="app" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/diary-letter/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">01</span>
+            <h3 class="app__name">One Line Diary <span class="app__native" lang="ko">한 줄 일기 편지</span></h3>
+            <p class="app__desc">Write one line a day and AI writes you a letter.</p>
+            <p class="app__meta"><span>Everyday</span><i></i><time datetime="2026-12">2026.12</time></p>
+          </li>
+          <li class="app" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/manito/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">02</span>
+            <h3 class="app__name">Manito <span class="app__native" lang="ko">마니또</span></h3>
+            <p class="app__desc">Send kind words to your secret friend.</p>
+            <p class="app__meta"><span>Social</span><i></i><time datetime="2026-12">2026.12</time></p>
+          </li>
+          <li class="app" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/samhaengsi/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">03</span>
+            <h3 class="app__name">Samhaengsi <span class="app__native" lang="ko">삼행시 백일장</span></h3>
+            <p class="app__desc">A daily contest of three-line acrostic poems.</p>
+            <p class="app__meta"><span>Hobby</span><i></i><time datetime="2026-12">2026.12</time></p>
+          </li>
+          <li class="app" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/ddabongdochi/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">04</span>
+            <h3 class="app__name">Ddabongdochi <span class="app__native" lang="ko">따봉도치</span></h3>
+            <p class="app__desc">A thumbs-up hedgehog with your luck for today.</p>
+            <p class="app__meta"><span>Fun</span><i></i><time datetime="2026-08">2026.08</time></p>
+          </li>
+          <li class="app app--link" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/gender-reveal/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">05</span>
+            <h3 class="app__name">Gender Reveal <span class="app__native" lang="ko">온라인 젠더리빌</span></h3>
+            <p class="app__desc">Make a gender reveal invitation for your baby.</p>
+            <p class="app__meta"><span>Family</span><i></i><time datetime="2026-07">2026.07</time></p>
+            <a class="app__open" href="https://minion.toss.im/L0puUEuy" rel="noopener" aria-label="Open in Toss: Gender Reveal">Open in Toss<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+          </li>
+          <li class="app" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/pn-mania/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">06</span>
+            <h3 class="app__name">Naengmyeon Mania <span class="app__native" lang="ko">평냉마니아</span></h3>
+            <p class="app__desc">How big a Pyongyang naengmyeon fan are you?</p>
+            <p class="app__meta"><span>Food</span><i></i><time datetime="2026-07">2026.07</time></p>
+          </li>
+          <li class="app app--link" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/phone-kkabwa/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">07</span>
+            <h3 class="app__name">Phone Xposed <span class="app__native" lang="ko">내폰까봐</span></h3>
+            <p class="app__desc">What your home screen says about the real you.</p>
+            <p class="app__meta"><span>Social</span><i></i><time datetime="2026-06">2026.06</time></p>
+            <a class="app__open" href="https://minion.toss.im/l6wcL8Ie" rel="noopener" aria-label="Open in Toss: Phone Xposed">Open in Toss<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+          </li>
+          <li class="app app--link" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/onestroke/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">08</span>
+            <h3 class="app__name">One Stroke <span class="app__native" lang="ko">한붓 그리기</span></h3>
+            <p class="app__desc">Puzzles where you draw every line in one stroke.</p>
+            <p class="app__meta"><span>Learning</span><i></i><time datetime="2026-06">2026.06</time></p>
+            <a class="app__open" href="https://minion.toss.im/fSffmFlz" rel="noopener" aria-label="Open in Toss: One Stroke">Open in Toss<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+          </li>
+          <li class="app app--link" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/space-goldrush/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">09</span>
+            <h3 class="app__name">Space Goldrush <span class="app__native" lang="ko">우주 황금 모으기</span></h3>
+            <p class="app__desc">An idle app where your rocket gathers space gold.</p>
+            <p class="app__meta"><span>Everyday</span><i></i><time datetime="2026-05">2026.05</time></p>
+            <a class="app__open" href="https://minion.toss.im/VopskHmr" rel="noopener" aria-label="Open in Toss: Space Goldrush">Open in Toss<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+          </li>
+          <li class="app" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/my-type/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">10</span>
+            <h3 class="app__name">My Type <span class="app__native" lang="ko">이상형 확률 계산기</span></h3>
+            <p class="app__desc">What are the odds your ideal type really exists?</p>
+            <p class="app__meta"><span>Social</span><i></i><time datetime="2026-05">2026.05</time></p>
+          </li>
+          <li class="app" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/wish-paper-crane/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">11</span>
+            <h3 class="app__name">Wish Paper Crane <span class="app__native" lang="ko">소원 종이학 접기</span></h3>
+            <p class="app__desc">Fold 100 paper cranes and make a wish.</p>
+            <p class="app__meta"><span>Hobby</span><i></i><time datetime="2026-05">2026.05</time></p>
+          </li>
+          <li class="app" data-reveal>
+            <img class="app__icon" src="/assets/miniapps/quick-shower/icon.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <span class="app__no" aria-hidden="true">12</span>
+            <h3 class="app__name">Quick Shower <span class="app__native" lang="ko">오늘의 샤워</span></h3>
+            <p class="app__desc">A shower timer with a goal time.</p>
+            <p class="app__meta"><span>Health</span><i></i><time datetime="2026-04">2026.04</time></p>
+          </li>
+      </ol>
+    </section>
+    <section class="section wrap" id="how" aria-labelledby="how-title">
+      <header class="section__head" data-reveal>
+        <p class="num"><span aria-hidden="true">02</span>How we work</p>
+        <h2 class="title" id="how-title"><span class="line">Three things</span> <span class="line">we care about.</span></h2>
+      </header>
+      <ol class="principles">
+        <li data-reveal><span class="num" aria-hidden="true">01</span><h3>Clarity</h3><p>One app does one thing. You can tell what it is for from the first screen.</p></li>
+        <li data-reveal><span class="num" aria-hidden="true">02</span><h3>Calm experience</h3><p>We make screens you can use without instructions. We keep what is needed and take the rest away.</p></li>
+        <li data-reveal><span class="num" aria-hidden="true">03</span><h3>Lasting usefulness</h3><p>We keep fixing and polishing after launch. What people tell us becomes the next change.</p></li>
+      </ol>
+    </section>
+    <section class="section wrap" id="more" aria-labelledby="more-title">
+      <header class="section__head" data-reveal>
+        <p class="num"><span aria-hidden="true">03</span>Store apps</p>
+        <h2 class="title" id="more-title"><span class="line">We also make apps</span> <span class="line">you get from the stores.</span></h2>
+      </header>
+      <ul class="products">
+        <li class="product" data-reveal>
+          <img class="product__icon" src="/assets/icons/receipt-cam.png" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <h3 class="product__name"><a href="/receipt-cam/">Receipt Roll</a></h3>
+          <p class="product__desc">A retro camera app that turns your photos into thermal receipt images on screen, ready to save to your photo album.</p>
+          <p class="product__stores"><a class="btn btn--sm btn--line" href="https://apps.apple.com/app/id6793950109" rel="noopener" aria-label="Receipt Roll on App Store">App Store<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><a class="btn btn--sm btn--line" href="https://play.google.com/store/apps/details?id=com.studio_hevv.receipt_cam" rel="noopener" aria-label="Receipt Roll on Google Play">Google Play<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
+          <p class="product__docs"><a href="/receipt-cam/terms/?lang=en" aria-label="Receipt Roll terms of service">Terms of service</a><a href="/receipt-cam/privacy/?lang=en" aria-label="Receipt Roll privacy policy">Privacy policy</a></p>
+        </li>
+        <li class="product" data-reveal>
+          <img class="product__icon" src="/assets/icons/biblical-dict.png" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <h3 class="product__name"><a href="/biblical-dict/">Biblical Dictionary</a></h3>
+          <p class="product__desc">A Hebrew and Greek Strong’s dictionary with morphological text search.</p>
+          <p class="product__stores"><a class="btn btn--sm btn--line" href="https://apps.apple.com/app/apple-store/id6785055025" rel="noopener" aria-label="Biblical Dictionary on App Store">App Store<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><a class="btn btn--sm btn--line" href="https://play.google.com/store/apps/details?id=com.studio_hevv.biblical_dict" rel="noopener" aria-label="Biblical Dictionary on Google Play">Google Play<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></p>
+          <p class="product__docs"><a href="/biblical-dict/privacy/" aria-label="Biblical Dictionary privacy policy (Korean)" hreflang="ko">Privacy policy (Korean)</a></p>
+        </li>
+      </ul>
+    </section>
+    <section class="section section--closing wrap" id="contact" aria-labelledby="contact-title">
+      <div class="closing" data-reveal>
+        <p class="num"><span aria-hidden="true">04</span>Contact</p>
+        <h2 class="display display--closing" id="contact-title"><span class="line">Talk to us</span> <span class="line">by email.</span></h2>
+        <p class="closing__note">Proposals, partnerships and thoughts on our apps are all welcome.</p>
+        <p class="actions"><a class="btn btn--lg btn--invert" href="mailto:contact@studio-hevv.com">contact@studio-hevv.com<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a><button type="button" class="btn btn--lg btn--ghost" data-copy="contact@studio-hevv.com" data-copied="Copied" data-copy-failed="Could not copy. Press and hold the address to copy it.">Copy address</button></p>
+        <p class="closing__status" role="status" data-copy-status></p>
+      </div>
     </section>
   </main>
-  <footer class="footer wrap">
-    <a class="mail" href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a>
-    <div class="footer-meta"><span>© 2026 Studio HEVV</span><nav aria-label="Languages"><a href="/" lang="ko" hreflang="ko">한국어</a><a href="/en/" lang="en" hreflang="en" aria-current="page">English</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a></nav></div>
+  <footer class="site-footer wrap">
+    <div class="site-footer__row">
+      <picture class="site-footer__logo"><source srcset="/brand/logo/hevv-wordmark-dark.svg" media="(prefers-color-scheme: dark)"><img src="/brand/logo/hevv-wordmark.svg" width="137" height="18" alt="Studio HEVV"></picture>
+      <nav class="site-footer__links" aria-label="Footer"><a href="/policies.html">Terms &amp; policies</a><a href="/brand/">Brand</a><a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a></nav>
+    </div>
+    <div class="site-footer__row site-footer__row--meta">
+      <span>© 2026 Studio HEVV</span>
+      <nav class="site-footer__lang" aria-label="Language"><a href="/" lang="ko" hreflang="ko">한국어</a><a href="/en/" lang="en" hreflang="en" aria-current="page">English</a><a href="/es/" lang="es" hreflang="es">Español</a><a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português</a></nav>
+    </div>
   </footer>
 </body>
 </html>

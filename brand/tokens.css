@@ -1,0 +1,92 @@
+/*
+ * Studio HEVV brand tokens.
+ *
+ * Every page takes its colours, typeface and logo from this file and from the
+ * files next to it (fonts/, logo/). To change the brand, change this folder:
+ * page layouts only refer to the names below.
+ *
+ * The brand in one line: bold type, ink on paper, a lot of empty space.
+ */
+@font-face {
+  font-family: "HEVV Text";
+  src: url("fonts/hevv-text.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw palette */
+  --hevv-ink: #151515;          /* 먹 */
+  --hevv-gray: #6B6B6B;         /* 회: secondary text */
+  --hevv-gray-soft: #858585;    /* 옅은 회: large quiet type only */
+  --hevv-line-strong: #C9C9C5;
+  --hevv-line: #E4E4E0;         /* 선 */
+  --hevv-paper: #F6F6F4;        /* 종이 */
+  --hevv-white: #FFFFFF;        /* 백 */
+
+  /* Roles (light) */
+  --color-bg: var(--hevv-paper);
+  --color-surface: var(--hevv-white);
+  --color-text: var(--hevv-ink);
+  --color-text-muted: var(--hevv-gray);
+  --color-text-soft: var(--hevv-gray-soft);
+  --color-line: var(--hevv-line);
+  --color-line-strong: var(--hevv-line-strong);
+  --color-focus: var(--hevv-ink);
+  --color-button-bg: var(--hevv-ink);
+  --color-button-text: var(--hevv-white);
+  --color-pressed: rgb(21 21 21 / .08);
+  --color-shadow: rgb(0 0 0 / .22);
+  --color-device: var(--hevv-ink);       /* phone frame around app screens */
+  --color-device-edge: var(--hevv-ink);
+  /* A block that flips the page colours, for the closing call to action */
+  --color-inverse-bg: var(--hevv-ink);
+  --color-inverse-text: #F2F2F0;
+  --color-inverse-muted: #A3A3A0;
+
+  /* Type */
+  --font-sans: "HEVV Text", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    "Apple SD Gothic Neo", "Noto Sans KR", Roboto, "Segoe UI", "Malgun Gothic", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Roboto Mono", Consolas, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;         /* buttons, names */
+  --weight-display: 700;        /* headlines are bold */
+  --tracking-display: -0.045em;
+  --tracking-title: -0.035em;
+  --tracking-text: -0.005em;
+  --leading-display: 1.14;
+  --leading-title: 1.24;
+  --leading-text: 1.65;
+
+  /* Shape: corners stay square, except app icons and the phone */
+  --radius-control: 0px;
+  --radius-icon: 22%;
+  --radius-device: 36px;
+  --line-width: 1px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #101010;
+    --color-surface: #1A1A1A;
+    --color-text: #F2F2F0;
+    --color-text-muted: #9A9A97;
+    --color-text-soft: #6F6F6C;
+    --color-line: #262626;
+    --color-line-strong: #3D3D3B;
+    --color-focus: #F2F2F0;
+    --color-button-bg: #F2F2F0;
+    --color-button-text: #101010;
+    --color-pressed: rgb(242 242 240 / .1);
+    --color-shadow: rgb(0 0 0 / .6);
+    --color-device: #1C1C1C;
+    --color-device-edge: #3D3D3B;
+    --color-inverse-bg: #F2F2F0;
+    --color-inverse-text: #101010;
+    --color-inverse-muted: #5C5C59;
+  }
+}

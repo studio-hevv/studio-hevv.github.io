@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://studio-hevv.com'
-ASSET_VERSION = '20261211b'
+ASSET_VERSION = '20261211c'
 EMAIL = 'contact@studio-hevv.com'
 CURRENT = ' aria-current="page"'
 HREFLANG_KO = ' hreflang="ko"'
@@ -85,12 +85,6 @@ APPS = [
               'en': 'What your home screen says about the real you.',
               'es': 'Lo que tu pantalla de inicio dice de ti.',
               'pt': 'O que a sua tela inicial diz sobre você.'}},
-    {'slug': 'onestroke', 'ko': '한붓 그리기', 'en': 'One Stroke', 'category': 'learning',
-     'released': '2026-06', 'link': 'https://minion.toss.im/fSffmFlz', 'screen': False,
-     'desc': {'ko': '모든 선을 한 번에 잇는 한붓 그리기 퍼즐',
-              'en': 'Puzzles where you draw every line in one stroke.',
-              'es': 'Puzles en los que dibujas todas las líneas de un solo trazo.',
-              'pt': 'Quebra-cabeças de desenhar todas as linhas em um só traço.'}},
     {'slug': 'space-goldrush', 'ko': '우주 황금 모으기', 'en': 'Space Goldrush', 'category': 'daily',
      'released': '2026-05', 'link': 'https://minion.toss.im/VopskHmr', 'screen': False,
      'desc': {'ko': '우주선을 띄워 우주 황금을 모으는 방치형 앱',

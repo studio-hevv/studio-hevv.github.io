@@ -403,6 +403,12 @@ html:not([lang="ko"]) .display { font-size: clamp(2.5rem, .9rem + 7.6vw, 6.5rem)
   background: var(--color-surface);
   transition: background-color .25s ease;
 }
+/* Blank cells after the last app, so a short last row shows no grey hole. */
+.apps::after {
+  content: "";
+  display: none;
+  background: var(--color-surface);
+}
 .app__icon {
   grid-row: 1 / span 4;
   width: 48px;
@@ -680,6 +686,7 @@ html:not([lang="ko"]) .display--closing { font-size: clamp(2.125rem, .8rem + 5.8
   body { --gutter: 32px; }
   .title .line { display: block; }
   .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apps:has(> .app:last-child:nth-child(odd))::after { display: block; }
   .app {
     display: flex;
     flex-direction: column;
@@ -723,6 +730,9 @@ html:not([lang="ko"]) .display--closing { font-size: clamp(2.125rem, .8rem + 5.8
 @media (min-width: 1024px) {
   body { --gutter: 40px; }
   .apps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .apps:has(> .app:last-child:nth-child(n))::after { display: none; }
+  .apps:has(> .app:last-child:nth-child(3n+2))::after { display: block; }
+  .apps:has(> .app:last-child:nth-child(3n+1))::after { display: block; grid-column: span 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {

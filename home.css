@@ -492,7 +492,8 @@ html:not([lang="ko"]) .display { font-size: clamp(2.5rem, .9rem + 7.6vw, 6.5rem)
 .principles .num { display: block; }
 .principles h3 {
   margin-top: clamp(20px, 3vw, 44px);
-  font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+  font-size: clamp(1.625rem, 1.25rem + 1.3vw, 2.125rem);
+  text-wrap: balance;
   font-weight: var(--weight-display);
   line-height: 1.2;
   letter-spacing: var(--tracking-display);
@@ -659,6 +660,12 @@ html:not([lang="ko"]) .display--closing { font-size: clamp(2.125rem, .8rem + 5.8
 }
 
 /* ── Wider screens ── */
+@media (max-width: 1023px) {
+  /* On narrower screens the eyebrow reads as stacked lines, so no separator is left hanging at a line end. */
+  .hero .eyebrow { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .hero .eyebrow i { display: none; }
+}
+
 @media (max-width: 359px) {
   .closing .actions .btn { padding: 0 12px; font-size: .9375rem; }
 }

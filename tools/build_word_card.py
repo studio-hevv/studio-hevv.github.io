@@ -53,9 +53,10 @@ ATTRIBUTION = {
                 'Copyright © Diego Santos, Mario Sérgio, e Marco Teles, '
                 'http://sites.google.com/site/biblialivre/ - fevereiro de 2018. '
                 'https://creativecommons.org/licenses/by/4.0/br/',
-        # LICENSES.md allows the short name "BLIVRE" where space is short, always with the version date.
+        # LICENSES.md allows the short name "BLIVRE" where space is short, always with the version date;
+        # CC BY 4.0 §3.a.1.A.iv needs the licence URI, which the image travels without the page.
         'image': 'Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio, e Marco Teles - '
-                 'fevereiro de 2018 · CC BY 4.0',
+                 'fevereiro de 2018 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/br/',
     },
 }
 

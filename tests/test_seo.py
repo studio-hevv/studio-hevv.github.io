@@ -14,6 +14,9 @@ SELAH_ORIGIN = 'https://selah.studio-hevv.com'
 # Selah moved to its own site. Left: old landing URL here, right: its path on selah.studio-hevv.com.
 SELAH = {'/selah/': '/', '/selah/en/': '/en/', '/selah/es/': '/es/', '/selah/pt-br/': '/pt-br/'}
 SELAH_DOCS = ['privacy', 'terms', 'support', 'delete-account']
+# 2027 Word Card web page (SEL-1340), written by tools/build_word_card.py.
+WORD_CARD = {'ko': '/selah/word-card/', 'en': '/selah/word-card/en/', 'es': '/selah/word-card/es/',
+             'pt-BR': '/selah/word-card/pt-br/'}
 CAMERA = {'en': '/receipt-cam/', 'ko': '/receipt-cam/ko/', 'ja': '/receipt-cam/ja/',
           'zh-Hans': '/receipt-cam/zh-hans/', 'zh-Hant': '/receipt-cam/zh-hant/',
           'pt-PT': '/receipt-cam/pt-pt/', 'es': '/receipt-cam/es/'}
@@ -224,7 +227,7 @@ process.stdout.write(JSON.stringify(results));
         self.assertFalse(any('/selah/app' in loc for loc in locs))
 
     def test_landing_links_and_assets_resolve_in_published_tree(self):
-        paths = set([*HOME.values(), *SELAH, *CAMERA.values(), '/biblical-dict/', '/selah/app/', '/brand/'])
+        paths = set([*HOME.values(), *SELAH, *CAMERA.values(), *WORD_CARD.values(), '/biblical-dict/', '/selah/app/', '/brand/'])
         for path in paths:
             with self.subTest(path=path):
                 for tag, attrs in Document(path).tags:
@@ -238,6 +241,39 @@ process.stdout.write(JSON.stringify(results));
                         if target.is_dir():
                             target = target / 'index.html'
                         self.assertTrue(target.is_file(), f'{path}: broken {tag} {key}: {url}')
+
+    def test_word_card_language_urls_are_independently_discoverable(self):
+        self.check_locales(WORD_CARD, '/selah/word-card/')
+
+    def test_word_card_pages_have_their_own_preview_and_tag_both_stores(self):
+        titles = set()
+        for lang, path in WORD_CARD.items():
+            with self.subTest(path=path):
+                doc = Document(path)
+                title = doc.attrs('meta', property='og:title')[0]['content']
+                titles.add(title)
+                self.assertTrue(doc.attrs('meta', property='og:description')[0]['content'])
+                self.assertEqual(doc.attrs('meta', property='og:url')[0]['content'], ORIGIN + path)
+                image = doc.attrs('meta', property='og:image')[0]['content']
+                self.assertTrue((ROOT / urlsplit(image).path.lstrip('/')).is_file())
+                ios = doc.attrs('a', id='storeIos')[0]['href']
+                android = doc.attrs('a', id='storeAndroid')[0]['href']
+                self.assertIn('id6779875313', ios)
+                self.assertEqual(parse_qs(urlsplit(ios).query)['ct'], ['wordcard-2027'])
+                self.assertIn('utm_campaign=wordcard-2027', parse_qs(urlsplit(android).query)['referrer'][0])
+        self.assertEqual(len(titles), len(WORD_CARD), 'each language needs its own link preview title')
+        locs = ET.parse(ROOT / 'sitemap.xml').getroot().itertext()
+        self.assertFalse(any('/selah/word-card' in loc for loc in locs))
+
+    def test_word_card_verse_data_matches_in_every_language(self):
+        rows = {}
+        for name in ['ko', 'en', 'es', 'pt-br']:
+            data = json.loads((ROOT / 'selah' / 'word-card' / 'data' / f'{name}.json').read_text())
+            self.assertEqual(len(data['books']), 66)
+            rows[name] = [tuple(r[:5]) for r in data['verses']]
+            self.assertTrue(all(r[5].strip() and not r[5].startswith('¶') for r in data['verses']))
+        self.assertEqual(len(rows['ko']), 541)
+        self.assertTrue(all(rows[name] == rows['ko'] for name in rows))
 
 
 if __name__ == '__main__':

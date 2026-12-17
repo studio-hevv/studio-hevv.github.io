@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.studiohevv.chessrelay",
+      "sha256_cert_fingerprints": [
+        "DB:11:49:73:9F:F0:27:94:F5:43:A2:6A:3E:D9:BC:02:FF:9B:2D:23:BF:83:0D:CE:5D:4A:AC:FE:06:40:97:A3"
+      ]
+    }
+  }
+]

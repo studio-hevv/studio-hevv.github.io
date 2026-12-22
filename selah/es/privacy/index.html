@@ -141,7 +141,7 @@
     <a class="back" href="/">← Studio HEVV</a>
 
     <h1>Política de privacidad</h1>
-    <p class="updated">Fecha de entrada en vigor: 21 de diciembre de 2026</p>
+    <p class="updated">Fecha de entrada en vigor: 23 de diciembre de 2026</p>
 
     <p>Esta política de privacidad explica qué información se procesa cuando usas la app de notas de culto Selah (la "App"). Tu privacidad es nuestra prioridad.</p>
 
@@ -162,11 +162,14 @@
       <li>Tiempo y cantidad de veces que la App pasó a segundo plano (para las estadísticas de concentración)</li>
     </ul>
 
-    <h3>Selah Cloud</h3>
+    <h3>Cuenta de Selah y Selah Cloud</h3>
     <ul>
-      <li>ID de cuenta de suscripción: un identificador aleatorio que crea la App y que solo se usa para compartir tu suscripción entre los dispositivos en los que iniciaste sesión con la misma cuenta de Selah Cloud. No se genera a partir de tu dirección de correo electrónico ni de la información de tu cuenta. Se guarda en tu cuenta de Selah Cloud y se envía a RevenueCat junto con tu historial de compras para comprobar el estado de tu suscripción.</li>
+      <li>ID de cuenta de suscripción: un identificador aleatorio que crea la App y que solo se usa para compartir tu suscripción entre los dispositivos en los que iniciaste sesión con la misma cuenta de Selah. No se genera a partir de tu dirección de correo electrónico ni de la información de tu cuenta. Se guarda en tu cuenta de Selah y se envía a RevenueCat junto con tu historial de compras para comprobar el estado de tu suscripción.</li>
     </ul>
-    <p>Para más detalles, consulta la <a href="#selah-cloud">sección Selah Cloud</a>.</p>
+    <p>Para más detalles, consulta la <a href="#selah-account">sección Cuenta de Selah</a> y la <a href="#selah-cloud">sección Selah Cloud</a>.</p>
+
+    <h3>Regalos</h3>
+    <p>Para la información que tratamos cuando regalas o recibes un pase de 1 año, consulta la <a href="#gift">sección Regalos</a>.</p>
 
     <h3>Si usabas la sincronización con Google Drive en la versión 1.10 o anterior de la App</h3>
     <ul>
@@ -181,7 +184,7 @@
       <li>Eventos de uso de la App (vistas de pantalla, cantidad de veces que se usan las funciones, etc.) — Firebase Analytics</li>
       <li>Identificador de usuario anónimo (UUID, no permite identificarte personalmente) — Firebase Analytics · Firebase Crashlytics</li>
       <li>Registros de cierres inesperados (fallas) de la App, información de diagnóstico de errores e información del dispositivo y del sistema operativo — Firebase Crashlytics</li>
-      <li>Estado de la suscripción e historial de compras, y el ID de cuenta de suscripción de tu cuenta de Selah Cloud — RevenueCat</li>
+      <li>Estado de la suscripción e historial de compras, y el ID de cuenta de suscripción de tu cuenta de Selah — RevenueCat</li>
       <li>Eventos de apertura de la App, compra (producto e importe) y número de notas guardadas, e identificadores del dispositivo para medir el rendimiento de los anuncios (identificadores en iOS: solo si lo permites en ATT / Android: según la configuración del ID de publicidad) — Meta, y Google si vinculamos Google Ads</li>
     </ul>
 
@@ -213,8 +216,9 @@
       <tr><td>Información de la suscripción</td><td>Apple StoreKit (iOS, servidores de Apple) / Facturación de Google Play (Android, servidores de Google)</td></tr>
       <tr><td>Eventos de uso de la App</td><td>Firebase (servidores de Google, anonimizados) — común a iOS y Android</td></tr>
       <tr><td>Información de diagnóstico de fallas y errores</td><td>Firebase Crashlytics (servidores de Google) — común a iOS y Android</td></tr>
-      <tr><td>ID de cuenta de suscripción</td><td>Si usas Selah Cloud: tu cuenta de Selah Cloud + servidores de RevenueCat — común a iOS y Android. Si usabas la sincronización con Google Drive en la versión 1.10 o anterior de la App: un archivo aparte en la carpeta exclusiva de la App en el Drive de la Cuenta de Google conectada (separado de los archivos de sincronización de notas) + servidores de RevenueCat.</td></tr>
+      <tr><td>ID de cuenta de suscripción</td><td>Si iniciaste sesión con una cuenta de Selah: tu cuenta de Selah + servidores de RevenueCat — común a iOS y Android. Si usabas la sincronización con Google Drive en la versión 1.10 o anterior de la App: un archivo aparte en la carpeta exclusiva de la App en el Drive de la Cuenta de Google conectada (separado de los archivos de sincronización de notas) + servidores de RevenueCat.</td></tr>
       <tr><td>Análisis de suscripciones y pagos</td><td>Servidores de RevenueCat — común a iOS y Android</td></tr>
+      <tr><td>Registros de regalos</td><td>Servidores de Selah Cloud (región de Seúl de Google Cloud) — común a iOS y Android</td></tr>
     </table>
     <p>Si activas Selah Cloud, las notas y el perfil se guardan en Selah Cloud (región de Seúl de Google Cloud), que opera Studio HEVV. Para más detalles, consulta la <a href="#selah-cloud">sección Selah Cloud</a>. El permiso de Google Drive que pide la App se limita a la carpeta exclusiva de la App (drive.appdata), así que la App no puede ver ni modificar tus demás archivos de Drive.</p>
 
@@ -225,9 +229,10 @@
       <li>Calcular y mostrar las estadísticas de concentración en el culto</li>
       <li>Mostrar el progreso con Live Activities / Dynamic Island (iOS)</li>
       <li>Sincronizar notas y hacer copias de seguridad (iOS: iCloud o Selah Cloud / Android: Selah Cloud)</li>
-      <li>Mostrar la cuenta con la que iniciaste sesión en Selah Cloud</li>
+      <li>Mostrar tu cuenta de Selah</li>
       <li>Comprobar el estado de la suscripción (iOS: Apple StoreKit / Android: Facturación de Google Play, a través de RevenueCat)</li>
-      <li>Comprobar el estado de la suscripción para que puedas usarla también en tus otros dispositivos en los que iniciaste sesión con la misma cuenta de Selah Cloud</li>
+      <li>Comprobar el estado de la suscripción para que puedas usarla también en tus otros dispositivos en los que iniciaste sesión con la misma cuenta de Selah</li>
+      <li>Crear y canjear regalos, y gestionar sus reembolsos</li>
       <li>Analizar patrones de uso para mejorar las funciones de la App (Firebase Analytics)</li>
       <li>Analizar las causas de fallas y errores de la App (Firebase Crashlytics)</li>
       <li>Medir la eficacia de los anuncios (iOS: solo si lo permites en ATT / Android: según la configuración del ID de publicidad; Meta, y Google si vinculamos Google Ads)</li>
@@ -256,12 +261,12 @@
       </tr>
       <tr>
         <td>Firebase Authentication · Cloud Firestore · Cloud Functions · Cloud Messaging (Google)</td>
-        <td>Inicio de sesión en Selah Cloud (Firebase Authentication), almacenamiento de notas (Cloud Firestore), ejecución de funciones del servidor (Cloud Functions), avisos a otros dispositivos (Firebase Cloud Messaging)</td>
+        <td>Inicio de sesión en la cuenta de Selah (Firebase Authentication), almacenamiento de notas (Cloud Firestore), ejecución de funciones del servidor (Cloud Functions), avisos a otros dispositivos (Firebase Cloud Messaging)</td>
         <td><a href="https://policies.google.com/privacy?hl=es-419" target="_blank">policies.google.com/privacy</a></td>
       </tr>
       <tr>
         <td>Iniciar sesión con Apple</td>
-        <td>Inicio de sesión en Selah Cloud</td>
+        <td>Inicio de sesión en la cuenta de Selah</td>
         <td><a href="https://www.apple.com/mx/legal/privacy/" target="_blank">apple.com</a></td>
       </tr>
       <tr>
@@ -309,8 +314,8 @@
     <h3>Encargo del tratamiento</h3>
     <table>
       <tr><th>Encargado</th><th>Tarea encargada</th></tr>
-      <tr><td>Google LLC (Firebase · Google Drive)</td><td>Inicio de sesión en Selah Cloud (Firebase Authentication), almacenamiento de notas (Cloud Firestore), ejecución de funciones del servidor (Cloud Functions), avisos a otros dispositivos (Firebase Cloud Messaging), conservación de registros de acceso (Cloud Logging), conservación de copias de respuestas a encuestas (Google Drive)</td></tr>
-      <tr><td>RevenueCat, Inc.</td><td>Comprobación del estado de la suscripción (ID de cuenta de suscripción e historial de compras) — un punto que ya figuraba en esta política</td></tr>
+      <tr><td>Google LLC (Firebase · Google Drive)</td><td>Inicio de sesión en la cuenta de Selah (Firebase Authentication), almacenamiento de notas (Cloud Firestore), ejecución de funciones del servidor (Cloud Functions), avisos a otros dispositivos (Firebase Cloud Messaging), conservación de registros de acceso (Cloud Logging), conservación de copias de respuestas a encuestas (Google Drive)</td></tr>
+      <tr><td>RevenueCat, Inc.</td><td>Comprobación del estado de la suscripción (ID de cuenta de suscripción e historial de compras)</td></tr>
       <tr><td>Tally BV (Bélgica)</td><td>Recogida y almacenamiento de respuestas a encuestas</td></tr>
     </table>
     <p>Apple (Iniciar sesión con Apple) y Google (Acceso con Google) son los métodos de inicio de sesión que tú eliges y, con tu consentimiento, envían tu correo electrónico y tu identificador de usuario a Studio HEVV.</p>
@@ -319,7 +324,7 @@
     <p>La App envía información personal al extranjero (a proveedores que la procesan y almacenan por encargo nuestro) para usar los servicios siguientes. Los envíos se hacen por internet, cifradas con HTTPS, cada vez que se genera la información mientras usas la App. Conforme al artículo 28-8(1)(3)(a) de la Ley de Protección de Información Personal de Corea, informamos de estos envíos en esta política.</p>
     <ul>
       <li><strong>RevenueCat, Inc. (compliance@revenuecat.com)</strong>
-        <ul><li>País: Estados Unidos</li><li>Información enviada: Estado de la suscripción e historial de compras, y el ID de cuenta de suscripción de tu cuenta de Selah Cloud</li><li>Finalidad: Comprobar el estado de la suscripción, análisis de suscripciones</li><li>Conservación: Hasta que la borremos o termine nuestro contrato de servicio</li></ul>
+        <ul><li>País: Estados Unidos</li><li>Información enviada: Estado de la suscripción e historial de compras, y el ID de cuenta de suscripción de tu cuenta de Selah y los pases de regalo (su período)</li><li>Finalidad: Comprobar el estado de la suscripción, análisis de suscripciones</li><li>Conservación: Hasta que la borremos o termine nuestro contrato de servicio</li></ul>
       </li>
       <li><strong>Google LLC — Firebase Analytics (googlekrsupport@google.com)</strong>
         <ul><li>País: Estados Unidos y otros países donde Google tiene centros de datos</li><li>Información enviada: Eventos de uso de la App, identificador de usuario anónimo, información del dispositivo y del sistema operativo</li><li>Finalidad: Analizar cómo se usa la App</li><li>Conservación: Los datos a nivel de usuario y de evento se borran tras el periodo de conservación de Google Analytics (2 o 14 meses)</li></ul>
@@ -337,13 +342,13 @@
     <div class="table-wrap">
     <table>
       <tr><th>Destinatario (contacto)</th><th>País</th><th>Información</th><th>Finalidad</th><th>Conservación</th><th>Momento y forma</th></tr>
-      <tr><td>Google LLC — Firebase Authentication (googlekrsupport@google.com)</td><td>Estados Unidos</td><td>Dirección de correo electrónico, identificador de usuario del proveedor de inicio de sesión, identificador de cuenta de Selah Cloud, hora de inicio de sesión, dirección IP de inicio de sesión</td><td>Inicio de sesión y verificación de identidad</td><td>Hasta que se elimine la cuenta (después de la eliminación, se borra de los sistemas de producción y de copia de seguridad en un plazo de 180 días). La dirección IP, unas semanas</td><td>Se envía por HTTPS al iniciar sesión</td></tr>
+      <tr><td>Google LLC — Firebase Authentication (googlekrsupport@google.com)</td><td>Estados Unidos</td><td>Dirección de correo electrónico, identificador de usuario del proveedor de inicio de sesión, identificador de la cuenta de Selah, hora de inicio de sesión, dirección IP de inicio de sesión</td><td>Inicio de sesión y verificación de identidad</td><td>Hasta que se elimine la cuenta (después de la eliminación, se borra de los sistemas de producción y de copia de seguridad en un plazo de 180 días). La dirección IP, unas semanas</td><td>Se envía por HTTPS al iniciar sesión</td></tr>
       <tr><td>Google LLC — Firebase Cloud Messaging (igual)</td><td>Estados Unidos y otros países donde Google tiene centros de datos</td><td>Token de notificaciones, mensajes de aviso sin contenido</td><td>Avisar de cambios a otros dispositivos</td><td>Hasta que se elimine la cuenta (se borra en un plazo de 180 días después de eliminar el token)</td><td>Se envía por HTTPS al abrir la App y cuando otro dispositivo envía cambios</td></tr>
       <tr><td>Google LLC — Cloud Logging (igual)</td><td>Estados Unidos y otros países donde Google tiene centros de datos</td><td>Registros de acceso (hora de la solicitud, dirección IP, información del token de inicio de sesión de la cuenta que hizo la solicitud)</td><td>Respuesta a incidentes de seguridad, auditoría del acceso de administradores</td><td>Registros de solicitudes de usuarios, 30 días; registros de acceso de cuentas de administrador, 2 años</td><td>Se registra automáticamente al usar Selah Cloud</td></tr>
       <tr><td>Google LLC — Cloud Firestore · Cloud Functions (igual)</td><td>Se guarda en la República de Corea (Seúl). El soporte de operaciones y seguridad de Google puede acceder desde el extranjero</td><td>Notas, categorías, perfil, información del dispositivo, ID de cuenta de suscripción</td><td>Sincronización y copia de seguridad</td><td>Hasta que se elimine la cuenta</td><td>Se envía por HTTPS al guardar</td></tr>
     </table>
     </div>
-    <p><strong>Cómo oponerte y qué ocurre</strong>: Si no activas Selah Cloud, los envíos anteriores no ocurren. Si ya lo activaste, puedes cerrar sesión en Selah Cloud para que no se envíe nada más. En ese caso, las notas del dispositivo se conservan, y los datos guardados en el servidor también. Para eliminar también los datos del servidor, usa "Eliminar cuenta y datos" en la configuración de la App. Esta eliminación también borra las notas de este dispositivo, así que, para conservar tus notas, primero guarda un archivo con "Exportar notas". En cualquiera de los dos casos, ya no podrás usar la sincronización de Selah Cloud.</p>
+    <p><strong>Cómo oponerte y qué ocurre</strong>: Si no inicias sesión con una cuenta de Selah, los envíos anteriores no ocurren. Si solo inicias sesión y no activas Selah Cloud, solo ocurren los envíos de las filas de Firebase Authentication y Cloud Logging (registros de inicio de sesión) de la tabla anterior y de la entrada de RevenueCat de arriba. Si ya activaste Selah Cloud, puedes desactivarlo (en Configuración de la App → Cuenta → Sincronización, elige otro almacenamiento) para que no se envíen más notas, y si cierras sesión (Configuración de la App → Cuenta → Cerrar sesión), este dispositivo deja de usar la cuenta. En ese caso, las notas del dispositivo se conservan, y los datos guardados en el servidor también. Para eliminar también los datos del servidor, usa "Eliminar cuenta y datos" en Configuración de la App → Cuenta. Esta eliminación también borra las notas de este dispositivo, así que, para conservar tus notas, primero guarda un archivo con "Exportar notas". Si desactivas Selah Cloud, cierras sesión o eliminas la cuenta, ya no podrás usar la sincronización de Selah Cloud.</p>
     <p>Si respondes una encuesta, tus respuestas se procesan y guardan en el extranjero como se indica a continuación.</p>
     <div class="table-wrap">
     <table>
@@ -384,7 +389,7 @@
       </li>
       <li>Puedes eliminar notas, acciones y categorías individuales en la App en cualquier momento. Cuando eliminas una nota, su contenido se borra del dispositivo en ese momento y, si tienes activada la sincronización, también del almacenamiento de sincronización (iCloud o Selah Cloud) en la siguiente sincronización. Para comunicar la eliminación a tus otros dispositivos, una marca de eliminación sin contenido (identificador de la nota o categoría, hora de eliminación, identificador del dispositivo) permanece en el dispositivo y en el almacenamiento de sincronización, y se borra junto con lo demás al usar Eliminar cuenta y datos en la configuración de la App. Si se editó la misma nota por separado en dos dispositivos y quedó con el contenido de uno de ellos, el contenido anterior no se conserva.</li>
       <li>Si eliminas la App, los datos del dispositivo se eliminan de inmediato. Los datos de iCloud se pueden eliminar en Configuración de iOS → [tu nombre] → iCloud → Almacenamiento o Administrar almacenamiento de la cuenta. (iOS)</li>
-      <li>Si eliges Solo en este dispositivo en la App para iOS, en Configuración → Sincronización → Almacenamiento, se desactiva la sincronización con iCloud en este dispositivo. Las notas se quedan en este dispositivo, y los datos guardados en iCloud y los demás dispositivos con la misma cuenta de Apple no cambian.</li>
+      <li>Si eliges Solo en este dispositivo en la App para iOS, en Configuración → Cuenta → Sincronización → Almacenamiento, se desactiva la sincronización con iCloud en este dispositivo. Las notas se quedan en este dispositivo, y los datos guardados en iCloud y los demás dispositivos con la misma cuenta de Apple no cambian.</li>
       <li>Los archivos de sincronización guardados en Google Drive se conservan en la carpeta exclusiva de la App (no se muestran a otras apps ni en la vista normal de Drive). Si desactivas la sincronización con Google Drive de la App en iOS o Android, o eliminas la App, los archivos guardados en Drive se conservan. Al desactivar la sincronización, la App envía una vez los últimos cambios y luego desconecta este dispositivo. Desactivar la sincronización en la App es distinto de revocar el acceso de la App en tu Cuenta de Google; puedes revocar el acceso en <a href="https://myaccount.google.com/connections" target="_blank">las conexiones con terceros de tu Cuenta de Google</a>. Revocar el acceso también es distinto de eliminar el contenido guardado en Drive.</li>
       <li>Para eliminar el archivo de sincronización de Google Drive fuera de la App, en una computadora ve a <a href="https://drive.google.com" target="_blank">drive.google.com</a> → Configuración → Administrar apps, abre las Opciones de esta App y elige borrar los datos ocultos de la app.</li>
       <li>El archivo del ID de cuenta de suscripción no se borra al eliminar tu cuenta y tus datos en la App ni al desactivar la sincronización con Google Drive; se usa para mantener tu suscripción cuando vuelvas a conectarte. Para borrarlo, borra los datos ocultos de la App en Administrar apps de drive.google.com. Esto también borra los archivos de sincronización de notas de la misma carpeta y, si algún dispositivo sigue con la sincronización con Google Drive activada, se creará un nuevo ID de cuenta de suscripción en su próxima sincronización. El ID de cuenta de suscripción y el historial de compras enviados a RevenueCat se rigen por la política de conservación de RevenueCat.</li>
@@ -395,10 +400,10 @@
     <h3>Selah Cloud</h3>
     <table>
       <tr><th>Caso</th><th>Qué ocurre</th></tr>
-      <tr><td>Eliminar la cuenta (Configuración de la App → Eliminar cuenta y datos)</td><td>Se borran las notas de este dispositivo y, de inmediato al solicitarlo, se eliminan del servidor las notas, categorías, perfil, información de dispositivos, ID de cuenta de suscripción y cuenta de inicio de sesión. Las copias que queden en las copias de seguridad programadas se borran automáticamente en un plazo de 7 días</td></tr>
-      <tr><td>Registros que se conservan tras la eliminación</td><td>Para que la misma cuenta no pueda recuperar las notas eliminadas, conservamos el identificador de cuenta de Selah Cloud, la hora de eliminación y el ID de cuenta de suscripción durante 7 días después de la eliminación y luego los borramos</td></tr>
+      <tr><td>Eliminar la cuenta (Configuración de la App → Cuenta → Eliminar cuenta y datos)</td><td>Se borran las notas de este dispositivo y, de inmediato al solicitarlo, se eliminan del servidor las notas, categorías, perfil, información de dispositivos, ID de cuenta de suscripción y cuenta de inicio de sesión. Las copias que queden en las copias de seguridad programadas se borran automáticamente en un plazo de 7 días</td></tr>
+      <tr><td>Registros que se conservan tras la eliminación</td><td>Para que la misma cuenta no pueda recuperar las notas eliminadas, conservamos el identificador de la cuenta de Selah, la hora de eliminación y el ID de cuenta de suscripción durante 7 días después de la eliminación y luego los borramos</td></tr>
       <tr><td>Cuenta de inicio de sesión (Firebase Authentication)</td><td>Se borra al eliminar la cuenta. Google borra la información de las cuentas eliminadas de sus sistemas de producción y de copia de seguridad en un plazo de 180 días</td></tr>
-      <tr><td>Cerrar sesión o cambiar el almacenamiento</td><td>Los datos del servidor no se eliminan. Las notas del dispositivo también se conservan</td></tr>
+      <tr><td>Desactivar Selah Cloud (cambiar el almacenamiento) o cerrar sesión</td><td>Los datos del servidor no se eliminan. Las notas del dispositivo también se conservan</td></tr>
       <tr><td>Termina la suscripción</td><td>La sincronización de Selah Cloud se detiene y los datos del servidor se conservan. Si durante 2 años después de que termine tu suscripción no inicias sesión ni sincronizas con esa cuenta, te avisamos al correo electrónico de inicio de sesión al menos 30 días antes de la eliminación y después eliminamos las notas y la cuenta del servidor. Si vuelves a suscribirte o a iniciar sesión durante ese tiempo, no las eliminamos</td></tr>
       <tr><td>Eliminar notas o categorías</td><td>El contenido de las notas y los nombres de las categorías se vacían en el dispositivo al eliminarlos y en el servidor en la siguiente sincronización. Para comunicar la eliminación a tus otros dispositivos, las marcas de eliminación sin contenido (identificador de la nota o categoría, hora de eliminación, identificador del dispositivo) se conservan hasta que elimines la cuenta</td></tr>
       <tr><td>Registros de acceso</td><td>Los registros de solicitudes de usuarios se conservan 30 días y los registros de acceso de cuentas de administrador, 2 años; después se borran automáticamente</td></tr>
@@ -409,11 +414,12 @@
     <ul>
       <li>Consultar tus datos (directamente en la App)</li>
       <li>Modificar y eliminar tus datos (con las funciones de edición y eliminación de la App)</li>
-      <li>Eliminar la cuenta y los datos de la App (Configuración de la App → Eliminar cuenta y datos; consulta la sección 6 sobre el alcance de la eliminación local y remota y los reintentos)</li>
+      <li>Eliminar la cuenta y los datos de la App (Configuración de la App → Cuenta → Eliminar cuenta y datos; consulta la sección 6 sobre el alcance de la eliminación local y remota y los reintentos)</li>
       <li>Eliminar todos los datos locales a la vez al eliminar la App</li>
-      <li>Desactivar la sincronización con iCloud (en la App para iOS, en Configuración → Sincronización → Almacenamiento, elige Solo en este dispositivo o Selah Cloud)</li>
-      <li>Cerrar sesión en Selah Cloud (Configuración de la App → Sincronización → Cerrar sesión, o elegir Solo en este dispositivo como almacenamiento)</li>
-      <li>Eliminar el archivo de sincronización guardado en Google Drive (Configuración de la App → Eliminar cuenta y datos, o borrar los datos ocultos de la app en Administrar apps de drive.google.com; consulta la sección 6)</li>
+      <li>Desactivar la sincronización con iCloud (en la App para iOS, en Configuración → Cuenta → Sincronización → Almacenamiento, elige Solo en este dispositivo o Selah Cloud)</li>
+      <li>Desactivar Selah Cloud (en Configuración de la App → Cuenta → Sincronización, elige otro almacenamiento)</li>
+      <li>Cerrar sesión (Configuración de la App → Cuenta → Cerrar sesión)</li>
+      <li>Eliminar el archivo de sincronización guardado en Google Drive (Configuración de la App → Cuenta → Eliminar cuenta y datos, o borrar los datos ocultos de la app en Administrar apps de drive.google.com; consulta la sección 6)</li>
       <li>Rechazar el seguimiento publicitario (iOS: Configuración → Privacidad y seguridad → Rastreo / Android: restablecer el ID de publicidad o desactivar la personalización en la sección Anuncios de la configuración del dispositivo)</li>
       <li>Solicitar que se borren respuestas a encuestas: las respuestas a encuestas se reciben sin información de la cuenta, por lo que es difícil encontrar y borrar una respuesta concreta. Si escribiste información personal en una respuesta, avísanos en <a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a> y la revisaremos y la borraremos.</li>
     </ul>
@@ -423,8 +429,8 @@
       <tr><th>Derecho</th><th>Cómo ejercerlo</th></tr>
       <tr><td>Acceso</td><td>Consulta tus notas directamente en la App. Para acceder a los datos guardados en el servidor, envía una solicitud al contacto que figura más abajo</td></tr>
       <tr><td>Rectificación</td><td>Si modificas tus notas o tu perfil en la App, el cambio también se aplica en el servidor</td></tr>
-      <tr><td>Eliminación</td><td>Configuración de la App → Eliminar cuenta y datos (borra las notas de este dispositivo y las notas y la cuenta del servidor). Si no puedes abrir la App, haz la solicitud con el método que se indica en <a href="https://selah.studio-hevv.com/es/delete-account/">https://selah.studio-hevv.com/es/delete-account/</a></td></tr>
-      <tr><td>Suspensión del tratamiento y retiro del consentimiento</td><td>Si cierras sesión en Selah Cloud, no se envía nada más. Las notas del dispositivo y los datos del servidor se conservan. Para eliminar también los datos del servidor, elimina la cuenta. Eliminar la cuenta también borra las notas de este dispositivo, así que primero exporta tus notas</td></tr>
+      <tr><td>Eliminación</td><td>Configuración de la App → Cuenta → Eliminar cuenta y datos (borra las notas de este dispositivo y las notas y la cuenta del servidor). Si no puedes abrir la App, haz la solicitud con el método que se indica en <a href="https://selah.studio-hevv.com/es/delete-account/">https://selah.studio-hevv.com/es/delete-account/</a></td></tr>
+      <tr><td>Suspensión del tratamiento y retiro del consentimiento</td><td>Si desactivas Selah Cloud (en Configuración de la App → Cuenta → Sincronización, elige otro almacenamiento), no se envían más notas. Si cierras sesión (Configuración de la App → Cuenta → Cerrar sesión), este dispositivo deja de usar la cuenta. Las notas del dispositivo y los datos del servidor se conservan. Para eliminar también los datos del servidor, elimina la cuenta. Eliminar la cuenta también borra las notas de este dispositivo, así que primero exporta tus notas</td></tr>
       <tr><td>Portabilidad (exportación)</td><td>Obtén todas tus notas en un archivo con "Exportar notas" de la App</td></tr>
     </table>
     <ul>
@@ -435,38 +441,78 @@
     <h2>8. Permisos de la App</h2>
     <ul>
       <li>Notificaciones: recordatorio del culto dominical y recordatorio semanal de los miércoles para repasar la Palabra (opcional) Los avisos de Selah Cloud sobre cambios en otros dispositivos llegan como mensajes que no se muestran en pantalla.</li>
-      <li>iCloud (iOS): sincronización de notas (se usa de forma predeterminada en dispositivos con una cuenta de Apple iniciada; se puede cambiar en Configuración de la App → Sincronización → Almacenamiento)</li>
-      <li>Inicio de sesión con la Cuenta de Google o la cuenta de Apple (iOS y Android): sincronización con Selah Cloud (opcional)</li>
+      <li>iCloud (iOS): sincronización de notas (se usa de forma predeterminada en dispositivos con una cuenta de Apple iniciada; se puede cambiar en Configuración de la App → Cuenta → Sincronización → Almacenamiento)</li>
+      <li>Inicio de sesión con la Cuenta de Google o la cuenta de Apple (iOS y Android): inicio de sesión en la cuenta de Selah (opcional)</li>
       <li>Live Activities (iOS): visualización en Dynamic Island / pantalla bloqueada (opcional)</li>
       <li>Rastreo de apps (iOS, ATT): medición del rendimiento de los anuncios (opcional; aunque no lo permitas, puedes usar toda la App)</li>
       <li>ID de publicidad (Android): medición del rendimiento de los anuncios (se puede restablecer o desactivar la personalización en la configuración del dispositivo; aunque lo rechaces, puedes usar toda la App)</li>
     </ul>
 
     <h2>9. Información personal de menores de 14 años</h2>
-    <p>La App no está dirigida principalmente a menores de 14 años y no recopila intencionalmente información personal de menores. Si Studio HEVV se entera de que un menor de 14 años usa Selah Cloud sin el consentimiento de su representante legal, Studio HEVV elimina esa cuenta y sus datos del servidor.</p>
+    <p>La App no está dirigida principalmente a menores de 14 años y no recopila intencionalmente información personal de menores. Si Studio HEVV se entera de que un menor de 14 años usa una cuenta de Selah sin el consentimiento de su representante legal, Studio HEVV elimina esa cuenta y sus datos del servidor.</p>
 
     <h2>10. Cambios en esta política</h2>
     <p>Si esta política de privacidad cambia, lo avisaremos con anticipación en la App o en esta página.</p>
 
-    <h2 id="selah-cloud">11. Selah Cloud</h2>
+    <h2 id="selah-account">11. Cuenta de Selah</h2>
+    <p>La cuenta de Selah es opcional. Puedes usar todas las funciones de notas sin iniciar sesión. Si inicias sesión, puedes usar tu suscripción y los pases de regalo en otros dispositivos con la misma cuenta.</p>
+    <p>Al iniciar sesión, tratamos la siguiente información.</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Dato</th><th>Cuándo</th><th>Finalidad</th><th>Conservación</th></tr>
+      <tr><td>Información de la cuenta de inicio de sesión (correo electrónico, método de inicio de sesión (Google o Apple), identificador de usuario del proveedor, identificador de la cuenta de Selah, fechas de registro e inicio de sesión)</td><td>La primera vez que inicias sesión y cada vez que inicias sesión</td><td>Verificar tu identidad, comprobar que es la misma cuenta, mostrar la cuenta con la que iniciaste sesión</td><td>Hasta que elimines la cuenta</td></tr>
+      <tr><td>ID de cuenta de suscripción y permiso de uso</td><td>La primera vez que inicias sesión y cuando cambia el estado de la suscripción</td><td>Compartir la suscripción entre los dispositivos de la misma cuenta</td><td>Hasta que elimines la cuenta</td></tr>
+      <tr><td>Registros de acceso (hora de la solicitud, dirección IP)</td><td>Al iniciar sesión</td><td>Respuesta a incidentes de seguridad</td><td>30 días</td></tr>
+    </table>
+    </div>
+    <ul>
+      <li>Si al iniciar sesión con Apple eliges "Ocultar mi correo electrónico", recibimos una dirección de reenvío creada por Apple.</li>
+    </ul>
+    <p>Iniciar sesión por sí solo no envía tus notas, categorías ni perfil a nuestros servidores. Las notas se guardan en nuestros servidores solo si activas la sincronización de Selah Cloud y das tu consentimiento por separado.</p>
+    <p>Al cerrar sesión, este dispositivo deja de usar la cuenta. La información de la cuenta permanece en nuestros servidores. Para eliminarla también, ve a Configuración → Cuenta → Eliminar cuenta y datos en la app. Esto también elimina las notas de este dispositivo, así que exporta tus notas antes.</p>
+    <p>La información de la cuenta de inicio de sesión y el ID de cuenta de suscripción se envían a Firebase Authentication (Google LLC, Estados Unidos) y a RevenueCat (Estados Unidos) al iniciar sesión. Los destinatarios, los datos y los plazos son los mismos que en las entradas de Firebase Authentication, Cloud Logging y RevenueCat de "Envío de información personal al extranjero" en la sección 4, y también se aplican a quien solo inicia sesión sin activar Selah Cloud.</p>
+
+    <h2 id="gift">12. Regalos</h2>
+    <p>Puedes comprar un pase de 1 año en la app Selah y regalárselo a alguien con un enlace. No necesitas iniciar sesión en una cuenta de Selah para comprar un regalo. Un regalo comprado sin iniciar sesión se reconoce por un valor guardado en este dispositivo; si eliminas la app, no podrás volver a ver tu lista de regalos enviados. Los enlaces de regalo que ya enviaste siguen funcionando.</p>
+    <p>Para los regalos, tratamos la siguiente información.</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Dato</th><th>De quién</th><th>Cuándo</th><th>Finalidad</th><th>Conservación</th></tr>
+      <tr><td>Tarjeta del regalo (nombre de quien envía, nombre de quien recibe, mensaje)</td><td>Escrita por quien envía; puede contener el nombre de quien recibe</td><td>Cuando quien envía escribe o edita la tarjeta después de pagar</td><td>Mostrarla a quien recibe en la página del regalo y en la app</td><td>Si se canjeó, hasta que termine su período de acceso (si el acceso se retira por un reembolso o por eliminar la cuenta, hasta cuando habría terminado). Si aún no se canjeó, se conserva hasta que se canjee y, una vez canjeado, se aplica el plazo anterior. Si se reembolsó antes de canjearlo, hasta 1 año después del reembolso</td></tr>
+      <tr><td>Registro de compra del regalo (tienda, producto, identificador de la transacción en la tienda, fechas de compra y reembolso, identificador de cliente de RevenueCat)</td><td>Quien envía</td><td>Al comprar</td><td>Crear el regalo, gestionar reembolsos, responder consultas</td><td>Ver "Cuánto conservamos los registros de regalos" abajo</td></tr>
+      <tr><td>Un valor de comprobación del dispositivo de quien envía (un valor aleatorio creado en el dispositivo, transformado para que no se pueda revertir) y, si vio sus regalos con la sesión iniciada, el identificador de su cuenta de Selah</td><td>Quien envía</td><td>Cuando ve los regalos enviados después de pagar</td><td>Permitir que quien no inició sesión vuelva a encontrar sus regalos</td><td>Ver "Cuánto conservamos los registros de regalos" abajo</td></tr>
+      <tr><td>Registro de canje (identificador de la cuenta de Selah que lo canjeó, fecha de canje, período de acceso)</td><td>Quien recibe</td><td>Al canjear</td><td>Que un regalo se canjee una sola vez, retirar el acceso si se reembolsa</td><td>Ver "Cuánto conservamos los registros de regalos" abajo</td></tr>
+      <tr><td>Información de la cuenta de Selah</td><td>Quien recibe</td><td>Al iniciar sesión en la web o en la app para canjear</td><td>Igual que la sección "Cuenta de Selah"</td><td>Igual que la sección "Cuenta de Selah"</td></tr>
+    </table>
+    </div>
+    <p>Cuánto conservamos los registros de regalos: eliminamos el registro de compra, el valor de comprobación del dispositivo de quien envía y el registro de canje después de lo siguiente.</p>
+    <ul>
+      <li>Regalo canjeado: 5 años después de que termine todo el pase de regalo de esa cuenta</li>
+      <li>Regalo reembolsado (antes o después de canjearlo): 5 años después del reembolso</li>
+      <li>Regalo retirado porque se eliminó la cuenta: 5 años después de eliminar la cuenta</li>
+      <li>Regalo aún no canjeado: se conserva hasta que se canjee. Los enlaces de regalo no caducan.</li>
+    </ul>
+    <p>El registro que evita que una compra en la tienda cree un regalo dos veces (la tienda, el identificador de la transacción en la tienda y el código del regalo creado con esa compra) se elimina en los mismos plazos indicados arriba.</p>
+    <p>El nombre de quien envía que aparece en la tarjeta se muestra en la vista previa del enlace del regalo, así que el servicio de mensajería donde se pega el enlace y las personas de esa conversación pueden verlo. El nombre de quien recibe y el mensaje solo se muestran a quien abre la página del regalo, y, una vez canjeado el regalo, dejan de mostrarse a quien abra el enlace.</p>
+    <p>No recopilamos los datos de contacto de quien recibe, como su número de teléfono o su correo electrónico. Quien envía comparte el enlace del regalo por su cuenta.</p>
+    <p>El texto de la tarjeta y el código del enlace del regalo no se incluyen en las estadísticas de uso ni en los informes de errores. Canjear un regalo no envía notas a nuestros servidores.</p>
+    <p>Si eliminas tu cuenta, el pase de regalo que canjeaste se retira y no se puede recuperar. Si quien envía elimina su cuenta, los regalos que aún no se canjearon siguen funcionando.</p>
+
+    <h2 id="selah-cloud">13. Selah Cloud</h2>
 
     <h3>Información que se procesa en Selah Cloud</h3>
-    <p>Selah Cloud solo se usa cuando eliges Selah Cloud en Configuración de la App → Sincronización, das tu consentimiento e inicias sesión. Si no usas Selah Cloud, la información siguiente no se envía a los servidores de Studio HEVV.</p>
+    <p>Selah Cloud solo se usa cuando inicias sesión con una cuenta de Selah, eliges Selah Cloud en Configuración de la App → Cuenta → Sincronización y das tu consentimiento. Si no usas Selah Cloud, la información siguiente no se envía a los servidores de Studio HEVV. La información de la cuenta que se trata al iniciar sesión se describe en la <a href="#selah-account">sección Cuenta de Selah</a> de arriba.</p>
     <div class="table-wrap">
     <table>
       <tr><th>Dato</th><th>Cuándo</th><th>Finalidad</th><th>Conservación</th></tr>
       <tr><td>Contenido de las notas (texto de las notas de culto, predicador, tema del sermón, versículos bíblicos, compromisos y acciones, registros del tiempo de culto y de las distracciones, y todo lo que contengan las notas) y marcas de eliminación sin contenido de las notas y categorías eliminadas</td><td>Cada vez que se guarda una nota mientras Selah Cloud está activado</td><td>Sincronización entre dispositivos y copia de seguridad</td><td>Hasta que elimines la cuenta</td></tr>
       <tr><td>Categorías</td><td>Igual</td><td>Igual</td><td>Igual</td></tr>
       <tr><td>Perfil (apodo, iglesia, horario del culto dominical, ID de análisis anónimo creado por la App)</td><td>Igual</td><td>Igual</td><td>Igual</td></tr>
-      <tr><td>Información de la cuenta de inicio de sesión (dirección de correo electrónico, método de inicio de sesión (Google o Apple), identificador de usuario del proveedor de inicio de sesión, identificador de cuenta de Selah Cloud, hora de registro y de inicio de sesión)</td><td>Al iniciar sesión por primera vez y cada vez que inicias sesión</td><td>Verificar tu identidad, comprobar que sea la misma cuenta, mostrar la cuenta conectada</td><td>Hasta que elimines la cuenta</td></tr>
       <tr><td>Información del dispositivo (identificador del dispositivo creado por la App, tipo de dispositivo (iOS o Android), token de notificaciones (Firebase Cloud Messaging))</td><td>Cuando un dispositivo con Selah Cloud activado abre la App</td><td>Avisar a otros dispositivos de que "hay cambios". Los avisos no incluyen el contenido de las notas</td><td>Hasta que elimines la cuenta. Los tokens que ya no se usan se borran cuando se detecta al enviar un aviso</td></tr>
-      <tr><td>ID de cuenta de suscripción y permiso de uso de Selah Cloud</td><td>Al conectarte por primera vez y cuando cambia el estado de la suscripción</td><td>Compartir la suscripción entre los dispositivos de la misma cuenta y comprobar el permiso de uso de Selah Cloud</td><td>Hasta que elimines la cuenta</td></tr>
+      <tr><td>Permiso de uso de Selah Cloud</td><td>Al activar Selah Cloud y cuando cambia el estado de la suscripción</td><td>Comprobar el permiso de uso de Selah Cloud</td><td>Hasta que elimines la cuenta</td></tr>
       <tr><td>Registros de acceso (hora de la solicitud, dirección IP, cuenta que hizo la solicitud)</td><td>Al leer y escribir datos de Selah Cloud</td><td>Respuesta a incidentes de seguridad, auditoría del acceso de administradores</td><td>Registros de solicitudes de usuarios, 30 días; registros de acceso de cuentas de administrador, 2 años</td></tr>
     </table>
     </div>
-    <ul>
-      <li>Si al iniciar sesión con Apple eliges "Ocultar mi correo electrónico", recibimos una dirección de reenvío creada por Apple.</li>
-    </ul>
 
     <h3>Datos sensibles</h3>
     <p>Las notas de culto pueden revelar tu fe (ideas y creencias). Cuando activas Selah Cloud, Studio HEVV te pide, por separado de otros tratamientos y con una casilla de consentimiento propia, un consentimiento específico para guardar tus notas. En ese momento te informamos de la finalidad del tratamiento, los datos, el plazo de conservación, tu derecho a no dar tu consentimiento y que, si no lo das, no podrás usar Selah Cloud. Aunque no des tu consentimiento, puedes seguir usando las demás funciones de la App y las notas del dispositivo.</p>
@@ -478,7 +524,7 @@
 
     <h3>Finalidades del tratamiento</h3>
     <ul>
-      <li>Verificar la identidad de quien inició sesión en Selah Cloud y mostrar la cuenta conectada</li>
+      <li>Verificar la identidad de quien inició sesión con una cuenta de Selah y mostrar la cuenta de Selah</li>
       <li>Sincronizar y hacer copias de seguridad de las notas, categorías y perfil entre los dispositivos en los que se inició sesión con la misma cuenta</li>
       <li>Avisar a otros dispositivos de que hay cambios (avisos sin contenido)</li>
       <li>Comprobar el estado de la suscripción y compartirla entre los dispositivos de la misma cuenta</li>
@@ -494,7 +540,7 @@
       <li>Registros de acceso: los registros de auditoría de lectura y escritura de datos están activados para registrar también el acceso de la cuenta de administrador, y los registros de acceso de la cuenta de administrador se conservan 2 años.</li>
     </ul>
 
-    <h2>12. Responsable de la protección de la información personal</h2>
+    <h2>14. Responsable de la protección de la información personal</h2>
     <table>
       <tr><th>Cargo</th><th>Datos</th></tr>
       <tr><td>Responsable de la protección de la información personal</td><td>변현빈 (representante)</td></tr>
@@ -503,7 +549,7 @@
     </table>
     <p>Puedes enviar al contacto anterior tus consultas, reclamos y solicitudes de reparación relacionados con el tratamiento de la información personal. Studio HEVV responde y atiende las consultas sin demora.</p>
 
-    <h2>13. Reparación de vulneraciones de derechos</h2>
+    <h2>15. Reparación de vulneraciones de derechos</h2>
     <p>Para recibir asesoramiento o reparación por la vulneración de tu información personal, puedes acudir a las siguientes instituciones.</p>
     <ul>
       <li>Comité de Mediación de Disputas sobre Información Personal: 1833-6972, <a href="https://www.kopico.go.kr" target="_blank">www.kopico.go.kr</a></li>

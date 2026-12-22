@@ -141,7 +141,7 @@
     <a class="back" href="/">← Studio HEVV</a>
 
     <h1>Privacy Policy</h1>
-    <p class="updated">Effective date: December 21, 2026</p>
+    <p class="updated">Effective date: December 23, 2026</p>
 
     <p>This Privacy Policy explains what information is processed when you use the Selah worship notes app (the "App"). Your privacy is our top priority.</p>
 
@@ -162,11 +162,14 @@
       <li>How long and how many times the App moves to the background (for focus statistics)</li>
     </ul>
 
-    <h3>Selah Cloud</h3>
+    <h3>Selah account and Selah Cloud</h3>
     <ul>
-      <li>Subscription account ID: a random identifier created by the App, used only to share your subscription across devices signed in to the same Selah Cloud account. It is not derived from your email address or account information. It is stored in your Selah Cloud account and is sent to RevenueCat together with your purchase history to check your subscription status.</li>
+      <li>Subscription account ID: a random identifier created by the App, used only to share your subscription across devices signed in to the same Selah account. It is not derived from your email address or account information. It is stored in your Selah account and is sent to RevenueCat together with your purchase history to check your subscription status.</li>
     </ul>
-    <p>For details, see the <a href="#selah-cloud">Selah Cloud section</a>.</p>
+    <p>For details, see the <a href="#selah-account">Selah account section</a> and the <a href="#selah-cloud">Selah Cloud section</a>.</p>
+
+    <h3>Gifts</h3>
+    <p>For the information we process when you give or receive a 1-year pass as a gift, see the <a href="#gift">Gifts section</a>.</p>
 
     <h3>If you used Google Drive sync in App version 1.10 or earlier</h3>
     <ul>
@@ -181,7 +184,7 @@
       <li>App usage events (screen views, how often features are used, etc.) — Firebase Analytics</li>
       <li>Anonymous user identifier (UUID, cannot identify you personally) — Firebase Analytics · Firebase Crashlytics</li>
       <li>App crash records, error diagnostics, and device and OS information — Firebase Crashlytics</li>
-      <li>Subscription status and purchase history, and the subscription account ID of your Selah Cloud account — RevenueCat</li>
+      <li>Subscription status and purchase history, and the subscription account ID of your Selah account — RevenueCat</li>
       <li>App launch, purchase (product and amount) and saved-note count events, and device identifiers for measuring ad performance (device identifiers on iOS: only if you allow tracking under ATT / Android: according to your advertising ID settings) — Meta, and Google if we link Google Ads</li>
     </ul>
 
@@ -213,8 +216,9 @@
       <tr><td>Subscription information</td><td>Apple StoreKit (iOS, Apple servers) / Google Play Billing (Android, Google servers)</td></tr>
       <tr><td>App usage events</td><td>Firebase (Google servers, anonymized) — shared by iOS and Android</td></tr>
       <tr><td>Crash and error diagnostics</td><td>Firebase Crashlytics (Google servers) — shared by iOS and Android</td></tr>
-      <tr><td>Subscription account ID</td><td>If you use Selah Cloud: your Selah Cloud account + RevenueCat servers — shared by iOS and Android. If you used Google Drive sync in App version 1.10 or earlier: a separate file in the app-only folder of the connected Google Account's Drive (kept apart from the note sync files) + RevenueCat servers.</td></tr>
+      <tr><td>Subscription account ID</td><td>If you're signed in to a Selah account: your Selah account + RevenueCat servers — shared by iOS and Android. If you used Google Drive sync in App version 1.10 or earlier: a separate file in the app-only folder of the connected Google Account's Drive (kept apart from the note sync files) + RevenueCat servers.</td></tr>
       <tr><td>Subscription and purchase analytics</td><td>RevenueCat servers — shared by iOS and Android</td></tr>
+      <tr><td>Gift records</td><td>Selah Cloud servers (Google Cloud Seoul region) — shared by iOS and Android</td></tr>
     </table>
     <p>If you turn on Selah Cloud, your notes and profile are stored in Selah Cloud (Google Cloud Seoul region), operated by Studio HEVV. For details, see the <a href="#selah-cloud">Selah Cloud section</a>. The Google Drive permission the App requests is limited to the app-only folder (drive.appdata), so the App cannot see or change your other Drive files.</p>
 
@@ -225,9 +229,10 @@
       <li>Calculating and showing worship focus statistics</li>
       <li>Showing progress through Live Activities / Dynamic Island (iOS)</li>
       <li>Syncing and backing up notes (iOS: iCloud or Selah Cloud / Android: Selah Cloud)</li>
-      <li>Showing the account signed in to Selah Cloud</li>
+      <li>Showing your Selah account</li>
       <li>Checking subscription status (iOS: Apple StoreKit / Android: Google Play Billing, through RevenueCat)</li>
-      <li>Checking subscription status so you can use your subscription on your other devices signed in to the same Selah Cloud account</li>
+      <li>Checking subscription status so you can use your subscription on your other devices signed in to the same Selah account</li>
+      <li>Creating and redeeming gifts and handling gift refunds</li>
       <li>Analyzing usage patterns to improve App features (Firebase Analytics)</li>
       <li>Analyzing the causes of crashes and errors (Firebase Crashlytics)</li>
       <li>Measuring ad effectiveness (iOS: only if you allow tracking under ATT / Android: according to your advertising ID settings; Meta, and Google if we link Google Ads)</li>
@@ -256,12 +261,12 @@
       </tr>
       <tr>
         <td>Firebase Authentication · Cloud Firestore · Cloud Functions · Cloud Messaging (Google)</td>
-        <td>Selah Cloud sign-in (Firebase Authentication), note storage (Cloud Firestore), running server functions (Cloud Functions), notifying other devices (Firebase Cloud Messaging)</td>
+        <td>Selah account sign-in (Firebase Authentication), note storage (Cloud Firestore), running server functions (Cloud Functions), notifying other devices (Firebase Cloud Messaging)</td>
         <td><a href="https://policies.google.com/privacy?hl=en" target="_blank">policies.google.com/privacy</a></td>
       </tr>
       <tr>
         <td>Sign in with Apple</td>
-        <td>Selah Cloud sign-in</td>
+        <td>Selah account sign-in</td>
         <td><a href="https://www.apple.com/legal/privacy/" target="_blank">apple.com</a></td>
       </tr>
       <tr>
@@ -309,8 +314,8 @@
     <h3>Outsourced processing</h3>
     <table>
       <tr><th>Processor</th><th>Outsourced work</th></tr>
-      <tr><td>Google LLC (Firebase · Google Drive)</td><td>Selah Cloud sign-in (Firebase Authentication), note storage (Cloud Firestore), running server functions (Cloud Functions), notifying other devices (Firebase Cloud Messaging), keeping access logs (Cloud Logging), storing copies of survey answers (Google Drive)</td></tr>
-      <tr><td>RevenueCat, Inc.</td><td>Checking subscription status (subscription account ID and purchase history) — an existing item in this policy</td></tr>
+      <tr><td>Google LLC (Firebase · Google Drive)</td><td>Selah account sign-in (Firebase Authentication), note storage (Cloud Firestore), running server functions (Cloud Functions), notifying other devices (Firebase Cloud Messaging), keeping access logs (Cloud Logging), storing copies of survey answers (Google Drive)</td></tr>
+      <tr><td>RevenueCat, Inc.</td><td>Checking subscription status (subscription account ID and purchase history)</td></tr>
       <tr><td>Tally BV (Belgium)</td><td>Collecting and storing survey answers</td></tr>
     </table>
     <p>Apple (Sign in with Apple) and Google (Google Sign-In) are sign-in methods you choose, and with your consent they send your email and user identifier to Studio HEVV.</p>
@@ -319,7 +324,7 @@
     <p>The App transfers personal information abroad (to service providers that process and store it on our behalf) to use the services below. Transfers happen over the internet, encrypted with HTTPS, whenever the information is generated while you use the App. Under Article 28-8(1)(3)(a) of the Korean Personal Information Protection Act, we disclose these transfers in this policy.</p>
     <ul>
       <li><strong>RevenueCat, Inc. (compliance@revenuecat.com)</strong>
-        <ul><li>Country: United States</li><li>Information transferred: Subscription status and purchase history, and the subscription account ID of your Selah Cloud account</li><li>Purpose: Checking subscription status, subscription analytics</li><li>Retention: Until we delete it or our service agreement ends</li></ul>
+        <ul><li>Country: United States</li><li>Information transferred: Subscription status and purchase history, the subscription account ID of your Selah account, and gift passes (their period)</li><li>Purpose: Checking subscription status, subscription analytics</li><li>Retention: Until we delete it or our service agreement ends</li></ul>
       </li>
       <li><strong>Google LLC — Firebase Analytics (googlekrsupport@google.com)</strong>
         <ul><li>Country: United States and other countries where Google has data centers</li><li>Information transferred: App usage events, anonymous user identifier, device and OS information</li><li>Purpose: Analyzing how the App is used</li><li>Retention: User- and event-level data is deleted after the Google Analytics retention period (2 or 14 months)</li></ul>
@@ -337,13 +342,13 @@
     <div class="table-wrap">
     <table>
       <tr><th>Recipient (contact)</th><th>Country</th><th>Information</th><th>Purpose</th><th>Retention</th><th>When and how</th></tr>
-      <tr><td>Google LLC — Firebase Authentication (googlekrsupport@google.com)</td><td>United States</td><td>Email address, sign-in provider user identifier, Selah Cloud account identifier, sign-in time, sign-in IP address</td><td>Sign-in and identity verification</td><td>Until account deletion (deleted from operational and backup systems within 180 days after deletion). IP addresses for a few weeks</td><td>Sent over HTTPS when you sign in</td></tr>
+      <tr><td>Google LLC — Firebase Authentication (googlekrsupport@google.com)</td><td>United States</td><td>Email address, sign-in provider user identifier, Selah account identifier, sign-in time, sign-in IP address</td><td>Sign-in and identity verification</td><td>Until account deletion (deleted from operational and backup systems within 180 days after deletion). IP addresses for a few weeks</td><td>Sent over HTTPS when you sign in</td></tr>
       <tr><td>Google LLC — Firebase Cloud Messaging (same)</td><td>United States and other countries where Google has data centers</td><td>Notification token, notification messages without content</td><td>Notifying other devices of changes</td><td>Until account deletion (deleted within 180 days after the token is deleted)</td><td>Sent over HTTPS when you open the App and when another device sends changes</td></tr>
       <tr><td>Google LLC — Cloud Logging (same)</td><td>United States and other countries where Google has data centers</td><td>Access logs (request time, IP address, sign-in token information of the requesting account)</td><td>Security incident response, auditing admin access</td><td>User request logs 30 days, admin account access logs 2 years</td><td>Recorded automatically when you use Selah Cloud</td></tr>
       <tr><td>Google LLC — Cloud Firestore · Cloud Functions (same)</td><td>Stored in the Republic of Korea (Seoul). Google's operations and security support may access it from abroad</td><td>Notes, categories, profile, device information, subscription account ID</td><td>Sync and backup</td><td>Until account deletion</td><td>Sent over HTTPS when saved</td></tr>
     </table>
     </div>
-    <p><strong>How to refuse, and what happens</strong>: If you don't turn on Selah Cloud, the transfers above don't happen. If you have already turned it on, you can sign out of Selah Cloud so that nothing more is sent. The notes on your device stay, and the data stored on the server also stays. To delete the server data too, use "Delete Account &amp; Data" in the App's settings. This deletion also deletes the notes on this device, so to keep your notes, first save a file with "Export Notes". Either way, you can no longer use Selah Cloud sync.</p>
+    <p><strong>How to refuse, and what happens</strong>: If you don't sign in to a Selah account, the transfers above don't happen. If you only sign in and don't turn on Selah Cloud, only the transfers in the Firebase Authentication and Cloud Logging (sign-in logs) rows of the table above and in the RevenueCat entry above happen. If you have already turned on Selah Cloud, you can turn it off (in App Settings → Account → Sync, choose another storage location) so that no more notes are sent, and if you sign out (App Settings → Account → Sign out), this device stops using the account. The notes on your device stay, and the data stored on the server also stays. To delete the server data too, use "Delete Account &amp; Data" in App Settings → Account. This deletion also deletes the notes on this device, so to keep your notes, first save a file with "Export Notes". If you turn off Selah Cloud, sign out or delete your account, you can no longer use Selah Cloud sync.</p>
     <p>If you answer a survey, your survey answers are processed and stored abroad as shown below.</p>
     <div class="table-wrap">
     <table>
@@ -384,7 +389,7 @@
       </li>
       <li>You can delete individual notes, next steps and categories in the App at any time. When you delete a note, its content is deleted from your device at that moment and, if sync is on, from sync storage (iCloud or Selah Cloud) at the next sync. To pass the deletion on to your other devices, a deletion marker without content (note or category identifier, deletion time, device identifier) stays on your device and in sync storage, and is deleted together with everything else by Delete Account &amp; Data in the App's settings. If the same note was edited separately on two devices and replaced with one side's content, the content before the change is not kept.</li>
       <li>When you delete the App, the data on your device is deleted immediately. You can delete iCloud data in iOS Settings → [your name] → iCloud → Storage or Manage Account Storage. (iOS)</li>
-      <li>If you choose This Device Only in the iOS App's Settings → Sync → Storage Location, iCloud sync is turned off on this device. Your notes stay on this device, and the data stored in iCloud and other devices on the same Apple Account are not changed.</li>
+      <li>If you choose This Device Only in the iOS App's Settings → Account → Sync → Storage Location, iCloud sync is turned off on this device. Your notes stay on this device, and the data stored in iCloud and other devices on the same Apple Account are not changed.</li>
       <li>Google Drive sync files are kept in the app-only folder (not shown to other apps or in your regular Drive view). Turning off Google Drive sync in the App on iOS or Android, or deleting the App, does not remove the files stored in Drive. When you turn off sync, the App sends your last changes once and then disconnects this device. Turning off sync in the App is separate from revoking the App's access in your Google Account; you can revoke access in <a href="https://myaccount.google.com/connections" target="_blank">third-party connections in your Google Account</a>. Revoking access is also separate from deleting the content stored in Drive.</li>
       <li>To delete the sync file in Google Drive outside the App, on a computer go to <a href="https://drive.google.com" target="_blank">drive.google.com</a> → Settings → Manage apps, open this App's Options and choose Delete hidden app data.</li>
       <li>The subscription account ID file is not removed when you delete your account and data in the App or turn off Google Drive sync; it is used to keep your subscription when you connect again. To remove it, delete the App's hidden app data under Manage apps at drive.google.com. This also deletes the note sync files in the same folder, and if any device still has Google Drive sync turned on, a new subscription account ID is created at its next sync. The subscription account ID and purchase history sent to RevenueCat follow RevenueCat's retention policy.</li>
@@ -395,10 +400,10 @@
     <h3>Selah Cloud</h3>
     <table>
       <tr><th>Case</th><th>What happens</th></tr>
-      <tr><td>Deleting your account (App Settings → Delete Account &amp; Data)</td><td>Deletes the notes on this device, and immediately upon request deletes the notes, categories, profile, device information, subscription account ID and sign-in account on the server. Copies remaining in scheduled backups are deleted automatically within 7 days</td></tr>
-      <tr><td>Records kept after deletion</td><td>To keep the same account from restoring deleted notes, we keep the Selah Cloud account identifier, deletion time and subscription account ID for 7 days after deletion and then delete them</td></tr>
+      <tr><td>Deleting your account (App Settings → Account → Delete Account &amp; Data)</td><td>Deletes the notes on this device, and immediately upon request deletes the notes, categories, profile, device information, subscription account ID and sign-in account on the server. Copies remaining in scheduled backups are deleted automatically within 7 days</td></tr>
+      <tr><td>Records kept after deletion</td><td>To keep the same account from restoring deleted notes, we keep the Selah account identifier, deletion time and subscription account ID for 7 days after deletion and then delete them</td></tr>
       <tr><td>Sign-in account (Firebase Authentication)</td><td>Deleted when the account is deleted. Google deletes deleted account information from its operational and backup systems within 180 days</td></tr>
-      <tr><td>Signing out or changing the storage location</td><td>Data on the server is not deleted. The notes on your device also stay</td></tr>
+      <tr><td>Turning off Selah Cloud (changing the storage location) or signing out</td><td>Data on the server is not deleted. The notes on your device also stay</td></tr>
       <tr><td>Subscription ends</td><td>Selah Cloud sync stops and the data on the server is kept. If you don't sign in or sync with that account for 2 years after your subscription ends, we notify you at your sign-in email at least 30 days before deletion and then delete the notes and account on the server. If you subscribe or sign in again in the meantime, we don't delete them</td></tr>
       <tr><td>Deleting notes or categories</td><td>Note content and category names are cleared from your device when you delete them, and from the server at the next sync. To pass the deletion on to your other devices, deletion markers without content (note or category identifier, deletion time, device identifier) are kept until you delete your account</td></tr>
       <tr><td>Access logs</td><td>User request logs are kept for 30 days and admin account access logs for 2 years, then deleted automatically</td></tr>
@@ -409,11 +414,12 @@
     <ul>
       <li>View your data (directly in the App)</li>
       <li>Edit and delete your data (with the App's edit and delete features)</li>
-      <li>Delete your account and the App's data (App Settings → Delete Account &amp; Data; see section 6 for what is deleted locally and remotely and how it is retried)</li>
+      <li>Delete your account and the App's data (App Settings → Account → Delete Account &amp; Data; see section 6 for what is deleted locally and remotely and how it is retried)</li>
       <li>Delete all local data at once by deleting the App</li>
-      <li>Turn off iCloud sync (in the iOS App's Settings → Sync → Storage Location, choose This Device Only or Selah Cloud)</li>
-      <li>Sign out of Selah Cloud (App Settings → Sync → Sign out, or choose This Device Only as the storage location)</li>
-      <li>Delete the sync file stored in Google Drive (App Settings → Delete Account &amp; Data, or Delete hidden app data in Manage apps on drive.google.com; see section 6)</li>
+      <li>Turn off iCloud sync (in the iOS App's Settings → Account → Sync → Storage Location, choose This Device Only or Selah Cloud)</li>
+      <li>Turn off Selah Cloud (in App Settings → Account → Sync, choose another storage location)</li>
+      <li>Sign out (App Settings → Account → Sign out)</li>
+      <li>Delete the sync file stored in Google Drive (App Settings → Account → Delete Account &amp; Data, or Delete hidden app data in Manage apps on drive.google.com; see section 6)</li>
       <li>Opt out of ad tracking (iOS: Settings → Privacy &amp; Security → Tracking / Android: reset your advertising ID or turn off personalization under Ads in your device settings)</li>
       <li>Request deletion of survey answers: survey answers are collected without account information, so it is hard to find and delete an individual answer. If you included personal information in an answer, let us know at <a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a> and we will check and delete it.</li>
     </ul>
@@ -423,8 +429,8 @@
       <tr><th>Right</th><th>How</th></tr>
       <tr><td>Access</td><td>View your notes directly in the App. To access the items stored on the server, send a request to the contact below</td></tr>
       <tr><td>Correction</td><td>When you edit your notes or profile in the App, the change is reflected on the server too</td></tr>
-      <tr><td>Deletion</td><td>App Settings → Delete Account &amp; Data (deletes the notes on this device and the notes and account on the server). If you can't open the App, make a request using the method described at <a href="https://selah.studio-hevv.com/en/delete-account/">https://selah.studio-hevv.com/en/delete-account/</a></td></tr>
-      <tr><td>Suspension of processing / withdrawal of consent</td><td>If you sign out of Selah Cloud, nothing more is sent. The notes on your device and the data on the server stay. To delete the server data too, delete your account. Deleting your account also deletes the notes on this device, so export your notes first</td></tr>
+      <tr><td>Deletion</td><td>App Settings → Account → Delete Account &amp; Data (deletes the notes on this device and the notes and account on the server). If you can't open the App, make a request using the method described at <a href="https://selah.studio-hevv.com/en/delete-account/">https://selah.studio-hevv.com/en/delete-account/</a></td></tr>
+      <tr><td>Suspension of processing / withdrawal of consent</td><td>If you turn off Selah Cloud (in App Settings → Account → Sync, choose another storage location), no more notes are sent. If you sign out (App Settings → Account → Sign out), this device stops using the account. The notes on your device and the data on the server stay. To delete the server data too, delete your account. Deleting your account also deletes the notes on this device, so export your notes first</td></tr>
       <tr><td>Portability (export)</td><td>Get all your notes as a file with the App's "Export Notes"</td></tr>
     </table>
     <ul>
@@ -435,38 +441,78 @@
     <h2>8. App permissions</h2>
     <ul>
       <li>Notifications: Sunday service reminders and a weekly Wednesday reminder to reflect on the sermon (optional) Notices from Selah Cloud about changes on other devices arrive as messages that are not shown on screen.</li>
-      <li>iCloud (iOS): note sync (used by default on devices signed in to an Apple Account; can be changed in App Settings → Sync → Storage Location)</li>
-      <li>Google or Apple Account sign-in (iOS and Android): Selah Cloud sync (optional)</li>
+      <li>iCloud (iOS): note sync (used by default on devices signed in to an Apple Account; can be changed in App Settings → Account → Sync → Storage Location)</li>
+      <li>Google or Apple Account sign-in (iOS and Android): Selah account sign-in (optional)</li>
       <li>Live Activities (iOS): Dynamic Island / Lock Screen display (optional)</li>
       <li>App tracking (iOS, ATT): ad performance measurement (optional; you can use the whole App even if you don't allow it)</li>
       <li>Advertising ID (Android): ad performance measurement (can be reset or personalization turned off in device settings; you can use the whole App even if you opt out)</li>
     </ul>
 
     <h2>9. Children under 14</h2>
-    <p>The App is not primarily intended for children under 14, and we do not knowingly collect personal information from children. If Studio HEVV learns that a child under 14 is using Selah Cloud without the consent of their legal guardian, Studio HEVV deletes that account and its data on the server.</p>
+    <p>The App is not primarily intended for children under 14, and we do not knowingly collect personal information from children. If Studio HEVV learns that a child under 14 is using a Selah account without the consent of their legal guardian, Studio HEVV deletes that account and its data on the server.</p>
 
     <h2>10. Changes to this policy</h2>
     <p>If this Privacy Policy changes, we will give notice in advance in the App or on this page.</p>
 
-    <h2 id="selah-cloud">11. Selah Cloud</h2>
+    <h2 id="selah-account">11. Selah account</h2>
+    <p>A Selah account is optional. You can use all note features without signing in. When you sign in, you can use your subscription and any gift pass on other devices signed in to the same account.</p>
+    <p>When you sign in, we process the following information.</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Item</th><th>When</th><th>Purpose</th><th>Retention</th></tr>
+      <tr><td>Sign-in account information (email address, sign-in method (Google or Apple), the sign-in provider's user identifier, Selah account identifier, sign-up and sign-in times)</td><td>When you first sign in and each time you sign in</td><td>Verifying it's you, checking that it's the same account, showing the signed-in account</td><td>Until you delete your account</td></tr>
+      <tr><td>Subscription account ID and entitlement</td><td>When you first sign in and when your subscription status changes</td><td>Sharing a subscription across devices on the same account</td><td>Until you delete your account</td></tr>
+      <tr><td>Access logs (request time, IP address)</td><td>When you sign in</td><td>Security incident response</td><td>30 days</td></tr>
+    </table>
+    </div>
+    <ul>
+      <li>If you choose "Hide My Email" when signing in with Apple, we receive a relay address created by Apple.</li>
+    </ul>
+    <p>Signing in alone doesn't send your notes, categories, or profile to our servers. Notes are stored on our servers only if you turn on Selah Cloud sync and give separate consent.</p>
+    <p>When you sign out, this device stops using the account. Your account information stays on our servers. To delete your account information too, go to Settings → Account → Delete account &amp; data in the app. This also deletes the notes on this device, so export your notes first.</p>
+    <p>Your sign-in account information and subscription account ID go to Firebase Authentication (Google LLC, United States) and RevenueCat (United States) when you sign in. The recipients, items and periods are the same as the Firebase Authentication, Cloud Logging and RevenueCat entries in "Transfer of personal information abroad" in section 4, and they also apply to people who only sign in without turning on Selah Cloud.</p>
+
+    <h2 id="gift">12. Gifts</h2>
+    <p>You can buy a 1-year pass in the Selah app and give it to someone with a link. You don't need to sign in to a Selah account to buy a gift. A gift bought without signing in is recognized by a value stored on this device; if you delete the app, you can't see your list of sent gifts again. Gift links you already sent keep working.</p>
+    <p>For gifts, we process the following information.</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Item</th><th>Whose</th><th>When</th><th>Purpose</th><th>Retention</th></tr>
+      <tr><td>Gift card (sender's name, recipient's name, message)</td><td>Written by the sender; it may contain the recipient's name</td><td>When the sender writes or edits the card after paying</td><td>Showing it to the recipient on the gift page and in the app</td><td>For a redeemed gift, until its access period ends (if access is taken back because of a refund or account deletion, until it would have ended). A gift not yet redeemed is kept until it is redeemed, and then the period above applies. For a gift refunded before redemption, until 1 year after the refund</td></tr>
+      <tr><td>Gift purchase record (store, product, store transaction identifier, purchase and refund times, RevenueCat customer identifier)</td><td>Sender</td><td>At purchase</td><td>Creating the gift, handling refunds, answering inquiries</td><td>See "How long we keep gift records" below</td></tr>
+      <tr><td>A check value from the sender's device (a random value made on the device, transformed so it can't be reversed) and, if the sender viewed their gifts while signed in, their Selah account identifier</td><td>Sender</td><td>When the sender views sent gifts after paying</td><td>Letting a sender who isn't signed in find their gifts again</td><td>See "How long we keep gift records" below</td></tr>
+      <tr><td>Redemption record (identifier of the Selah account that redeemed it, redemption time, access period)</td><td>Recipient</td><td>At redemption</td><td>Making sure a gift is redeemed only once, taking back access when refunded</td><td>See "How long we keep gift records" below</td></tr>
+      <tr><td>Selah account information</td><td>Recipient</td><td>When signing in on the web or in the app to redeem</td><td>Same as the "Selah account" section above</td><td>Same as the "Selah account" section above</td></tr>
+    </table>
+    </div>
+    <p>How long we keep gift records: we delete the gift purchase record, the check value from the sender's device and the redemption record after the following.</p>
+    <ul>
+      <li>Redeemed gift: 5 years after all the gift pass periods on that account end</li>
+      <li>Refunded gift (before or after redemption): 5 years after the refund</li>
+      <li>Gift taken back because the account was deleted: 5 years after the account is deleted</li>
+      <li>Gift not yet redeemed: kept until it is redeemed. Gift links don't expire.</li>
+    </ul>
+    <p>The record that keeps one store purchase from creating a gift twice (the store, the store transaction identifier and the code of the gift made from that purchase) is deleted on the same schedule as above.</p>
+    <p>The sender's name on the gift card is shown in the gift link's preview, so the messaging service the link is pasted into and the people in that conversation can see it. The recipient's name and the message are shown only to people who open the gift page, and no longer to anyone who opens the link after the gift is redeemed.</p>
+    <p>We don't collect the recipient's contact details, such as a phone number or email address. The sender passes on the gift link themselves.</p>
+    <p>The gift card's text and the code in a gift link are not included in usage statistics or error reports. Redeeming a gift doesn't send any notes to our servers.</p>
+    <p>If you delete your account, gift passes you redeemed are taken back and can't be restored. If the sender deletes their account, gifts that haven't been redeemed yet still work.</p>
+
+    <h2 id="selah-cloud">13. Selah Cloud</h2>
 
     <h3>Information processed in Selah Cloud</h3>
-    <p>Selah Cloud is used only when you choose Selah Cloud in App Settings → Sync, give your consent and sign in. If you don't use Selah Cloud, the information below is not sent to Studio HEVV's servers.</p>
+    <p>Selah Cloud is used only when you sign in to a Selah account, choose Selah Cloud in App Settings → Account → Sync, and give your consent. If you don't use Selah Cloud, the information below is not sent to Studio HEVV's servers. The account information processed when you sign in is described in the <a href="#selah-account">Selah account section</a> above.</p>
     <div class="table-wrap">
     <table>
       <tr><th>Item</th><th>When</th><th>Purpose</th><th>Retention</th></tr>
       <tr><td>Note content (worship note text, preacher, sermon topic, Bible verses, commitments and next steps, worship time and distraction records, and everything else in your notes) and deletion markers without content for deleted notes and categories</td><td>Each time a note is saved while Selah Cloud is on</td><td>Sync between devices and backup</td><td>Until you delete your account</td></tr>
       <tr><td>Categories</td><td>Same</td><td>Same</td><td>Same</td></tr>
       <tr><td>Profile (nickname, church, Sunday service time, anonymous analytics ID created by the App)</td><td>Same</td><td>Same</td><td>Same</td></tr>
-      <tr><td>Sign-in account information (email address, sign-in method (Google or Apple), the sign-in provider's user identifier, Selah Cloud account identifier, sign-up and sign-in times)</td><td>When you first sign in, and each time you sign in</td><td>Verifying your identity, checking that it is the same account, showing the connected account</td><td>Until you delete your account</td></tr>
       <tr><td>Device information (device identifier created by the App, device type (iOS or Android), notification token (Firebase Cloud Messaging))</td><td>When a device with Selah Cloud turned on opens the App</td><td>Telling your other devices that something has changed. Notifications carry no note content</td><td>Until you delete your account. Tokens that are no longer used are deleted when this is found while sending notifications</td></tr>
-      <tr><td>Subscription account ID and Selah Cloud entitlement</td><td>When you first connect, and when your subscription status changes</td><td>Sharing a subscription among devices on the same account and checking Selah Cloud entitlement</td><td>Until you delete your account</td></tr>
+      <tr><td>Selah Cloud entitlement</td><td>When you turn on Selah Cloud, and when your subscription status changes</td><td>Checking Selah Cloud entitlement</td><td>Until you delete your account</td></tr>
       <tr><td>Access logs (request time, IP address, requesting account)</td><td>When Selah Cloud data is read or written</td><td>Security incident response, auditing admin access</td><td>User request logs 30 days, admin account access logs 2 years</td></tr>
     </table>
     </div>
-    <ul>
-      <li>If you choose "Hide My Email" when signing in with Apple, we receive a relay address created by Apple.</li>
-    </ul>
 
     <h3>Sensitive information</h3>
     <p>Worship notes may reveal your faith (beliefs and convictions). When you turn on Selah Cloud, Studio HEVV asks for a separate consent to storing your notes, apart from your consent to other processing, using its own consent checkbox. At that time, we tell you the purpose of processing, the items, the retention period, your right to refuse consent, and that you can't use Selah Cloud if you refuse. Even if you don't consent, you can keep using the App's other features and the notes on your device.</p>
@@ -478,7 +524,7 @@
 
     <h3>Purposes of processing</h3>
     <ul>
-      <li>Verifying the identity of users signed in to Selah Cloud and showing the connected account</li>
+      <li>Verifying the identity of users signed in to a Selah account and showing the Selah account</li>
       <li>Syncing and backing up notes, categories and profile between devices signed in to the same account</li>
       <li>Notifying other devices that there are changes (notifications without content)</li>
       <li>Checking subscription status and sharing a subscription among devices on the same account</li>
@@ -494,7 +540,7 @@
       <li>Access logs: Audit logs for data reads and writes are turned on so that admin account access is also recorded, and admin account access logs are kept for 2 years.</li>
     </ul>
 
-    <h2>12. Chief Privacy Officer</h2>
+    <h2>14. Chief Privacy Officer</h2>
     <table>
       <tr><th>Role</th><th>Details</th></tr>
       <tr><td>Chief Privacy Officer</td><td>변현빈 (CEO)</td></tr>
@@ -503,7 +549,7 @@
     </table>
     <p>You can send inquiries, complaints and requests for remedies related to the processing of personal information to the contact above. Studio HEVV responds to and handles inquiries without delay.</p>
 
-    <h2>13. Remedies for infringement</h2>
+    <h2>15. Remedies for infringement</h2>
     <p>For counseling on or remedies for infringement of personal information, you can contact the organizations below.</p>
     <ul>
       <li>Personal Information Dispute Mediation Committee: 1833-6972, <a href="https://www.kopico.go.kr" target="_blank">www.kopico.go.kr</a></li>

@@ -146,26 +146,26 @@
 
     <h1>Delete Your Selah Account and Data</h1>
 
-    <p>How to delete your Selah Cloud account and data for Selah, the church notes app by Studio HEVV.</p>
+    <p>How to delete your Selah account and data for Selah, the church notes app by Studio HEVV.</p>
 
     <h2>Delete in the app</h2>
     <ol>
-      <li>Open Selah and go to Settings.</li>
+      <li>Open Selah and go to Settings → Account.</li>
       <li>Tap "Delete account &amp; data" (iOS: "Delete Account &amp; Data").</li>
       <li>Confirm by tapping Delete.</li>
     </ol>
-    <p>If this device isn't signed in to Selah Cloud, tap "Sign in and delete" (iOS: "Sign In and Delete") in step 3, sign in the way you used Selah Cloud (Google or Apple), then tap Delete. You can delete your account even if your subscription has ended.</p>
-    <p>This deletes the notes on this device and the notes and account stored in Selah Cloud. To keep your notes, first save a file with "Export Notes" (Android: "Export notes") in Settings.</p>
+    <p>If this device isn't signed in to your Selah account, tap "Sign in and delete" (iOS: "Sign In and Delete") in step 3, sign in the way you used for your Selah account (Google or Apple), then tap Delete. You can delete your account even if your subscription has ended.</p>
+    <p>This deletes the notes on this device, your Selah account, and the notes stored in Selah Cloud. Gift passes redeemed to this account also end and can't be restored. To keep your notes, first save a file with "Export Notes" (Android: "Export notes") in Settings.</p>
 
     <h2>Request without the app</h2>
-    <p>If you can't open the app, you can request deletion of your Selah Cloud account by email.</p>
+    <p>If you can't open the app, you can request deletion of your Selah account by email.</p>
     <ol>
-      <li>Email <a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a> with the subject "Selah Cloud account deletion request". Include how you signed in to Selah Cloud (Google or Apple) and that account's email address. If you chose "Hide My Email" when signing in with Apple, find the address used for Selah in the account row of Settings → Sync in the app, or under "Sign in with Apple" in your Apple Account settings.</li>
+      <li>Email <a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a> with the subject "Selah account deletion request". Include how you signed in to your Selah account (Google or Apple) and that account's email address. If you chose "Hide My Email" when signing in with Apple, find the address used for Selah under Settings → Account in the app, or under "Sign in with Apple" in your Apple Account settings.</li>
       <li>We'll send a confirmation email to that account's address. Reply to it to confirm it's you.</li>
       <li>We'll process your request and let you know the result within 10 days from the day we receive your request email. Identity verification is done within this period.</li>
     </ol>
-    <p>This deletes your notes and account on our servers. Devices still signed in to that Selah Cloud account will then delete the notes that were uploaded to the server at their next sync, keeping only edits that weren't uploaded yet. To keep the notes on a device, save a file with "Export Notes" (Android: "Export notes") on that device before you request deletion.</p>
-    <p>If you can't receive email at your sign-in address (for example, you chose "Hide My Email" when signing in with Apple and turned off forwarding for that address), use "Delete account &amp; data" (iOS: "Delete Account &amp; Data") in Settings as described in "Delete in the app" above. This also deletes the notes on that device, so to keep them, first save a file with "Export Notes" (Android: "Export notes").</p>
+    <p>This deletes your notes and account on our servers. Devices that still have Selah Cloud turned on for that account will then delete the notes that were uploaded to the server at their next sync, keeping only edits that weren't uploaded yet. To keep the notes on a device, save a file with "Export Notes" (Android: "Export notes") on that device before you request deletion.</p>
+    <p>If you can't receive email at your sign-in address (for example, you chose "Hide My Email" when signing in with Apple and turned off forwarding for that address), sign in to your Selah account in the app and use "Delete account &amp; data" (iOS: "Delete Account &amp; Data") in Settings → Account. This also deletes the notes on that device, so to keep them, first save a file with "Export Notes" (Android: "Export notes") (see "Delete in the app" above).</p>
 
     <h2>What we delete</h2>
     <div class="table-wrap">
@@ -174,6 +174,7 @@
       <tr><td>Notes, categories, and profile (nickname, church, Sunday service time, anonymous analytics ID) stored in Selah Cloud</td><td>Immediately</td></tr>
       <tr><td>Device information (device identifier, notification token) and subscription account ID</td><td>Immediately</td></tr>
       <tr><td>Sign-in account (email address, sign-in provider identifier)</td><td>Immediately</td></tr>
+      <tr><td>Gift passes redeemed to this account</td><td>Taken back immediately (can't be restored)</td></tr>
       <tr><td>Copies in scheduled backups</td><td>Automatically within 7 days</td></tr>
     </table>
     </div>
@@ -182,14 +183,16 @@
     <div class="table-wrap">
     <table>
       <tr><th>Data</th><th>Why</th><th>How long</th></tr>
-      <tr><td>Deletion record (Selah Cloud account identifier, deletion time, subscription account ID)</td><td>So the deleted account isn't restored from another device</td><td>7 days</td></tr>
+      <tr><td>Deletion record (Selah account identifier, deletion time, subscription account ID)</td><td>So the deleted account isn't restored from another device</td><td>7 days</td></tr>
       <tr><td>Backups of the sign-in account (kept by Google Firebase)</td><td>Google's backup policy</td><td>Up to 180 days</td></tr>
-      <tr><td>Selah Cloud request logs (time, IP address)</td><td>Security incident response</td><td>30 days</td></tr>
+      <tr><td>Sign-in and Selah Cloud request logs (time, IP address)</td><td>Security incident response</td><td>30 days</td></tr>
       <tr><td>Subscription and purchase history</td><td>Kept by the store you paid through (App Store or Google Play) and RevenueCat</td><td>Per each company's policy</td></tr>
+      <tr><td>Gift records (redemption time and access period of gifts you redeemed, and the deleted account's identifier; purchase records of gifts you sent)</td><td>So a gift can't be redeemed again, and to handle refunds</td><td>For gifts you redeemed, 5 years after the account is deleted. For gifts you sent: once redeemed, 5 years after all of the recipient's gift pass periods end; if refunded, 5 years after the refund; if not yet redeemed, until it is redeemed</td></tr>
+      <tr><td>Cards of gifts you sent from this account (sender's name, recipient's name, message)</td><td>To show them to the recipient</td><td>Once the gift is redeemed, until its access period ends. A gift not yet redeemed is kept until it is redeemed, and then the period above applies. For a gift refunded before redemption, until 1 year after the refund</td></tr>
     </table>
     </div>
+    <p>Gifts you sent from this account that haven't been redeemed yet still work for the recipient.</p>
     <p>Deleting your account doesn't cancel your subscription. Cancel it in the store you subscribed through (App Store or Google Play).</p>
-
     <p>Contact: <a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a> · <a href="https://selah.studio-hevv.com/en/privacy/">Privacy Policy</a></p>
 
     <footer>

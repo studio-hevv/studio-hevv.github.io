@@ -5,8 +5,8 @@
 #   CHROME=/path/to/chrome tools/build_social.sh
 #
 # CHROME is any Chrome or Chromium binary that can run headless. Run this again
-# after changing the logo, the palette, the hero sentence or the list of apps
-# (tools/social/og.html is the picture's source; update its wording to match).
+# after changing the logo or the palette. The link preview images (Open Graph)
+# are drawn by tools/build_og.py.
 set -eu
 cd "$(dirname "$0")/.."
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
@@ -20,6 +20,5 @@ shot() {  # shot <url> <file> <width> <height>
   echo "wrote $OUT/$2"
 }
 
-shot "$BASE/tools/social/og.html" og-1200x630.png 1200 630
 shot "$BASE/tools/social/tile.html" profile-1080.png 1080 1080
 shot "$BASE/tools/social/tile.html" apple-touch-icon.png 180 180

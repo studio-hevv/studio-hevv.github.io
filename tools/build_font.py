@@ -35,7 +35,6 @@ def main(source):
     text = set(ALWAYS)
     for page in PAGES:
         text.update((ROOT / page).read_text())
-    text.update((ROOT / 'tools' / 'social').joinpath('og.html').read_text() if (ROOT / 'tools' / 'social' / 'og.html').is_file() else '')
     text = ''.join(sorted(ch for ch in text if ch.isprintable()))
 
     font = TTFont(source)

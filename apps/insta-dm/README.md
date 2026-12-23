@@ -30,3 +30,8 @@ open http://127.0.0.1:8000/insta-dm/
 
 엔진(`src/analysis/`)은 종료한 토스 미니앱 `studio-hevv/insta-dm`에서 옮겼습니다. 바꾼 것은 나뉜 대화 파일
 (`message_2.json` …) 합치기, 대화가 하나일 때의 "나" 판별, 테스트의 이름을 가짜 이름으로 바꾼 것입니다.
+
+## 업로드 한도
+
+압축 파일 1GB(`src/load.ts`), zip 항목 200,000개, 푼 메시지 JSON은 파일 하나 50MB·전체 300MB(`src/analysis/unzip.ts`).
+크기는 풀면서 실제로 센 값으로 판단하고, 사진·영상은 풀지 않습니다.

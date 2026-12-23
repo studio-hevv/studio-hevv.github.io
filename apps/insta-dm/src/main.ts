@@ -2,7 +2,8 @@ import './style.css';
 import { analyzeThread } from './analysis/report';
 import type { AnalysisPartner, IngestResult } from './analysis/types';
 import { track } from './analytics';
-import { byId, h } from './dom';
+import { byId } from './dom';
+import { partnerItems } from './partnerList';
 import { FAIL_MESSAGES, loadExport } from './load';
 import { relationContext, type Relation } from './present';
 import { isWaiting, setWaiting } from './progress';
@@ -119,20 +120,11 @@ function renderPartners(): void {
   const found = data.partners.filter((p) => `${p.name} ${p.handle}`.toLowerCase().includes(query));
   byId('me').textContent = `‘${data.me}’님을 나로 보고 분석해요.`;
   byId('partners').replaceChildren(
-    ...found.slice(0, PARTNER_LIMIT).map((p) => {
-      const button = h(
-        'button',
-        { type: 'button', class: 'partner', 'aria-pressed': String(p === selected) },
-        h('span', { class: 'partner-name' }, p.name),
-        h('span', { class: 'muted' }, `메시지 ${p.messageCount.toLocaleString('ko-KR')}개${p.analyzable ? '' : ' · 적음'}`)
-      );
-      button.addEventListener('click', () => {
-        selected = p;
-        renderPartners();
-        byId('relation').hidden = false;
-        byId('relation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-      return h('li', {}, button);
+    ...partnerItems(found.slice(0, PARTNER_LIMIT), selected, (p) => {
+      selected = p;
+      renderPartners();
+      byId('relation').hidden = false;
+      byId('relation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     })
   );
   byId('partner-more').textContent =

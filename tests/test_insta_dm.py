@@ -58,7 +58,7 @@ class InstaDmTests(unittest.TestCase):
     def test_app_source_never_parses_strings_as_html_or_logs_them(self):
         for source in (ROOT / 'apps/insta-dm/src').rglob('*.ts'):
             with self.subTest(source=source.name):
-                self.assertIsNone(re.search(r'innerHTML|outerHTML|insertAdjacentHTML|document\.write|console\.', source.read_text()))
+                self.assertIsNone(re.search(r'innerHTML|outerHTML|insertAdjacentHTML|setHTML|createContextualFragment|DOMParser|srcdoc|document\.write|\beval\(|new Function|console\.', source.read_text()))
 
     def test_old_terms_address_still_redirects(self):
         self.assertIn('/insta-dm/terms/', (ROOT / 'terms/insta-dm.html').read_text())

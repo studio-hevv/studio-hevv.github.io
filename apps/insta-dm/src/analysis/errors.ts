@@ -4,6 +4,8 @@
  */
 export type IngestFailReason =
   | 'not_a_zip' // zip 자체를 못 엶 (손상·비zip·잘못된 파일)
+  | 'too_many_files' // zip 안의 항목 수가 한도를 넘음
+  | 'too_large_unzipped' // 메시지 JSON을 푼 크기가 한도를 넘음
   | 'html_export' // zip은 열리나 message_1.html만 있음 = JSON 아닌 HTML로 내보냄
   | 'no_messages' // 메시지 파일이 없음 ('메시지' 미체크 / 빈 받은편지함 / 경로 변형)
   | 'json_parse' // 매칭된 message_1.json이 깨진 JSON

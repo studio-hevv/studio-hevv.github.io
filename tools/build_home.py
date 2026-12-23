@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://studio-hevv.com'
+# The link preview picture of each language, drawn by tools/build_og.py.
+OG_IMAGE = 'brand/social/og-home-v3-{lang}.png'
 ASSET_VERSION = '20261211c'
 EMAIL = 'contact@studio-hevv.com'
 CURRENT = ' aria-current="page"'
@@ -355,12 +357,12 @@ def head(lang, t, count):
   <meta property="og:title" content="{e(t['title'])}">
   <meta property="og:description" content="{e(description)}">
   <meta property="og:url" content="{ORIGIN}{path}">
-  <meta property="og:image" content="{ORIGIN}/brand/social/og-home-v2-{lang}.png">
+  <meta property="og:image" content="{ORIGIN}/{OG_IMAGE.format(lang=lang)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Studio HEVV — {e(' '.join(t['h1']))}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{ORIGIN}/brand/social/og-home-v2-{lang}.png">
+  <meta name="twitter:image" content="{ORIGIN}/{OG_IMAGE.format(lang=lang)}">
   <meta name="twitter:image:alt" content="Studio HEVV — {e(' '.join(t['h1']))}">
   <link rel="preload" href="/brand/fonts/hevv-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/miniapps/{first_screen['slug']}/screen-1.webp" as="image" type="image/webp" fetchpriority="high">

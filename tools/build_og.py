@@ -4,8 +4,9 @@
     CHROME=/path/to/chrome PRETENDARD=/path/to/PretendardVariable.woff2 python3 tools/build_og.py [name ...]
 
 CHROME is any Chrome or Chromium binary that can run headless (chrome-headless-shell works).
-PRETENDARD is the full font (see tools/build_font.py for where to get it); without it the text
-falls back to installed fonts. Names (for example `home` or `receipt-cam`) limit what is drawn.
+PRETENDARD is the full font (see tools/build_font.py for where to get it), used for the product
+pictures; without it their text falls back to installed fonts. The home pictures use the site's font.
+Names (for example `home` or `receipt-cam`) limit what is drawn.
 
 Home wording comes from tools/build_home.py, product wording from each page's <h1>.
 Chat apps cache a preview by image address: when a published picture changes, give it a new
@@ -24,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHROME = os.environ.get('CHROME', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 PRETENDARD = os.environ.get('PRETENDARD')
 
-INK, PAPER, GRAY, LINE = '#151515', '#F6F6F4', '#6B6B6B', '#E4E4E0'
+INK, PAPER, LINE = '#151515', '#F6F6F4', '#E4E4E0'
 
 spec = importlib.util.spec_from_file_location('build_home', ROOT / 'tools' / 'build_home.py')
 home = importlib.util.module_from_spec(spec)
@@ -41,59 +42,50 @@ def icon(path, size, x=None, y=None, extra=''):
             f'background:#fff;object-fit:cover;{extra}">')
 
 
-def mini(slug):
-    return f'assets/miniapps/{slug}/icon.webp'
+# ── Home ──
+
+# The mini apps in the bottom row of the home picture, left to right. When an app is shut down,
+# delete its name here, draw again under a new file name (HOME_IMAGE) and run tools/build_home.py.
+HOME_ICONS = ['manito', 'samhaengsi', 'ddabongdochi', 'gender-reveal', 'pn-mania', 'phone-kkabwa',
+              'space-goldrush', 'my-type', 'wish-paper-crane']
+HOME_IMAGE = home.OG_IMAGE
 
 
-def wordmark(height, dark=False, extra=''):
-    name = 'hevv-wordmark-dark.svg' if dark else 'hevv-wordmark.svg'
-    return f'<img src="{url("brand/logo/" + name)}" style="height:{height}px;{extra}">'
-
-
-def lines(parts):
-    return ''.join(f'<span>{escape(p)}</span>' for p in parts)
-
-
-# ── Home: three directions ──
-
-def home_a(lang):
-    """Icon wall: every product on ink, the headline beside it."""
-    columns = [
-        (668, -58, [mini('manito'), 'assets/icons/biblical-dict.png', mini('pn-mania'), mini('my-type')]),
-        (846, 40, [mini('diary-letter'), 'assets/icons/receipt-cam.png', mini('space-goldrush'), mini('wish-paper-crane')]),
-        (1024, -96, [mini('quick-shower'), mini('gender-reveal'), mini('ddabongdochi'), mini('phone-kkabwa'), mini('samhaengsi')]),
-    ]
-    wall = ''.join(icon(p, 160, x, top + i * 178) for x, top, items in columns for i, p in enumerate(items))
-    return f'''<body style="background:{INK};color:#fff">{wall}
-      {wordmark(48, dark=True, extra='position:absolute;left:64px;top:64px;')}
-      <h1 class="fit" data-width="548" data-height="350" style="position:absolute;left:64px;bottom:64px;font-size:112px">{lines(home.TEXT[lang]['h1'])}</h1>
-    </body>'''
-
-
-def home_b(lang):
-    """Real screens: what the apps look like."""
-    phones = [('manito', 560, 150, -7), ('diary-letter', 755, 76, 0), ('samhaengsi', 950, 150, 7)]
-    screens = ''.join(
-        f'<img src="{url(f"assets/miniapps/{slug}/screen-1.webp")}" style="position:absolute;left:{x}px;top:{y}px;'
-        f'width:300px;border:9px solid {INK};border-radius:38px;transform:rotate({r}deg);'
-        f'box-shadow:0 18px 40px rgb(0 0 0 / .22);z-index:{2 if r == 0 else 1}">' for slug, x, y, r in phones)
-    return f'''<body style="background:{PAPER};color:{INK}">{screens}
-      {wordmark(40, extra='position:absolute;left:64px;top:64px;')}
-      <h1 class="fit" data-width="450" data-height="360" style="position:absolute;left:64px;bottom:64px;font-size:96px">{lines(home.TEXT[lang]['h1'])}</h1>
-    </body>'''
-
-
-def home_c(lang):
-    """Icons in the sentence: poster typography with the products as punctuation."""
-    marks = [mini('manito'), mini('diary-letter'), mini('my-type')]
-    rows = ''.join(
-        f'<span style="display:flex;align-items:center;gap:.22em">{escape(part)}'
-        f'{icon(marks[i], 1, extra="width:.94em;height:.94em;box-shadow:0 0 0 2px " + LINE)}</span>'
-        for i, part in enumerate(home.TEXT[lang]['h1']))
-    return f'''<body style="background:#fff;color:{INK}">
-      {wordmark(42, extra='position:absolute;left:64px;top:56px;')}
-      <h1 class="fit" data-width="1072" data-height="420" style="position:absolute;left:64px;bottom:52px;font-size:142px">{rows}</h1>
-    </body>'''
+def home_card(lang):
+    """A whole page, styled with the brand files the site itself uses. Always the light palette."""
+    t = home.TEXT[lang]
+    first, second, third = t['h1']
+    # Two lines of headline: es and pt read better broken after the second part.
+    heading = [f'{first} {second}', third] if lang in ('es', 'pt') else [first, f'{second} {third}']
+    icons = ''.join(f'<img src="{url(f"assets/miniapps/{slug}/icon.webp")}" alt="">' for slug in HOME_ICONS)
+    return f'''<!doctype html>
+<html lang="{home.LOCALES[lang][0]}"><head><meta charset="utf-8">
+<link rel="stylesheet" href="{url('brand/tokens.css')}">
+<style>
+  :root {{ color-scheme: light; }}
+  * {{ box-sizing: border-box; margin: 0; }}
+  body {{ width: 1200px; height: 630px; overflow: hidden; background: var(--hevv-paper); color: var(--hevv-ink);
+    font-family: var(--font-sans); letter-spacing: var(--tracking-text); word-break: keep-all; -webkit-font-smoothing: antialiased; }}
+  .card {{ display: flex; flex-direction: column; height: 100%; padding: 60px 72px 52px; }}
+  .top {{ display: flex; align-items: center; justify-content: space-between; color: var(--hevv-gray); font-size: 22px; font-weight: 500; }}
+  .logo {{ width: auto; height: 30px; }}
+  h1 {{ margin-top: auto; font-size: 112px; font-weight: 700; line-height: 1.12; letter-spacing: var(--tracking-display); white-space: nowrap; }}
+  .foot {{ display: flex; align-items: center; gap: 12px; margin-top: 48px; padding-top: 28px; border-top: 2px solid var(--hevv-ink); }}
+  .foot img {{ width: 44px; height: 44px; border-radius: 22%; outline: 1px solid var(--hevv-line); outline-offset: -1px; background: #fff; }}
+  .foot span {{ margin-left: auto; color: var(--hevv-ink); font-size: 22px; font-weight: 700; letter-spacing: var(--tracking-title); }}
+</style></head>
+<body><div class="card">
+  <p class="top"><img class="logo" src="{url('brand/logo/hevv-wordmark.svg')}" alt="Studio HEVV"><span>{escape(t['eyebrow'][0])}</span></p>
+  <h1>{'<br>'.join(escape(line) for line in heading)}</h1>
+  <p class="foot">{icons}<span>studio-hevv.com</span></p>
+</div>
+<script>
+// A longer translation gets smaller letters rather than a cut line.
+document.fonts.ready.then(() => {{
+  const h1 = document.querySelector('h1');
+  for (let size = 112; size > 40 && h1.scrollWidth > h1.clientWidth; ) h1.style.fontSize = --size + 'px';
+}});
+</script></body></html>'''
 
 
 # ── Products ──
@@ -160,22 +152,20 @@ def gender_reveal():
 
 RECEIPT_PAGES = {'en': '', 'ko': 'ko/', 'ja': 'ja/', 'zh-hans': 'zh-hans/', 'zh-hant': 'zh-hant/',
                  'pt-pt': 'pt-pt/', 'es': 'es/'}
-HOME_HTML_LANG = {code: values[0] for code, values in home.LOCALES.items()}
 
 
 def images():
-    """Output path -> the picture's HTML body."""
-    out = {f'brand/social/og-home-v2-{code}.png': home_a(code).replace('<body ', f'<body lang="{lang}" ', 1)
-           for code, lang in HOME_HTML_LANG.items()}
-    for key, draw in {'a': home_a, 'b': home_b, 'c': home_c}.items():
-        out[f'docs/screenshots/og-2026-12/home-{key}.png'] = draw('ko')
+    """Output path -> the picture's HTML page."""
+    out = {HOME_IMAGE.format(lang=code): home_card(code) for code in home.LOCALES}
+    cards = {}
     for slug, folder in RECEIPT_PAGES.items():
         page = f'receipt-cam/{folder}index.html'
         lang = re.search(r'<html lang="([^"]+)"', (ROOT / page).read_text()).group(1)
-        out[f'assets/og/receipt-cam-v2-{slug}.png'] = receipt_cam(lang, page)
-    out['assets/og/biblical-dict-v2.png'] = biblical_dict()
-    out['assets/og/insta-dm-v2.png'] = insta_dm()
-    out['assets/og/gender-reveal-v2.png'] = gender_reveal()
+        cards[f'assets/og/receipt-cam-v2-{slug}.png'] = receipt_cam(lang, page)
+    cards['assets/og/biblical-dict-v2.png'] = biblical_dict()
+    cards['assets/og/insta-dm-v2.png'] = insta_dm()
+    cards['assets/og/gender-reveal-v2.png'] = gender_reveal()
+    out.update({target: document(body) for target, body in cards.items()})
     return out
 
 
@@ -203,11 +193,11 @@ document.fonts.ready.then(() => document.querySelectorAll('.fit').forEach(el => 
 
 def main(names):
     with tempfile.TemporaryDirectory() as tmp:
-        for target, body in images().items():
+        for target, page in images().items():
             if names and not any(n in target for n in names):
                 continue
             source = Path(tmp) / 'card.html'
-            source.write_text(document(body))
+            source.write_text(page)
             out = ROOT / target
             out.parent.mkdir(parents=True, exist_ok=True)
             out.unlink(missing_ok=True)

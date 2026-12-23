@@ -45,10 +45,13 @@ class InstaDmTests(unittest.TestCase):
     def test_only_the_measurement_frame_may_reach_google(self):
         config = (ROOT / 'apps/insta-dm/src/config.ts').read_text()
         measurement_id = re.search(r"GA_MEASUREMENT_ID: string = '([^']*)'", config).group(1)
+        # 앱 페이지만 동의 후 AI 해석을 부르는 주소 하나를 연다. 약관·처리방침은 아무 데도 못 보낸다.
+        server = re.search(r"AI_SERVER_URL = '([^']+)'", config).group(1)
         for path in PAGES:
             with self.subTest(path=path):
                 policy = Document(path).attrs('meta', **{'http-equiv': 'Content-Security-Policy'})[0]['content']
-                self.assertIn("connect-src 'none'", policy)
+                connect = [rule.strip() for rule in policy.split(';') if rule.strip().startswith('connect-src')]
+                self.assertEqual(connect, [f'connect-src {server}' if path == '/insta-dm/' else "connect-src 'none'"])
                 self.assertNotIn('google', policy)
         frame = Document('/insta-dm/ga/')
         policy = frame.attrs('meta', **{'http-equiv': 'Content-Security-Policy'})[0]['content']
@@ -67,6 +70,8 @@ class InstaDmTests(unittest.TestCase):
 
     def test_app_source_never_parses_strings_as_html_or_logs_them(self):
         for source in (ROOT / 'apps/insta-dm/src').rglob('*.ts'):
+            if source.name.endswith('.test.ts'):  # not shipped; flow.test.ts loads index.html into jsdom
+                continue
             with self.subTest(source=source.name):
                 self.assertIsNone(re.search(r'innerHTML|outerHTML|insertAdjacentHTML|setHTML|createContextualFragment|DOMParser|srcdoc|document\.write|\beval\(|new Function|console\.', source.read_text()))
 

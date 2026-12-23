@@ -1,8 +1,13 @@
 import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'node:path';
-import { GA_MEASUREMENT_ID } from './src/config';
+import { AI_SERVER_URL, GA_MEASUREMENT_ID } from './src/config';
 
 const analyticsOn = GA_MEASUREMENT_ID !== '';
+
+// 미리보기(가짜 AI 서버)만 주소를 바꾼다. 게시 폴더를 덮어쓰지 않게 둘은 함께 준다.
+const aiEndpoint = process.env.AI_ENDPOINT || AI_SERVER_URL;
+const previewOut = process.env.PREVIEW_OUT;
+if (process.env.AI_ENDPOINT && !previewOut) throw new Error('AI_ENDPOINT 는 PREVIEW_OUT 과 함께 쓴다');
 
 /** HTML의 <!--analytics:on|off--> … <!--/analytics--> 블록 중 설정에 맞는 쪽만 남긴다. */
 function analyticsCopy(): Plugin {
@@ -19,7 +24,7 @@ function analyticsCopy(): Plugin {
 }
 
 /**
- * 배포 페이지의 CSP. 앱·약관·처리방침 문서는 connect-src 'none'이라 그 문서의 스크립트는 요청을 보내지 못한다.
+ * 배포 페이지의 CSP. 약관·처리방침 문서는 connect-src 'none', 앱 문서는 AI 해석 서버 주소 하나만 연다.
  * 구글 주소는 측정 프레임(ga/)에만 연다. 프레임은 같은 출처라 앱 문서를 읽는 것까지 막지는 않는다. 개발 서버에는 넣지 않는다(HMR이 막힌다).
  */
 function contentSecurityPolicy(): Plugin {
@@ -49,7 +54,13 @@ function contentSecurityPolicy(): Plugin {
     name: 'content-security-policy',
     apply: 'build',
     transformIndexHtml: (_, ctx) => {
-      const policy = ctx.filename === resolve(__dirname, 'ga/index.html') ? framePolicy : appPolicy;
+      const main = appPolicy.map((rule) => (rule === "connect-src 'none'" ? `connect-src ${aiEndpoint}` : rule));
+      const policy =
+        ctx.filename === resolve(__dirname, 'ga/index.html')
+          ? framePolicy
+          : ctx.filename === resolve(__dirname, 'index.html')
+            ? main
+            : appPolicy;
       return [
         { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: policy.join('; ') }, injectTo: 'head-prepend' },
       ];
@@ -61,8 +72,9 @@ function contentSecurityPolicy(): Plugin {
 export default defineConfig({
   base: '/insta-dm/',
   plugins: [analyticsCopy(), contentSecurityPolicy()],
+  define: { __AI_ENDPOINT__: JSON.stringify(aiEndpoint) },
   build: {
-    outDir: '../../insta-dm',
+    outDir: previewOut ?? '../../insta-dm',
     emptyOutDir: true,
     modulePreload: { polyfill: false },
     rollupOptions: {

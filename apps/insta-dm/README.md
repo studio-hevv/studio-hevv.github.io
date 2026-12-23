@@ -28,14 +28,31 @@ TDS·앱인토스 패키지와 토스 서버의 이미지·글꼴은 쓰지 않�
 
 ## 지켜야 할 것
 
-- 대화 원문, 상대 이름·계정, 파일 이름, 분석 점수는 기기 밖으로 나가지 않고 저장하지 않습니다.
+- 대화 원문, 상대 이름·계정, 파일 이름, 분석 점수는 기기 밖으로 나가지 않고 저장하지 않습니다. 예외는 AI 해석에 동의한 때뿐입니다(아래).
 - DM에서 온 문자열은 `src/dom.ts`의 `h()`처럼 텍스트로만 넣습니다.
 - 측정 이벤트는 `src/events.ts`에 있는 것뿐입니다. 측정 ID는 `src/config.ts`에 두고, 비어 있거나 `studio-hevv.com`이 아니면 아무것도 전송하지 않습니다.
 - 구글 스크립트는 앱 페이지에 넣지 않습니다. 숨은 프레임 `ga/`에서 실행해, GA의 자동 수집(향상된 측정 등)이 대화·이름·파일이 없는 프레임 문서를 대상으로 하게 합니다. 프레임은 앱과 같은 출처라 브라우저가 막는 경계는 아니며, 구글 스크립트가 바뀌면 앱 화면을 읽을 수 있습니다.
-- 광고를 넣지 않고, 제3자 스크립트는 `ga/`의 gtag.js뿐입니다. 앱·약관·처리방침 페이지의 CSP는 `connect-src 'none'`입니다.
+- 광고를 넣지 않고, 제3자 스크립트는 `ga/`의 gtag.js뿐입니다. 약관·처리방침 페이지의 CSP는 `connect-src 'none'`이고, 앱 페이지는 AI 해석 서버 주소 하나만 엽니다.
 
 엔진(`src/analysis/`)은 종료한 토스 미니앱 `studio-hevv/insta-dm`에서 옮겼습니다. 바꾼 것은 나뉜 대화 파일
 (`message_2.json` …) 합치기, 대화가 하나일 때의 "나" 판별, 테스트의 이름을 가짜 이름으로 바꾼 것입니다.
+
+## AI 해석 (선택)
+
+결과 아래 "AI 해석 받기" → 동의 화면 → 동의한 때에만 `src/config.ts` 의 `AI_SERVER_URL` 로 보냅니다.
+보내는 것은 `src/ai/prepare.ts` 가 만든 글(1:1 대화의 글만, 최근 300개·8,000자, 이름·연락처·링크·긴 숫자 가림)과 관계 구분뿐입니다.
+서버·지시문·비용 상한은 비공개 저장소 `studio-hevv/ait-apps` 의 `apps/insta-dm` 에 있고, 한도와 동의 판(`CONSENT_VERSION`)은 양쪽이 같아야 합니다.
+
+가짜 AI로 미리보기(실제 AI를 부르지 않습니다):
+
+```sh
+# ait-apps/apps/insta-dm 에서: 가짜 AI 서버 (127.0.0.1:27106)
+pnpm preview:server
+# 이 폴더에서: 게시 폴더를 건드리지 않는 미리보기 빌드
+mkdir -p /tmp/insta-dm-preview && ln -sfn "$PWD/../../brand" "$PWD/../../favicon.svg" /tmp/insta-dm-preview/
+AI_ENDPOINT=http://127.0.0.1:27106/instadm-interpret PREVIEW_OUT=/tmp/insta-dm-preview/insta-dm npm run build
+python3 -m http.server 27105 --bind 127.0.0.1 -d /tmp/insta-dm-preview
+```
 
 ## 업로드 한도
 

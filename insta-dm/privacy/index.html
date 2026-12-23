@@ -10,8 +10,8 @@
   <title>개인정보 안내 — 인스타 DM 분석</title>
   <meta name="description" content="인스타 DM 분석 웹앱이 어떤 정보를 어떻게 다루는지 안내합니다.">
   <link rel="canonical" href="https://studio-hevv.com/insta-dm/privacy/">
-  <script type="module" crossorigin src="/insta-dm/assets/doc-D9zqIOUh.js"></script>
-  <link rel="stylesheet" crossorigin href="/insta-dm/assets/style-HbkrBN14.css">
+  <script type="module" crossorigin src="/insta-dm/assets/doc-Cv39gE6J.js"></script>
+  <link rel="stylesheet" crossorigin href="/insta-dm/assets/style-DE6MFbNE.css">
 </head>
 <body>
   <header class="site-header wrap">
@@ -22,18 +22,34 @@
     <h1>인스타 DM 분석 개인정보 안내</h1>
     <p class="muted">시행일 2026-12-23</p>
 
-    <h2>1. 올린 파일과 분석 결과</h2>
-    <p>ZIP 파일과 그 안의 대화 내용, 상대 이름·계정, 파일 이름, 분석 결과는 이용자의 브라우저 안에서만 처리합니다. 운영사 서버나 외부 서비스로 보내지 않고, 브라우저 저장소에도 남기지 않습니다. 탭을 닫거나 새로고침하면 사라집니다.</p>
+    <h2>1. 올린 파일과 기본 분석</h2>
+    <p>ZIP 파일과 그 안의 대화 내용, 상대 이름·계정, 파일 이름, 기본 분석 결과는 이용자의 브라우저 안에서만 처리합니다. 운영사 서버나 외부 서비스로 보내지 않고, 브라우저 저장소에도 남기지 않습니다. 탭을 닫거나 새로고침하면 사라집니다. 아래 2항의 AI 해석을 골라 동의한 경우에만 대화 글 일부를 보냅니다.</p>
 
-    <h2>2. 브라우저에 저장하는 것</h2>
-    <p>"내보내기를 요청했어요"를 누르면, 다시 왔을 때 업로드 화면부터 보여주기 위한 표시 하나만 브라우저 저장소(localStorage)에 남깁니다. 업로드에 성공하면 지웁니다. 브라우저의 사이트 데이터 삭제로도 지울 수 있습니다. 이와 별도로 Google Analytics가 아래 3항의 쿠키를 저장합니다.</p>
+    <h2>2. AI 해석 (선택)</h2>
+    <p>결과 아래의 "AI 해석 받기"를 누르고 동의한 때에만 처리합니다. 동의하지 않아도 기본 분석은 그대로 쓸 수 있습니다. 만 14세 이상만 이용할 수 있습니다.</p>
+    <ul>
+      <li><strong>보내는 것:</strong> 고른 상대와의 1:1 대화 중 글 메시지(최근 것부터 최대 300개, 8,000자)와 관계 구분(썸·연인·친구). 두 사람은 "나"·"상대"로 바꾸고, 두 사람의 이름·상대 계정, 전화번호, 이메일, 링크, 긴 숫자는 기기에서 가립니다. 가리기는 완벽하지 않습니다. 대화 상대가 쓴 글이 함께 포함됩니다.</li>
+      <li><strong>보내지 않는 것:</strong> ZIP 파일, 사진·영상·음성, 공유 게시물, 반응, 날짜와 시각, 파일 이름.</li>
+      <li><strong>목적:</strong> AI 해석 만들기, 이용 횟수와 비용 상한 관리.</li>
+      <li><strong>운영사 보관:</strong> 대화 글과 AI 결과는 저장하지 않고 로그에도 남기지 않습니다. 토큰 수, 비용, 처리 상태만 남깁니다. 하루 1회 제한을 위해 접속 IP를 날마다 새로 만드는 값으로 해시해 두고 이틀 뒤 만료시켜 삭제합니다. 서버(Google Cloud)의 접속 기록에는 IP 주소가 남으며 기본 30일 보관됩니다.</li>
+    </ul>
+    <p><strong>처리 위탁과 국외 이전</strong></p>
+    <ul>
+      <li><strong>서버 운영:</strong> Google LLC (Google Cloud, 대한민국 서울 리전)</li>
+      <li><strong>AI 처리(국외 이전):</strong> Anthropic, PBC (미국, <a href="mailto:privacy@anthropic.com">privacy@anthropic.com</a>). 이전 항목은 위의 "보내는 것", 이전 시기와 방법은 동의 직후 암호화한 인터넷 통신, 이전 목적은 AI 해석 생성입니다. AI 처리는 미국에서 합니다.</li>
+      <li><strong>Anthropic의 보관 기간:</strong> 입력과 출력은 받거나 만든 뒤 30일 안에 자동 삭제합니다. 이용 정책 위반으로 표시된 경우 입력과 출력은 최대 2년, 분류 점수는 최대 7년 보관할 수 있고, 법령 준수에 필요하면 더 보관할 수 있습니다. 상업용 API의 입력과 출력은 기본적으로 모델 학습에 사용하지 않습니다. 근거: <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="noopener noreferrer">보관 기간</a>, <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" rel="noopener noreferrer">학습 사용</a> (영문)</li>
+      <li><strong>거부하는 방법:</strong> 동의 화면에서 "보내지 않을래요"를 누르거나 동의하지 않으면 됩니다. 불이익은 AI 해석을 받지 못하는 것뿐입니다.</li>
+    </ul>
 
-    <h2>3. 방문 분석</h2>
+    <h2>3. 브라우저에 저장하는 것</h2>
+    <p>"내보내기를 요청했어요"를 누르면, 다시 왔을 때 업로드 화면부터 보여주기 위한 표시 하나만 브라우저 저장소(localStorage)에 남깁니다. 업로드에 성공하면 지웁니다. 브라우저의 사이트 데이터 삭제로도 지울 수 있습니다. 이와 별도로 Google Analytics가 아래 4항의 쿠키를 저장합니다.</p>
+
+    <h2>4. 방문 분석</h2>
 
     <p>서비스를 개선하려고 Google Analytics 4(Google LLC, 미국)를 사용합니다. studio-hevv.com에서 열었을 때만 켜지며, 정보는 Google의 국외 서버로 전송·처리됩니다.</p>
     <p><strong>이 서비스가 보내는 것</strong></p>
     <ul>
-      <li>방문, 업로드 성공, 업로드 실패(미리 정한 사유 코드만), 내 파일의 결과 확인, 예시 결과 확인, 상세 리포트 버튼 클릭</li>
+      <li>방문, 업로드 성공, 업로드 실패(미리 정한 사유 코드만), 내 파일의 결과 확인, 예시 결과 확인, 상세 리포트 버튼 클릭, AI 해석 버튼 클릭·동의·성공·실패(미리 정한 사유 코드만)</li>
       <li>웹앱에서 보냈다는 고정 표시, 고정된 페이지 주소와 제목</li>
       <li>들어온 사이트의 도메인, 주소에 붙은 유입 표시(utm_source·utm_medium·utm_campaign 중 정해진 형식의 값)</li>
     </ul>
@@ -43,17 +59,17 @@
       <li>기기·운영체제·브라우저, 언어, 화면 크기</li>
       <li>접속 IP 주소를 바탕으로 한 대략적인 지역</li>
     </ul>
-    <p><strong>보내지 않는 것:</strong> DM 내용, 상대와 본인의 이름·계정, 파일 이름, 분석 점수와 결과.</p>
+    <p><strong>보내지 않는 것:</strong> DM 내용, 상대와 본인의 이름·계정, 파일 이름, 분석 점수와 결과, AI 해석 결과.</p>
     <p><strong>쿠키:</strong> <code>_ga</code>, <code>_ga_01L4QRGE3W</code>를 이 사이트의 /insta-dm/ 경로에 최대 2년 저장합니다. 광고 저장, 광고 신호, 광고 개인화는 끕니다.</p>
     <p>원하지 않으면 브라우저에서 쿠키를 차단하거나 <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">Google Analytics 차단 부가 기능</a>을 사용하세요. 차단해도 분석 기능은 그대로 쓸 수 있습니다.</p>
 
-    <h2>4. 호스팅 접속 기록</h2>
+    <h2>5. 호스팅 접속 기록</h2>
     <p>이 사이트는 GitHub Pages(GitHub, Inc., 미국)에서 제공됩니다. GitHub는 보안을 위해 접속 IP 주소 등 접속 기록을 처리할 수 있습니다. 여기에 올린 파일의 내용은 포함되지 않습니다.</p>
 
-    <h2>5. 상세 리포트</h2>
+    <h2>6. 상세 리포트</h2>
     <p>상세 리포트는 준비 중이며, 버튼을 눌러도 결제하지 않고 이름·연락처를 받지 않습니다.</p>
 
-    <h2>6. 문의</h2>
+    <h2>7. 문의</h2>
     <p>개인정보에 관한 문의와 요청은 Studio HEVV <a href="mailto:privacy@studio-hevv.com">privacy@studio-hevv.com</a>으로 보내 주세요.</p>
   </main>
   <footer class="wrap">

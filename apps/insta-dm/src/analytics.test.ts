@@ -87,6 +87,20 @@ describe('parseEvent', () => {
   );
 });
 
+describe('AI 이벤트', () => {
+  it('정한 이름과 사유 코드만 남긴다', () => {
+    for (const name of ['ai_click', 'ai_consent', 'ai_success']) {
+      expect(parseEvent({ name, reason: '대화 내용', result: 'AI의 답' })).toEqual({ name });
+    }
+    expect(parseEvent({ name: 'ai_fail', reason: 'daily_budget', body: '대화' })).toEqual({ name: 'ai_fail', reason: 'daily_budget' });
+    for (const reason of [undefined, '대화 내용', 'html_export', 'toString']) expect(parseEvent({ name: 'ai_fail', reason })).toBeNull();
+    const frame = fakeFrame();
+    startGaFrame('G-TEST', frame.win);
+    frame.send({ name: 'ai_fail', reason: 'refused', text: '대화' });
+    expect(frame.events()).toEqual([['event', 'insta_dm_ai_fail', { app_surface: 'web', reason: 'refused' }]]);
+  });
+});
+
 describe('측정 프레임', () => {
   it('GA로 가는 명령에는 허용한 이름과 값만 있다', () => {
     const frame = fakeFrame();

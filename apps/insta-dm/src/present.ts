@@ -1,4 +1,4 @@
-// 분석 리포트 → 무료 요약 문구. 미리 정해 둔 문장만 쓴다(생성형 AI 미사용).
+// 분석 리포트 → 무료 요약 문구. 미리 정해 둔 문장만 쓴다(생성형 AI 미사용. AI 해석은 ai/ 의 선택 기능).
 import type { AnalysisReport, RelationshipMode, RelationshipStage } from './analysis/report-types';
 
 export type Relation = 'crush' | 'couple' | 'friend';

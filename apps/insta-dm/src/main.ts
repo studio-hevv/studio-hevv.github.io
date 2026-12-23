@@ -1,4 +1,7 @@
 import './style.css';
+import { interpret, requestBody, type Outcome } from './ai/client';
+import { prepare, type Prepared } from './ai/prepare';
+import { aiSection, consentScreen, type AiState } from './ai/view';
 import { analyzeThread } from './analysis/report';
 import type { AnalysisPartner, IngestResult } from './analysis/types';
 import { track } from './analytics';
@@ -10,7 +13,7 @@ import { isWaiting, setWaiting } from './progress';
 import { renderResult, type ResultView } from './result';
 import { sampleThread, SAMPLE_ME, SAMPLE_PARTNER } from './sample';
 
-const VIEWS = ['intro', 'guide', 'upload', 'partner', 'relation', 'result', 'sample'] as const;
+const VIEWS = ['intro', 'guide', 'upload', 'partner', 'relation', 'result', 'consent', 'sample'] as const;
 type View = (typeof VIEWS)[number];
 
 const PARTNER_LIMIT = 50;
@@ -22,6 +25,13 @@ let result: ResultView | null = null;
 let relation: Relation | null = null;
 let sort: 'message' | 'recent' = 'message';
 let sampleCounted = false;
+/** 지금 결과의 AI 해석: 보낼 내용과 진행 상태. 상대·관계별로 이 탭의 메모리에만 둔다. */
+interface AiSession {
+  prepared: Prepared;
+  state: AiState;
+}
+let ai: AiSession | null = null;
+const aiByResult = new Map<string, AiSession>();
 
 function currentView(): View {
   const name = location.hash.slice(1) as View;
@@ -30,14 +40,22 @@ function currentView(): View {
 
 function show(): void {
   let view = currentView();
-  if ((view === 'partner' && !data) || (view === 'relation' && !selected) || (view === 'result' && !result)) {
+  if ((view === 'partner' && !data) || (view === 'relation' && !selected) || ((view === 'result' || view === 'consent') && !result)) {
     history.replaceState(null, '', '#upload');
     view = 'upload';
+  }
+  // 동의 화면은 아직 보내지 않은 때에만 있다.
+  if (view === 'consent' && ai?.state.kind !== 'idle' && ai?.state.kind !== 'fail') {
+    history.replaceState(null, '', '#result');
+    view = 'result';
   }
   const section = view === 'sample' ? 'result' : view;
   for (const el of document.querySelectorAll<HTMLElement>('[data-view]')) el.hidden = el.dataset.view !== section;
 
-  if (view === 'result') byId('result-body').replaceChildren(...renderResult(result!));
+  if (view === 'result') renderOwnResult();
+  if (view === 'consent') {
+    byId('consent-body').replaceChildren(consentScreen(result!.partnerName, ai!.prepared, () => void sendToAi(), () => go('result')));
+  }
   if (view === 'sample') {
     byId('result-body').replaceChildren(...renderResult(sampleResult()));
     if (!sampleCounted) track({ name: 'sample_view' });
@@ -54,6 +72,40 @@ function show(): void {
   if (view !== 'intro') {
     document.querySelector<HTMLElement>(`[data-view="${section}"] .title`)?.focus({ preventScroll: true });
   }
+}
+
+function ownAiSection(): HTMLElement {
+  return aiSection(ai!.state, ai!.prepared, () => {
+    track({ name: 'ai_click' });
+    go('consent');
+  });
+}
+
+function renderOwnResult(): void {
+  const current = ai!;
+  const section = ownAiSection();
+  const concern = current.state.kind === 'support' ? current.state.concern : undefined;
+  byId('result-body').replaceChildren(...renderResult({ ...result!, ai: section, concern }));
+}
+
+/** 동의 화면의 버튼만 부른다. 이 함수 앞에서는 대화가 기기 밖으로 나가지 않는다. */
+async function sendToAi(): Promise<void> {
+  const current = ai!;
+  if (current.state.kind === 'loading') return;
+  const relationOfRequest = result!.relation;
+  current.state = { kind: 'loading' };
+  track({ name: 'ai_consent' });
+  go('result');
+  byId('ai').scrollIntoView({ block: 'center' });
+  const outcome: Outcome = await interpret(requestBody(relationOfRequest, current.prepared.messages));
+  current.state = outcome;
+  track(outcome.kind === 'fail' ? { name: 'ai_fail', reason: outcome.reason } : { name: 'ai_success' });
+  // 그 사이에 다른 화면이나 다른 상대로 갔으면 다음에 이 결과를 열 때 보여준다.
+  if (ai !== current || currentView() !== 'result') return;
+  // AI 구역만 바꾼다. 전체를 다시 그리면 점수의 등장 효과가 되풀이된다. 정황이 보이면 점수를 없애야 해서 다시 그린다.
+  if (outcome.kind === 'support') renderOwnResult();
+  else byId('ai').replaceWith(ownAiSection());
+  byId(outcome.kind === 'support' ? 'support' : 'ai').scrollIntoView({ block: 'start' });
 }
 
 function go(view: View): void {
@@ -100,6 +152,8 @@ async function upload(file: File): Promise<void> {
   data = loaded.data;
   selected = null;
   result = null;
+  ai = null;
+  aiByResult.clear();
   byId<HTMLInputElement>('search').value = '';
   go('partner');
 }
@@ -186,6 +240,9 @@ confirmRelation.addEventListener('click', () => {
       priceCounted = true;
     },
   };
+  const key = `${selected.id}|${relation}`;
+  ai = aiByResult.get(key) ?? { prepared: prepare(data.threads[selected.id], data.me, selected), state: { kind: 'idle' } };
+  aiByResult.set(key, ai);
   track({ name: 'result_view' });
   go('result');
 });

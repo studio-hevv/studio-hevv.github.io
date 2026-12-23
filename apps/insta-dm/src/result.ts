@@ -1,4 +1,6 @@
 import type { AnalysisReport } from './analysis/report-types';
+import { supportBlock } from './ai/view';
+import type { Concern } from './ai/client';
 import { h } from './dom';
 import { balanceLabel, coverTitle, previewHook, relationContext, RELATION_LABEL, type Relation } from './present';
 import { ANALYTICS_ENABLED } from './analytics';
@@ -10,6 +12,10 @@ export interface ResultView {
   /** 가짜 데이터 예시. 가격 버튼이 없고, 봤다는 것은 실제 결과와 따로 센다. */
   sample: boolean;
   onPriceClick: () => void;
+  /** AI 해석 구역. 예시 결과에는 없다. */
+  ai?: HTMLElement;
+  /** AI가 폭력·자해 정황을 본 때: 점수와 상세 안내 대신 도움받을 곳을 보여준다. */
+  concern?: Concern;
 }
 
 /** 준비 중 안내를 담는 바텀시트. */
@@ -46,13 +52,17 @@ export function renderResult(view: ResultView): Node[] {
     'div',
     { class: mode === 'romance' ? 'screen result tone-romance' : 'screen result' },
     h('p', { class: 'eyebrow' }, sample ? '예시 · 가짜 데이터' : `${RELATION_LABEL[relation]} 모드 · ${partnerName}님과의 관계`),
-    h('h2', { class: 'title', tabindex: '-1' }, coverTitle(report, mode)),
-    h('p', { class: 'caption' }, balanceLabel(mode)),
-    h('p', { class: 'score', 'aria-label': `나 ${mine}, 상대 ${theirs}` }, `${mine}`, h('span', {}, ':'), `${theirs}`),
-    h('div', { class: 'balance', 'aria-hidden': 'true' }, fill),
-    h('p', { class: 'balance-legend' }, h('strong', {}, `나 ${mine}%`), h('span', {}, `${partnerName} ${theirs}%`)),
-    h('p', { class: 'note' }, '먼저 연락한 횟수, 답장 속도, 메시지 수로 계산했어요.'),
-    report.score.confidence === 'low' && h('p', { class: 'info-box' }, '메시지가 30개보다 적어서 참고만 해 주세요.'),
+    ...(view.concern
+      ? [h('h2', { class: 'title', tabindex: '-1' }, '잠깐, 먼저 확인해 주세요'), supportBlock(view.concern)]
+      : [
+          h('h2', { class: 'title', tabindex: '-1' }, coverTitle(report, mode)),
+          h('p', { class: 'caption' }, balanceLabel(mode)),
+          h('p', { class: 'score', 'aria-label': `나 ${mine}, 상대 ${theirs}` }, `${mine}`, h('span', {}, ':'), `${theirs}`),
+          h('div', { class: 'balance', 'aria-hidden': 'true' }, fill),
+          h('p', { class: 'balance-legend' }, h('strong', {}, `나 ${mine}%`), h('span', {}, `${partnerName} ${theirs}%`)),
+          h('p', { class: 'note' }, '먼저 연락한 횟수, 답장 속도, 메시지 수로 계산했어요.'),
+          report.score.confidence === 'low' && h('p', { class: 'info-box' }, '메시지가 30개보다 적어서 참고만 해 주세요.'),
+        ]),
     h('dl', { class: 'facts' }, ...report.facts.map((f) => h('div', {}, h('dt', {}, f.label), h('dd', {}, f.value))))
   );
 
@@ -68,7 +78,7 @@ export function renderResult(view: ResultView): Node[] {
     view.onPriceClick();
   });
 
-  content.append(
+  const teaser = [
     h(
       'section',
       { class: 'hook' },
@@ -83,6 +93,10 @@ export function renderResult(view: ResultView): Node[] {
       h('li', {}, '근거가 되는 대표 메시지'),
       h('li', {}, '답장 속도·반응·공유 세부 지표')
     ),
+  ];
+  content.append(
+    ...(view.concern ? [] : teaser),
+    ...(view.ai ? [view.ai] : []),
     h('p', { class: 'cta-links' }, h('a', { href: '#partner' }, '다른 상대 분석하기'), h('a', { href: '#upload' }, '다른 파일 올리기')),
     h('div', { class: 'cta' }, price),
     sheet

@@ -46,9 +46,9 @@ function show(): void {
   if (view === 'partner') renderPartners();
   if (view === 'relation') renderRelation();
   document.querySelector<HTMLDialogElement>('dialog[open]')?.close();
-  // 상단 그라데이션 색: 소개는 파랑, 결과는 관계에 따라.
+  // 상단 그라데이션 색: 소개는 기본색, 결과는 관계에 따라.
   const shown = view === 'result' ? result!.relation : view === 'sample' ? 'crush' : null;
-  document.body.dataset.tone = view === 'intro' ? 'blue' : shown ? (shown === 'friend' ? 'blue' : 'romance') : 'none';
+  document.body.dataset.tone = view === 'intro' ? 'base' : shown ? (shown === 'friend' ? 'base' : 'romance') : 'none';
 
   window.scrollTo(0, 0);
   if (view !== 'intro') {

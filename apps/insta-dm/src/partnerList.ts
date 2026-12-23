@@ -1,8 +1,8 @@
 import type { AnalysisPartner } from './analysis/types';
 import { h } from './dom';
 
-// 아바타 색은 장식일 뿐이라 대화마다 팔레트에서 돌려 쓴다(원본 앱의 팔레트).
-const AVATAR_COLORS = ['#3182F6', '#15AABF', '#8B5CF6', '#15B76F', '#F59E0B', '#4E5968'];
+// 아바타 색은 장식일 뿐이라 대화마다 팔레트에서 돌려 쓴다.
+const AVATAR_COLORS = ['#E0577A', '#8B5CF6', '#0E9F8E', '#E08A1E', '#5B8C3E', '#4E5968'];
 
 export function partnerItems(
   partners: AnalysisPartner[],

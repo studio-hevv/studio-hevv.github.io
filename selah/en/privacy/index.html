@@ -171,12 +171,19 @@
     <h3>Gifts</h3>
     <p>For the information we process when you give or receive a 1-year pass as a gift, see the <a href="#gift">Gifts section</a>.</p>
 
-    <h3>If you used Google Drive sync in App version 1.10 or earlier</h3>
+    <h3 id="google-drive">If you used Google Drive sync in an earlier version (App 1.10 or earlier)</h3>
+    <p>Google Drive sync ended with App version 1.11.0. From 1.11.0, you can no longer make a new connection to Google Drive, and the App does not save notes to Google Drive. The information below applies only if you used Google Drive sync in App version 1.10 or earlier.</p>
     <ul>
+      <li>What the App does: when you update to 1.11.0 or later, the App receives your notes, categories, profile and subscription account ID one last time from the Google Drive that was connected. After that, the App accesses Drive only to record the time of the move in the sync record file in Drive when you move to Selah Cloud, and to delete the copy in Drive when you delete your account and data. On devices you have not updated, App version 1.10 or earlier keeps syncing with Drive as before.</li>
+      <li>Permission: the App's Google Drive permission is limited to the app-only folder (drive.appdata), so the App cannot see or change your other Drive files.</li>
       <li>The email address of the connected Google Account: used only to show the connected account on the App's settings screen, and not stored on your device.</li>
       <li>The Drive user identifier of the connected Google Account: used to check that it is the same account, and stored only on your device in a transformed form.</li>
       <li>Google sign-in information (authentication tokens): on iOS, stored only in this device's Keychain and never moved to backups or other devices. On Android, obtained through Google Play services on your device.</li>
-      <li>Subscription account ID: a random identifier created by the App, used only to share your subscription across devices that connect Google Drive sync with the same Google Account. It is not derived from your email address or Google Account information. It is stored in the app-only folder of the connected Google Account's Drive and is sent to RevenueCat together with your purchase history to check your subscription status.</li>
+      <li>Subscription account ID: a random identifier created by the App, which was used to share your subscription across devices that connected Google Drive sync with the same Google Account. It was not derived from your email address or Google Account information. It remains in the app-only folder of that Google Account's Drive and is used to keep your subscription when you move to Selah Cloud. It is sent to RevenueCat together with your purchase history to check your subscription status.</li>
+      <li>Files that remain in Drive: notes saved by App version 1.10 or earlier (these may contain the content of notes deleted in those versions and copies kept during sync conflicts), categories, profile (nickname, church name, Sunday service time, anonymous user identifier), a device identifier the App created for sync, the sync record file and the subscription account ID file. They are in the app-only folder, so they are not shown to other apps or in your regular Drive view. Turning off Google Drive sync in the App or deleting the App does not delete them.</li>
+      <li>Deleting from the App: Delete Account &amp; Data in App Settings → Account deletes the note, category and profile files in Drive together with the data on this device, and asks Google to revoke the App's Google Drive permission. You may need to sign in to your Google Account again first. The sync record file, which holds no note content (it holds details such as the time of deletion), and the subscription account ID file remain in Drive. If another device that synced with the same Google Account signs in again and receives data from Drive, the notes and profile already synced are deleted from that device too. Notes stay on devices that have already received data from Drive for the last time or do not sign in again, and App version 1.10 or earlier may save its remaining notes to Drive again.</li>
+      <li>Deleting every file left in Drive: on a computer go to <a href="https://drive.google.com" target="_blank">drive.google.com</a> → Settings → Manage apps, open this App's Options and choose Delete hidden app data. This also deletes the subscription account ID file. If a device still has App version 1.10 or earlier connected to Google Drive, that device may create the files again. The subscription account ID and purchase history sent to RevenueCat follow RevenueCat's retention policy.</li>
+      <li>Revoking access: you can also revoke the App's access yourself in <a href="https://myaccount.google.com/connections" target="_blank">third-party connections in your Google Account</a>. Revoking access is separate from deleting the files stored in Drive.</li>
     </ul>
 
     <h3>Information collected to improve the service (through third-party services)</h3>
@@ -209,7 +216,7 @@
     <table>
       <tr><th>Item</th><th>Storage location</th></tr>
       <tr><td>All content, including worship notes, commitments, categories and profile</td><td>On your device, plus, if you turn on sync, your own iCloud account (iOS) or Selah Cloud (iOS and Android). Each device uses only one storage location. To keep devices in sync with Selah Cloud, you must sign in with the same method (Google or Apple) on each device.</td></tr>
-      <tr><td>Google Drive sync files</td><td>The Google Drive app-only folder (iOS and Android). Each device keeps one file containing notes (written by App version 1.10 or earlier, so it may contain the content of notes deleted in those versions and copies kept during sync conflicts; version 1.11.0 does not save new data to this file), categories, profile (nickname, church name, Sunday service time, anonymous user identifier) and a device identifier the App creates for sync.</td></tr>
+      <tr><td>Google Drive sync files (if you used Google Drive sync in App version 1.10 or earlier)</td><td>The app-only folder of your own Google Drive. These files were saved by App version 1.10 or earlier; from 1.11.0, the App does not save notes there. For what they contain and how to delete them, see the <a href="#google-drive">Google Drive information in section 1</a>.</td></tr>
       <tr><td>Google sign-in information</td><td>iOS: this device's Keychain (not moved to backups or other devices) / Android: Google Play services on your device</td></tr>
       <tr><td>Data shown in widgets and Live Activities (iOS)</td><td>App Group (on your device)</td></tr>
       <tr><td>Data shown in widgets (Android)</td><td>App data storage (on your device)</td></tr>
@@ -220,7 +227,7 @@
       <tr><td>Subscription and purchase analytics</td><td>RevenueCat servers — shared by iOS and Android</td></tr>
       <tr><td>Gift records</td><td>Selah Cloud servers (Google Cloud Seoul region) — shared by iOS and Android</td></tr>
     </table>
-    <p>If you turn on Selah Cloud, your notes and profile are stored in Selah Cloud (Google Cloud Seoul region), operated by Studio HEVV. For details, see the <a href="#selah-cloud">Selah Cloud section</a>. The Google Drive permission the App requests is limited to the app-only folder (drive.appdata), so the App cannot see or change your other Drive files.</p>
+    <p>If you turn on Selah Cloud, your notes and profile are stored in Selah Cloud (Google Cloud Seoul region), operated by Studio HEVV. For details, see the <a href="#selah-cloud">Selah Cloud section</a>.</p>
 
     <h2>3. How we use information</h2>
     <ul>
@@ -256,7 +263,7 @@
       </tr>
       <tr>
         <td>Google Sign-In · Google Drive (iOS and Android)</td>
-        <td>Account authentication and note sync (stored only in the app-only folder of your own Drive)</td>
+        <td>Selah account sign-in. If you used Google Drive sync in App version 1.10 or earlier: receiving your data from Drive one last time, recording the time of the move, and deleting the copy in Drive (<a href="#google-drive">section 1</a>)</td>
         <td><a href="https://policies.google.com/privacy?hl=en" target="_blank">policies.google.com/privacy</a></td>
       </tr>
       <tr>
@@ -380,19 +387,17 @@
 
     <h2>6. Retention and deletion</h2>
     <ul>
-      <li>Data you enter on your device is kept until you delete it or delete the App. When you confirm Delete Account &amp; Data in the App's settings, the App deletes the data on your device and also tries to delete the remote copies in the sync storage recorded in the App. A remote deletion that fails because of network or authentication problems stays pending and is retried later, and Google Drive copies can be deleted only after you sign in to your Google Account again.
+      <li>Data you enter on your device is kept until you delete it or delete the App. When you confirm Delete Account &amp; Data in the App's settings, the App deletes the data on your device and also tries to delete the remote copies in the sync storage recorded in the App. A remote deletion that fails because of network or authentication problems stays pending and is retried later.
         <ul>
           <li>iCloud sync (iOS): notes and profile are deleted on every device that uses iCloud sync with the same Apple Account.</li>
-          <li>Google Drive sync (iOS and Android): the sync file in the Drive app-only folder of the connected Google Account is deleted. Copies on other devices remain, and if Google Drive sync is on on those devices, those copies may be saved to Drive again.</li>
+          <li>Google Drive sync used in App version 1.10 or earlier (iOS and Android): the note, category and profile files in the Drive of the Google Account you had connected are deleted. You may need to sign in to your Google Account again first. For copies that remain on other devices, see the <a href="#google-drive">Google Drive information in section 1</a>.</li>
           <li>The Android app cannot delete iCloud data from an iPhone.</li>
         </ul>
       </li>
       <li>You can delete individual notes, next steps and categories in the App at any time. When you delete a note, its content is deleted from your device at that moment and, if sync is on, from sync storage (iCloud or Selah Cloud) at the next sync. To pass the deletion on to your other devices, a deletion marker without content (note or category identifier, deletion time, device identifier) stays on your device and in sync storage, and is deleted together with everything else by Delete Account &amp; Data in the App's settings. If the same note was edited separately on two devices and replaced with one side's content, the content before the change is not kept.</li>
       <li>When you delete the App, the data on your device is deleted immediately. You can delete iCloud data in iOS Settings → [your name] → iCloud → Storage or Manage Account Storage. (iOS)</li>
       <li>If you choose This Device Only in the iOS App's Settings → Account → Sync → Storage Location, iCloud sync is turned off on this device. Your notes stay on this device, and the data stored in iCloud and other devices on the same Apple Account are not changed.</li>
-      <li>Google Drive sync files are kept in the app-only folder (not shown to other apps or in your regular Drive view). Turning off Google Drive sync in the App on iOS or Android, or deleting the App, does not remove the files stored in Drive. When you turn off sync, the App sends your last changes once and then disconnects this device. Turning off sync in the App is separate from revoking the App's access in your Google Account; you can revoke access in <a href="https://myaccount.google.com/connections" target="_blank">third-party connections in your Google Account</a>. Revoking access is also separate from deleting the content stored in Drive.</li>
-      <li>To delete the sync file in Google Drive outside the App, on a computer go to <a href="https://drive.google.com" target="_blank">drive.google.com</a> → Settings → Manage apps, open this App's Options and choose Delete hidden app data.</li>
-      <li>The subscription account ID file is not removed when you delete your account and data in the App or turn off Google Drive sync; it is used to keep your subscription when you connect again. To remove it, delete the App's hidden app data under Manage apps at drive.google.com. This also deletes the note sync files in the same folder, and if any device still has Google Drive sync turned on, a new subscription account ID is created at its next sync. The subscription account ID and purchase history sent to RevenueCat follow RevenueCat's retention policy.</li>
+      <li>Files that App version 1.10 or earlier saved to Google Drive remain in your own Drive even though Google Drive sync has ended. For how to delete them, see the <a href="#google-drive">Google Drive information in section 1</a>.</li>
       <li>Data sent to third-party services such as Firebase and RevenueCat follows each service's retention policy.</li>
       <li>Survey answers: answers stored in Tally are deleted 3 months after the survey ends and permanently deleted from Tally's backups within 90 days after that. The IP address and browser information Tally receives for bot prevention when you open the survey page is kept for 90 days under Tally's privacy policy. When a survey ends, Studio HEVV exports the answers, removes content that could identify a person, such as names or contact details, and keeps that copy in Google Drive (Studio HEVV's account) for 2 years, then deletes it.</li>
     </ul>
@@ -419,7 +424,7 @@
       <li>Turn off iCloud sync (in the iOS App's Settings → Account → Sync → Storage Location, choose This Device Only or Selah Cloud)</li>
       <li>Turn off Selah Cloud (in App Settings → Account → Sync, choose another storage location)</li>
       <li>Sign out (App Settings → Account → Sign out)</li>
-      <li>Delete the sync file stored in Google Drive (App Settings → Account → Delete Account &amp; Data, or Delete hidden app data in Manage apps on drive.google.com; see section 6)</li>
+      <li>Delete the sync files App version 1.10 or earlier saved to Google Drive (App Settings → Account → Delete Account &amp; Data, or Delete hidden app data in Manage apps on drive.google.com; see <a href="#google-drive">section 1</a>)</li>
       <li>Opt out of ad tracking (iOS: Settings → Privacy &amp; Security → Tracking / Android: reset your advertising ID or turn off personalization under Ads in your device settings)</li>
       <li>Request deletion of survey answers: survey answers are collected without account information, so it is hard to find and delete an individual answer. If you included personal information in an answer, let us know at <a href="mailto:contact@studio-hevv.com">contact@studio-hevv.com</a> and we will check and delete it.</li>
     </ul>

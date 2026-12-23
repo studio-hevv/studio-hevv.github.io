@@ -10,7 +10,7 @@ import { isWaiting, setWaiting } from './progress';
 import { renderResult, type ResultView } from './result';
 import { sampleThread, SAMPLE_ME, SAMPLE_PARTNER } from './sample';
 
-const VIEWS = ['intro', 'guide', 'upload', 'partner', 'result', 'sample'] as const;
+const VIEWS = ['intro', 'guide', 'upload', 'partner', 'relation', 'result', 'sample'] as const;
 type View = (typeof VIEWS)[number];
 
 const PARTNER_LIMIT = 50;
@@ -19,6 +19,8 @@ const PARTNER_LIMIT = 50;
 let data: IngestResult | null = null;
 let selected: AnalysisPartner | null = null;
 let result: ResultView | null = null;
+let relation: Relation | null = null;
+let sort: 'message' | 'recent' = 'message';
 
 function currentView(): View {
   const name = location.hash.slice(1) as View;
@@ -27,7 +29,7 @@ function currentView(): View {
 
 function show(): void {
   let view = currentView();
-  if ((view === 'partner' && !data) || (view === 'result' && !result)) {
+  if ((view === 'partner' && !data) || (view === 'relation' && !selected) || (view === 'result' && !result)) {
     history.replaceState(null, '', '#upload');
     view = 'upload';
   }
@@ -37,6 +39,11 @@ function show(): void {
   if (view === 'result') byId('result-body').replaceChildren(...renderResult(result!));
   if (view === 'sample') byId('result-body').replaceChildren(...renderResult(sampleResult()));
   if (view === 'partner') renderPartners();
+  if (view === 'relation') renderRelation();
+  document.querySelector<HTMLDialogElement>('dialog[open]')?.close();
+  // 상단 그라데이션 색: 소개는 파랑, 결과는 관계에 따라.
+  const shown = view === 'result' ? result!.relation : view === 'sample' ? 'crush' : null;
+  document.body.dataset.tone = view === 'intro' ? 'blue' : shown ? (shown === 'friend' ? 'blue' : 'romance') : 'none';
 
   window.scrollTo(0, 0);
   if (view !== 'intro') {
@@ -68,8 +75,8 @@ async function upload(file: File): Promise<void> {
   if (loading) return;
   loading = true;
   input.disabled = true;
-  status.className = 'notice';
-  status.textContent = '파일을 읽는 중이에요. 크면 1분 가까이 걸릴 수 있어요.';
+  status.className = 'loading';
+  status.textContent = '대화를 살펴보고 있어요. 파일이 크면 1분 가까이 걸릴 수 있어요.';
   const loaded = await loadExport(file);
   loading = false;
   input.disabled = false;
@@ -118,47 +125,65 @@ function renderPartners(): void {
   if (!data) return;
   const query = byId<HTMLInputElement>('search').value.trim().toLowerCase();
   const found = data.partners.filter((p) => `${p.name} ${p.handle}`.toLowerCase().includes(query));
+  if (sort === 'recent') found.sort((a, b) => b.lastTs - a.lastTs);
   byId('me').textContent = `‘${data.me}’님을 나로 보고 분석해요.`;
   byId('partners').replaceChildren(
-    ...partnerItems(found.slice(0, PARTNER_LIMIT), selected, (p) => {
+    ...partnerItems(found.slice(0, PARTNER_LIMIT), data.partners, (p) => {
       selected = p;
-      renderPartners();
-      byId('relation').hidden = false;
-      byId('relation').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      relation = null;
+      go('relation');
     })
   );
   byId('partner-more').textContent =
     found.length > PARTNER_LIMIT
-      ? `메시지가 많은 ${PARTNER_LIMIT}명만 보여요. 이름으로 찾아보세요.`
+      ? `${PARTNER_LIMIT}명만 보여요. 이름으로 찾아보세요.`
       : found.length === 0
         ? '찾는 이름이 없어요.'
         : '';
-  byId('relation').hidden = !selected;
 }
 
 byId('search').addEventListener('input', renderPartners);
-
-for (const button of document.querySelectorAll<HTMLButtonElement>('[data-relation]')) {
-  button.addEventListener('click', () => {
-    if (!data || !selected) return;
-    const relation = button.dataset.relation as Relation;
-    const partnerName = selected.name;
-    const report = analyzeThread(data.threads[selected.id], data.me, { partnerName, ...relationContext(relation) });
-    let priceCounted = false;
-    result = {
-      partnerName,
-      relation,
-      report,
-      sample: false,
-      onPriceClick: () => {
-        if (!priceCounted) track({ name: 'price_click' });
-        priceCounted = true;
-      },
-    };
-    track({ name: 'result_view' });
-    go('result');
+for (const chip of document.querySelectorAll<HTMLButtonElement>('[data-sort]')) {
+  chip.addEventListener('click', () => {
+    sort = chip.dataset.sort as typeof sort;
+    for (const other of document.querySelectorAll('[data-sort]')) other.setAttribute('aria-pressed', String(other === chip));
+    renderPartners();
   });
 }
+
+const options = document.querySelectorAll<HTMLButtonElement>('[data-relation]');
+const confirmRelation = byId<HTMLButtonElement>('confirm-relation');
+
+function renderRelation(): void {
+  for (const option of options) option.setAttribute('aria-pressed', String(option.dataset.relation === relation));
+  confirmRelation.disabled = !relation;
+}
+
+for (const option of options) {
+  option.addEventListener('click', () => {
+    relation = option.dataset.relation as Relation;
+    renderRelation();
+  });
+}
+
+confirmRelation.addEventListener('click', () => {
+  if (!data || !selected || !relation) return;
+  const partnerName = selected.name;
+  const report = analyzeThread(data.threads[selected.id], data.me, { partnerName, ...relationContext(relation) });
+  let priceCounted = false;
+  result = {
+    partnerName,
+    relation,
+    report,
+    sample: false,
+    onPriceClick: () => {
+      if (!priceCounted) track({ name: 'price_click' });
+      priceCounted = true;
+    },
+  };
+  track({ name: 'result_view' });
+  go('result');
+});
 
 // ── 시작 ──
 document.addEventListener('click', (event) => {

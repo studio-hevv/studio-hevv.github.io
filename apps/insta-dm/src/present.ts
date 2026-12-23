@@ -23,3 +23,8 @@ export function previewHook(report: AnalysisReport): string {
     ? '하트·반응까지 넣으면 비율이 달라져요'
     : '이런 결과가 나온 근거가 있어요';
 }
+
+/** 점수 위 작은 설명. 표면(행동) 점수라는 것을 밝힌다. */
+export function balanceLabel(mode: RelationshipMode): string {
+  return mode === 'romance' ? '표면적으로는 · 겉으로 드러난 마음 기준' : '표면적으로는 · 겉으로 드러난 행동 기준';
+}

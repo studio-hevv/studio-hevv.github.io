@@ -26,6 +26,11 @@ export function nameForms(name: string): string[] {
     }
   }
   for (const value of [...forms]) if (/^[가-힣]{3,4}$/.test(value)) forms.add(value.slice(1));
+  // 계정의 앞뒤 숫자(생일 등)를 뗀 이름. seojun970412 → seojun
+  for (const value of [...forms]) {
+    const stem = value.replace(/^\d+|\d+$/g, '').replace(/^[._]+|[._]+$/g, '');
+    if (stem !== value && /\p{L}{3}/u.test(stem)) forms.add(stem);
+  }
   return [...forms].filter((value) => [...value].length >= 2 && !/^\d+$/.test(value));
 }
 
@@ -43,18 +48,22 @@ export function createMasker(names: Names): (text: string) => string {
     ...names.them.flatMap(nameForms).map((form) => ({ form, mark: '[상대]' })),
   ].sort((a, b) => b.form.length - a.form.length);
   const marks = new Map(forms.map(({ form, mark }) => [form.toLowerCase(), mark]));
-  const pattern = forms.length ? new RegExp(forms.map(({ form }) => escape(form)).join('|'), 'gi') : null;
+  const replacer = (list: typeof forms) => {
+    const pattern = list.length ? new RegExp(list.map(({ form }) => escape(form)).join('|'), 'gi') : null;
+    return (text: string) => (pattern ? text.replace(pattern, (found) => marks.get(found.toLowerCase()) ?? '[이름]') : text);
+  };
+  // 번호 가리기의 앞뒤로 나눈다. 글자가 든 이름은 먼저(seojun970412 가 seojun[번호] 로 깨지지 않게),
+  // 숫자와 기호뿐인 것은 나중에(전화번호 가운데를 바꿔 남은 자리가 새지 않게).
+  const lettered = replacer(forms.filter(({ form }) => /\p{L}/u.test(form)));
+  const unlettered = replacer(forms.filter(({ form }) => !/\p{L}/u.test(form)));
   return (text) => {
     let out = halfWidth(text.normalize('NFC'))
       // 폭 없는 문자로 끊어 놓은 번호·이름도 잡는다(이모지를 잇는 U+200D 는 남긴다).
       .replace(/[\u200B\u200C\u2060\uFEFF]/g, '')
       .replace(EMAIL, '[이메일]')
       .replace(URL_LIKE, '[링크]')
-      .replace(HANDLE, '[계정]')
-      // 번호는 이름보다 먼저 가린다. 이름에 든 숫자가 번호 가운데를 바꾸면 남은 자리가 그대로 나간다.
-      .replace(PHONE, '[전화번호]')
-      .replace(LONG_NUMBER, '[번호]');
-    if (pattern) out = out.replace(pattern, (found) => marks.get(found.toLowerCase()) ?? '[이름]');
-    return out;
+      .replace(HANDLE, '[계정]');
+    out = lettered(out).replace(PHONE, '[전화번호]').replace(LONG_NUMBER, '[번호]');
+    return unlettered(out);
   };
 }

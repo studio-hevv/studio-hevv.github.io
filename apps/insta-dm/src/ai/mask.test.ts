@@ -42,6 +42,14 @@ describe('createMasker', () => {
     expect(nameForms('minji_1234')).not.toContain('1234');
   });
 
+  it('숫자가 긴 계정·이름도 통째로 가리고, 숫자를 뗀 이름도 가린다', () => {
+    const long = createMasker({ me: ['haneul19990101'], them: ['seojun970412', 'mina01012345678'] });
+    expect(long('seojun970412 팔로우해')).toBe('[상대] 팔로우해');
+    expect(long('haneul19990101 이랑 mina01012345678')).toBe('[나] 이랑 [상대]');
+    expect(long('seojun 안녕')).toBe('[상대] 안녕');
+    expect(long('번호 010-1234-5678')).toBe('번호 [전화번호]');
+  });
+
   it('평범한 글, ㅋㅋ·ㅠㅠ, 짧은 숫자는 그대로 둔다', () => {
     for (const text of ['ㅋㅋㅋㅋ 뭐해ㅠㅠ', '12시 30분에 3번 출구 👨‍👩‍👧', '2026년 12월 23일 어때', '응. 좋아']) {
       expect(mask(text)).toBe(text);

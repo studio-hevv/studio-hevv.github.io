@@ -36,11 +36,19 @@ export function nameForms(name: string): string[] {
 
 const EMAIL = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi;
 const URL_LIKE =
-  /(?:https?:\/\/|www\.)[^\s<>"'가-힣]+|(?<![a-z0-9.-])(?:[a-z0-9-]+\.)+(?:com|net|org|kr|io|me|ly|co|gg|app|link|xyz|info|shop|site|be|tv|ai|so|to)(?![a-z0-9])(?:\/[^\s<>"'가-힣]*)?/gi;
+  /(?:https?:\/\/|www\.)[^\s<>"'가-힣]+|(?<![a-z0-9.-])(?:[a-z0-9-]+\.)+(?:com|net|org|kr|io|me|ly|co|gg|app|link|xyz|info|shop|site|dev|be|tv|ai|so|to)(?![a-z0-9])(?:\/[^\s<>"'가-힣]*)?/gi;
 const HANDLE = /@[a-z0-9._]{2,30}/gi;
-const PHONE = /(?<!\d)(?:\+?82[\s.-]?\(?0?\)?|0)\d{1,2}[\s.)-]{0,2}\d{3,4}[\s.-]{0,2}\d{4}(?!\d)/g;
+/** 번호를 나눠 적는 빈칸·줄표·점. "010 - 1234 - 5678"처럼 양쪽을 띄어 쓰기도 한다. */
+const DASH = String.raw`\s().\-_·ㅡ\u2010-\u2015\u2212`;
+/** 전화번호 모양(0 또는 +82 로 시작)에서만 더 받는 기호. 날짜·금액·범위에도 쓰여서 긴 숫자에는 넣지 않는다. */
+const PHONE_GAP = `[${DASH}/~,\u301C]{0,5}`;
+// 앞에 "숫자-"가 있으면 전화번호가 아니라 더 긴 계좌의 뒷부분이다(3333-04-1234567). 긴 숫자로 통째로 가린다.
+const PHONE = new RegExp(
+  String.raw`(?<!\d)(?<!\d-)(?:\+?82${PHONE_GAP}0?|0)${PHONE_GAP}\d{1,2}${PHONE_GAP}\d{3,4}${PHONE_GAP}\d{4}(?!\d)`,
+  'g'
+);
 /** 숫자 여섯 개 이상(계좌·학번·주문 번호 등). */
-const LONG_NUMBER = /\+?\d(?:[\s().-]{0,2}\d){5,}/g;
+const LONG_NUMBER = new RegExp(String.raw`\+?\d(?:[${DASH}]{0,5}\d){5,}`, 'g');
 
 export function createMasker(names: Names): (text: string) => string {
   const forms = [

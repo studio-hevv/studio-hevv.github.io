@@ -36,6 +36,10 @@ beforeAll(async () => {
 });
 
 describe('AI 해석 흐름', () => {
+  // 손가락·마우스로 누른 click 은 detail 이 1 이상이다.
+  const tap = (selector: string) => document.querySelector(selector)!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
+  const rest = () => new Promise((done) => setTimeout(done, 650));
+
   it('동의 전 요청 0건, 동의 후 1건, 정황이 보이면 점수 대신 도움받을 곳', async () => {
     const input = document.querySelector<HTMLInputElement>('#file')!;
     Object.defineProperty(input, 'files', { value: [new File(['x'], 'a.zip')], configurable: true });
@@ -45,6 +49,16 @@ describe('AI 해석 흐름', () => {
     click('[data-relation="crush"]');
     click('#confirm-relation');
     expect(document.querySelector('.score')).not.toBeNull();
+    // 화면이 바뀐 직후의 두 번째 누르기는 990원 버튼에 닿지 않는다.
+    const opened = () => document.querySelector('dialog[open], dialog[data-shown]') !== null;
+    const showModal = vi.fn();
+    HTMLDialogElement.prototype.showModal = showModal;
+    tap('#price');
+    expect(showModal).not.toHaveBeenCalled();
+    await rest();
+    tap('#price');
+    expect(showModal).toHaveBeenCalledOnce();
+    expect(opened()).toBe(false);
     click('#ai-start');
     expect(document.querySelector('#consent-ok')).not.toBeNull();
     click('#consent-cancel');

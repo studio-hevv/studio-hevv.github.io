@@ -25,6 +25,10 @@ let result: ResultView | null = null;
 let relation: Relation | null = null;
 let sort: 'message' | 'recent' = 'message';
 let sampleCounted = false;
+/** 운영체제의 두 번 누르기 간격(대개 500ms)보다 조금 길게. */
+const SETTLE_MS = 600;
+let shownView: View | undefined;
+let changedAt = -Infinity;
 /** 지금 결과의 AI 해석: 보낼 내용과 진행 상태. 상대·관계별로 이 탭의 메모리에만 둔다. */
 interface AiSession {
   prepared: Prepared;
@@ -67,6 +71,9 @@ function show(): void {
   // 상단 그라데이션 색: 소개는 기본색, 결과는 관계에 따라.
   const shown = view === 'result' ? result!.relation : view === 'sample' ? 'crush' : null;
   document.body.dataset.tone = view === 'intro' ? 'base' : shown ? (shown === 'friend' ? 'base' : 'romance') : 'none';
+
+  if (shownView && shownView !== view) changedAt = performance.now();
+  shownView = view;
 
   window.scrollTo(0, 0);
   if (view !== 'intro') {
@@ -248,6 +255,17 @@ confirmRelation.addEventListener('click', () => {
 });
 
 // ── 시작 ──
+// 화면이 바뀐 직후의 누르기는 앞 화면의 버튼을 두 번 누른 것이다. 같은 자리의 다음 버튼(990원 등)에 닿지 않게 버린다.
+// 키보드와 코드가 부른 click(detail 0)은 그대로 둔다.
+document.addEventListener(
+  'click',
+  (event) => {
+    if (!event.detail || performance.now() - changedAt >= SETTLE_MS) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  },
+  true
+);
 document.addEventListener('click', (event) => {
   const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
   const view = link?.getAttribute('href')?.slice(1) as View | undefined;

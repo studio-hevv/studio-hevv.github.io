@@ -33,6 +33,13 @@ describe('prepare', () => {
     expect(JSON.stringify(got.messages)).not.toMatch(/하늘|서준|seojun|1000/);
   });
 
+  it('알림 문구는 빼고, 비슷한 말을 한 글은 남긴다', () => {
+    const notices = ['서준님이 사진을 보냈습니다.', '❤️로 공감했습니다', '스토리에 답장했습니다', '회원님의 메시지에 ❤️ 반응을 남겼습니다'];
+    const written = ['메시지에 반응 좀 해줘', '사진 보냈어', '스토리에 답장해줘'];
+    const got = run(thread([...notices, ...written].map((content) => ({ sender: '서준', content }))));
+    expect(got.messages.map((m) => m.t)).toEqual(written);
+  });
+
   it('최근 메시지부터 개수 한도까지', () => {
     const got = run(thread(Array.from({ length: MAX_MESSAGES + 20 }, (_, i) => ({ sender: '하늘', content: `m${i}` }))));
     expect(got.messages).toHaveLength(MAX_MESSAGES);

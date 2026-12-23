@@ -2,7 +2,10 @@ import './style.css';
 import { analyzeThread } from './analysis/report';
 import type { AnalysisPartner, IngestResult } from './analysis/types';
 import { track } from './analytics';
+import { closable } from './dialogs';
 import { byId } from './dom';
+import { setupGuide } from './guide';
+import { layoutPairs, pairStage } from './pair';
 import { partnerItems } from './partnerList';
 import { FAIL_MESSAGES, loadExport } from './load';
 import { relationContext, type Relation } from './present';
@@ -14,12 +17,13 @@ const VIEWS = ['intro', 'guide', 'upload', 'partner', 'relation', 'result', 'sam
 type View = (typeof VIEWS)[number];
 
 const PARTNER_LIMIT = 50;
+/** 상대가 이보다 많을 때만 찾기와 정렬을 보여준다. */
+const FIND_FROM = 7;
 
 // 분석에 쓰는 데이터는 이 탭의 메모리에만 있다.
 let data: IngestResult | null = null;
 let selected: AnalysisPartner | null = null;
 let result: ResultView | null = null;
-let relation: Relation | null = null;
 let sort: 'message' | 'recent' = 'message';
 let sampleCounted = false;
 
@@ -44,15 +48,14 @@ function show(): void {
     sampleCounted = true;
   }
   if (view === 'partner') renderPartners();
-  if (view === 'relation') renderRelation();
+  if (view === 'upload' && !loading) setUpload('idle');
   document.querySelector<HTMLDialogElement>('dialog[open]')?.close();
-  // 상단 그라데이션 색: 소개는 기본색, 결과는 관계에 따라.
-  const shown = view === 'result' ? result!.relation : view === 'sample' ? 'crush' : null;
-  document.body.dataset.tone = view === 'intro' ? 'base' : shown ? (shown === 'friend' ? 'base' : 'romance') : 'none';
 
   window.scrollTo(0, 0);
+  if (view === 'guide') guide.reset();
+  layoutPairs();
   if (view !== 'intro') {
-    document.querySelector<HTMLElement>(`[data-view="${section}"] .title`)?.focus({ preventScroll: true });
+    document.querySelector<HTMLElement>(`[data-view="${section}"] [tabindex="-1"]`)?.focus({ preventScroll: true });
   }
 }
 
@@ -71,17 +74,38 @@ function sampleResult(): ResultView {
   };
 }
 
+// ── 안내 ──
+byId('intro-title').after(pairStage(50));
+const guide = setupGuide(
+  () => {
+    setWaiting(true);
+    go('upload');
+  },
+  () => go('intro')
+);
+
+for (const dialog of document.querySelectorAll('dialog')) closable(dialog);
+for (const button of document.querySelectorAll<HTMLElement>('[data-open]')) {
+  button.addEventListener('click', () => byId<HTMLDialogElement>(button.dataset.open!).showModal());
+}
+
 // ── 업로드 ──
 const input = byId<HTMLInputElement>('file');
-const status = byId('upload-status');
 let loading = false;
+
+function setUpload(state: 'idle' | 'loading' | 'error', title = '받은 ZIP을 올려요', detail = ''): void {
+  byId('upload').dataset.state = state;
+  byId('upload-title').textContent = title;
+  byId('upload-status').textContent = detail;
+  byId('pick').textContent = state === 'error' ? '다시 고르기' : 'ZIP 고르기';
+  if (state !== 'idle') byId('upload-title').focus({ preventScroll: true });
+}
 
 async function upload(file: File): Promise<void> {
   if (loading) return;
   loading = true;
   input.disabled = true;
-  status.className = 'loading';
-  status.textContent = '대화를 살펴보고 있어요. 파일이 크면 1분 가까이 걸릴 수 있어요.';
+  setUpload('loading', '대화를 읽고 있어요', '파일이 크면 1분쯤 걸려요');
   const loaded = await loadExport(file);
   loading = false;
   input.disabled = false;
@@ -89,14 +113,13 @@ async function upload(file: File): Promise<void> {
 
   if (!loaded.ok) {
     track({ name: 'upload_fail', reason: loaded.reason });
-    status.className = 'notice notice-error';
-    status.textContent = FAIL_MESSAGES[loaded.reason];
+    const { title, fix } = FAIL_MESSAGES[loaded.reason];
+    setUpload('error', title, fix);
     return;
   }
   track({ name: 'upload_success' });
   setWaiting(false);
-  status.textContent = '';
-  status.className = '';
+  setUpload('idle');
   data = loaded.data;
   selected = null;
   result = null;
@@ -114,15 +137,10 @@ byId('copy-link').addEventListener('click', async () => {
   const done = byId('copy-status');
   try {
     await navigator.clipboard.writeText(link);
-    done.textContent = '주소를 복사했어요.';
+    done.textContent = '복사했어요';
   } catch {
     done.textContent = link;
   }
-});
-
-byId('requested').addEventListener('click', () => {
-  setWaiting(true);
-  go('upload');
 });
 
 // ── 상대·관계 선택 ──
@@ -131,19 +149,19 @@ function renderPartners(): void {
   const query = byId<HTMLInputElement>('search').value.trim().toLowerCase();
   const found = data.partners.filter((p) => `${p.name} ${p.handle}`.toLowerCase().includes(query));
   if (sort === 'recent') found.sort((a, b) => b.lastTs - a.lastTs);
-  byId('me').textContent = `‘${data.me}’님을 나로 보고 분석해요.`;
+  byId('me').textContent = data.me;
+  byId('find').hidden = data.partners.length < FIND_FROM;
   byId('partners').replaceChildren(
     ...partnerItems(found.slice(0, PARTNER_LIMIT), data.partners, (p) => {
       selected = p;
-      relation = null;
       go('relation');
     })
   );
   byId('partner-more').textContent =
     found.length > PARTNER_LIMIT
-      ? `${PARTNER_LIMIT}명만 보여요. 이름으로 찾아보세요.`
+      ? `${PARTNER_LIMIT}명만 보여요`
       : found.length === 0
-        ? '찾는 이름이 없어요.'
+        ? '찾는 이름이 없어요'
         : '';
 }
 
@@ -156,23 +174,8 @@ for (const chip of document.querySelectorAll<HTMLButtonElement>('[data-sort]')) 
   });
 }
 
-const options = document.querySelectorAll<HTMLButtonElement>('[data-relation]');
-const confirmRelation = byId<HTMLButtonElement>('confirm-relation');
-
-function renderRelation(): void {
-  for (const option of options) option.setAttribute('aria-pressed', String(option.dataset.relation === relation));
-  confirmRelation.disabled = !relation;
-}
-
-for (const option of options) {
-  option.addEventListener('click', () => {
-    relation = option.dataset.relation as Relation;
-    renderRelation();
-  });
-}
-
-confirmRelation.addEventListener('click', () => {
-  if (!data || !selected || !relation) return;
+function analyze(relation: Relation): void {
+  if (!data || !selected) return;
   const partnerName = selected.name;
   const report = analyzeThread(data.threads[selected.id], data.me, { partnerName, ...relationContext(relation) });
   let priceCounted = false;
@@ -188,7 +191,11 @@ confirmRelation.addEventListener('click', () => {
   };
   track({ name: 'result_view' });
   go('result');
-});
+}
+
+for (const option of document.querySelectorAll<HTMLButtonElement>('[data-relation]')) {
+  option.addEventListener('click', () => analyze(option.dataset.relation as Relation));
+}
 
 // ── 시작 ──
 document.addEventListener('click', (event) => {
@@ -199,9 +206,9 @@ document.addEventListener('click', (event) => {
   go(view);
 });
 window.addEventListener('popstate', show);
+window.addEventListener('resize', layoutPairs);
 
 // 파일을 기다리던 사람이 돌아오면 업로드 화면부터 보여준다.
 if (!location.hash && isWaiting()) history.replaceState(null, '', '#upload');
-document.documentElement.classList.add('ready');
 show();
 track({ name: 'visit' });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#f7f5f6">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <title>인스타 DM 분석 | 디엠 대화 분석 무료, 누가 더 진심일까</title>
   <meta name="description" content="인스타 디엠 분석 웹. 인스타 DM 내보내기 ZIP을 올리면 먼저 연락·답장 속도·메시지 수로 우리 둘의 비율을 보여줘요. 설치·로그인 없이 무료, 대화는 내 기기를 벗어나지 않아요.">
@@ -18,168 +18,181 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "인스타 DM 분석", "url": "https://studio-hevv.com/insta-dm/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "inLanguage": "ko", "image": "https://studio-hevv.com/assets/og/insta-dm.png", "description": "인스타 디엠 분석 웹. 인스타 DM 내보내기 ZIP을 올리면 먼저 연락·답장 속도·메시지 수로 우리 둘의 비율을 보여줘요. 설치·로그인 없이 무료, 대화는 내 기기를 벗어나지 않아요.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "Studio HEVV", "url": "https://studio-hevv.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "인스타 DM 분석은 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "요약 결과는 무료예요. 더 자세한 상세 리포트는 아직 준비 중이라 지금은 결제할 수 없어요."}}, {"@type": "Question", "name": "내 DM이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 파일은 이 브라우저 안에서만 읽고 분석해요. 대화 내용, 상대 이름, 파일 이름, 점수는 어디에도 보내지 않고 저장하지 않아요.<!--analytics:on--> 이용 횟수(방문, 업로드 성공·실패, 내 결과와 예시 결과 확인, 가격 버튼 클릭)를 셀 때 쿠키, 기기, 유입 정보가 Google Analytics로 가요. 자세한 내용은 개인정보 안내에 있어요.<!--/analytics-->"}}, {"@type": "Question", "name": "인스타 비밀번호가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "필요 없어요. 로그인하지 않고, 인스타그램에서 직접 내려받은 파일만 사용해요."}}, {"@type": "Question", "name": "어떤 파일을 올려야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "인스타그램 ‘내 정보 내보내기’에서 ‘메시지’를 선택하고 형식을 JSON으로 해서 받은 ZIP 파일이에요. HTML 형식은 분석할 수 없어요."}}, {"@type": "Question", "name": "파일은 얼마나 기다려야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 몇 분이면 되지만, 대화가 많으면 길게는 며칠이 걸리기도 해요. 창을 닫았다가 다시 와도 업로드 화면부터 이어져요."}}]}</script>
+  <link rel="preload" href="/src/assets/hevv-dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script type="module" src="/src/main.ts"></script>
 </head>
-<body data-tone="base">
-  <header class="site-header wrap">
-    <a href="/" aria-label="Studio HEVV 홈"><img src="/brand/logo/hevv-wordmark.svg" width="107" height="14" alt="Studio HEVV"></a>
-  </header>
-  <main class="wrap">
-    <noscript><p class="notice">분석하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
-
+<body>
+  <main>
     <section data-view="intro">
-      <div class="screen center">
-        <p class="badge">무료 · 설치 없음 · 로그인 없음</p>
-        <h1>인스타 DM 분석</h1>
-        <p class="subtitle">누가 더 마음 쓰는지 알아볼까요?</p>
-        <svg class="hero-art art" viewBox="0 0 240 150" width="240" height="150" aria-hidden="true" focusable="false">
-          <path class="art-soft" d="M120 114l17 28h-34Z"/>
-          <path d="M22 130l196-32"/>
-          <g transform="translate(68 125) rotate(-9.3)">
-            <path class="art-romance" d="M-20-84h40a22 22 0 0 1 22 22v22a22 22 0 0 1-22 22h-8L0-3l-8-15h-12a22 22 0 0 1-22-22v-22a22 22 0 0 1 22-22Z"/>
-            <path class="art-white" transform="translate(0 -50) scale(1.15)" d="M0 13C-4 10-16 2-16-6c0-5 4-8 8-8 4 0 7 3 8 6 1-3 4-6 8-6 4 0 8 3 8 8 0 8-12 16-16 19Z"/>
-          </g>
-          <g transform="translate(180 107) rotate(-9.3)">
-            <path class="art-primary" d="M-13-56h26a15 15 0 0 1 15 15v12a15 15 0 0 1-15 15H7L0-3l-6-11h-7a15 15 0 0 1-15-15v-12a15 15 0 0 1 15-15Z"/>
-            <path class="art-white" transform="translate(0 -34.5) scale(.62)" d="M0 13C-4 10-16 2-16-6c0-5 4-8 8-8 4 0 7 3 8 6 1-3 4-6 8-6 4 0 8 3 8 8 0 8-12 16-16 19Z"/>
-          </g>
-        </svg>
-        <ol class="intro-steps">
-          <li>썸이나 연인 사이를 분석하거나</li>
-          <li>친구나 지인 사이를 분석해요</li>
-          <li>파일만 있으면 1분 만에 결과를 봐요</li>
-        </ol>
-        <div class="cta">
-          <p class="foot-note">대화는 내 기기 안에서만 분석돼요. 대화 내용과 이름은 보내지도 저장하지도 않아요.<!--analytics:on--> 이용 횟수와 쿠키·기기·유입 정보는 Google Analytics로 가요.<!--/analytics--></p>
-          <a class="btn" href="#guide">시작하기</a>
-          <p class="cta-links"><a href="#sample">파일 없이 예시 결과 보기</a><a href="#upload">이미 파일이 있어요</a></p>
-        </div>
+      <div class="screen">
+        <h1 id="intro-title">인스타 DM,<br>누가 더 마음 쓸까요?</h1>
+        <noscript><p class="notice">분석하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+        <p class="promise">대화는 내 기기 밖으로 안 나가요</p>
+        <a class="btn" href="#guide">시작하기</a>
+        <a class="link" href="#sample">예시 보기</a>
+        <button type="button" class="link small" data-open="privacy">개인정보 안내</button>
       </div>
 
-      <div class="block">
-        <h2>인스타 디엠 분석 방법</h2>
-        <ol class="steps">
-          <li>인스타그램에서 ‘메시지’만 골라 JSON 형식으로 내보내기를 요청해요.</li>
-          <li>준비된 ZIP 파일을 내려받아 여기에 올려요.</li>
-          <li>분석할 상대와 관계(썸·연인·친구)를 고르면 결과가 나와요.</li>
-        </ol>
-      </div>
-
-      <div class="block">
-        <h2>인스타 대화 분석으로 알 수 있는 것</h2>
-        <p>먼저 말을 건 횟수, 답장 속도, 메시지 수를 함께 계산해 나와 상대의 비율을 보여줘요. 대화한 기간, 총 메시지 수, 가장 길었던 연락 공백, 가장 활발한 시간대도 함께 확인할 수 있어요.</p>
-        <p>결과는 DM에 남은 행동만 센 참고용이에요. 상대의 속마음을 판정하지는 않아요.</p>
-      </div>
-
-      <div class="block faq">
-        <h2>자주 묻는 질문</h2>
-        <h3>인스타 DM 분석은 무료인가요?</h3>
-        <p>요약 결과는 무료예요. 더 자세한 상세 리포트는 아직 준비 중이라 지금은 결제할 수 없어요.</p>
-        <h3>내 DM이 서버로 올라가나요?</h3>
-        <p>아니요. 파일은 이 브라우저 안에서만 읽고 분석해요. 대화 내용, 상대 이름, 파일 이름, 점수는 어디에도 보내지 않고 저장하지 않아요.<!--analytics:on--> 이용 횟수(방문, 업로드 성공·실패, 내 결과와 예시 결과 확인, 가격 버튼 클릭)를 셀 때 쿠키, 기기, 유입 정보가 Google Analytics로 가요. 자세한 내용은 개인정보 안내에 있어요.<!--/analytics--></p>
-        <h3>인스타 비밀번호가 필요한가요?</h3>
-        <p>필요 없어요. 로그인하지 않고, 인스타그램에서 직접 내려받은 파일만 사용해요.</p>
-        <h3>어떤 파일을 올려야 하나요?</h3>
-        <p>인스타그램 ‘내 정보 내보내기’에서 ‘메시지’를 선택하고 형식을 JSON으로 해서 받은 ZIP 파일이에요. HTML 형식은 분석할 수 없어요.</p>
-        <h3>파일은 얼마나 기다려야 하나요?</h3>
-        <p>보통 몇 분이면 되지만, 대화가 많으면 길게는 며칠이 걸리기도 해요. 창을 닫았다가 다시 와도 업로드 화면부터 이어져요.</p>
+      <div class="below">
+        <details>
+          <summary>사용법</summary>
+          <h2>인스타 DM 분석 방법</h2>
+          <ol>
+            <li>인스타그램 앱에서 설정 → 계정 센터 → 내 정보 및 권한으로 들어가요.</li>
+            <li>내 정보 내보내기 → 내보내기 만들기를 누르고, 분석할 계정과 ‘기기로 내보내기’를 골라요.</li>
+            <li>정보 맞춤 설정에서 ‘메시지’만 남기고, 기간을 고르고, 형식은 JSON으로 바꿔요.</li>
+            <li>메일이 오면 같은 화면에서 ZIP 파일을 내려받아 여기에 올려요. 보통 몇 분, 길게는 며칠 걸려요.</li>
+            <li>분석할 상대와 관계(썸·연인·친구)를 고르면 결과가 나와요.</li>
+          </ol>
+          <p>인스타그램 메뉴 이름은 바뀔 수 있어요.</p>
+          <h2>인스타 대화 분석으로 알 수 있는 것</h2>
+          <p>먼저 말을 건 횟수, 답장 속도, 메시지 수를 함께 계산해 나와 상대의 비율을 보여줘요. 총 메시지 수와 가장 활발한 시간대도 함께 확인할 수 있어요.</p>
+          <p>결과는 DM에 남은 행동만 센 참고용이에요. 상대의 속마음을 판정하지는 않아요.</p>
+        </details>
+        <details>
+          <summary>자주 묻는 질문</summary>
+          <h2>인스타 디엠 분석, 자주 묻는 질문</h2>
+          <h3>인스타 DM 분석은 무료인가요?</h3>
+          <p>요약 결과는 무료예요. 더 자세한 상세 리포트는 아직 준비 중이라 지금은 결제할 수 없어요.</p>
+          <h3>내 DM이 서버로 올라가나요?</h3>
+          <p>아니요. 파일은 이 브라우저 안에서만 읽고 분석해요. 대화 내용, 상대 이름, 파일 이름, 점수는 어디에도 보내지 않고 저장하지 않아요.<!--analytics:on--> 이용 횟수(방문, 업로드 성공·실패, 내 결과와 예시 결과 확인, 가격 버튼 클릭)를 셀 때 쿠키, 기기, 유입 정보가 Google Analytics로 가요. 자세한 내용은 개인정보 안내에 있어요.<!--/analytics--></p>
+          <h3>인스타 비밀번호가 필요한가요?</h3>
+          <p>필요 없어요. 로그인하지 않고, 인스타그램에서 직접 내려받은 파일만 사용해요.</p>
+          <h3>어떤 파일을 올려야 하나요?</h3>
+          <p>인스타그램 ‘내 정보 내보내기’에서 ‘메시지’를 선택하고 형식을 JSON으로 해서 받은 ZIP 파일이에요. HTML 형식은 분석할 수 없어요.</p>
+          <h3>파일은 얼마나 기다려야 하나요?</h3>
+          <p>보통 몇 분이면 되지만, 대화가 많으면 길게는 며칠이 걸리기도 해요. 창을 닫았다가 다시 와도 업로드 화면부터 이어져요.</p>
+        </details>
+      <footer>
+        <nav aria-label="바닥글"><a href="/insta-dm/terms/">이용약관</a><a href="/insta-dm/privacy/">개인정보 안내</a><a href="/">Studio HEVV</a><a href="mailto:feedback@studio-hevv.com">feedback@studio-hevv.com</a></nav>
+        <p>Instagram·Meta와 관계없는 별도의 서비스입니다. Instagram은 Meta Platforms, Inc.의 상표이며, Meta는 이 서비스를 <span class="nowrap">제휴·후원·승인하지</span> 않습니다.</p>
+        <p>© 2026 Studio HEVV</p>
+      </footer>
+    
       </div>
     </section>
 
-    <section data-view="guide" hidden>
-      <div class="screen">
-        <p class="progress-label">1 / 4</p>
-        <div class="progress" aria-hidden="true"><span class="progress-25"></span></div>
-        <svg class="top-art art" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false">
-          <path class="art-paper" d="M11 5h22l11 11v30a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/>
-          <path d="M33 5v11h11M15 18h10M15 26h16"/>
-          <path class="art-primary" d="M32 30h12a9 9 0 0 1 9 9 9 9 0 0 1-9 9h-4l-5 5v-6a9 9 0 0 1-3-17Z"/>
-          <path class="art-white" transform="translate(39 39.5) scale(.4)" d="M0 13C-4 10-16 2-16-6c0-5 4-8 8-8 4 0 7 3 8 6 1-3 4-6 8-6 4 0 8 3 8 8 0 8-12 16-16 19Z"/>
-        </svg>
-        <h2 class="title" tabindex="-1">이렇게 준비해주세요</h2>
-        <p class="lead">인스타 DM 내보내기를 요청하면 돼요.</p>
-        <ol class="stepper">
-          <li>인스타그램 앱에서 <strong>설정 → 계정 센터</strong>로 들어가요</li>
-          <li><strong>내 정보 및 권한 → 내 정보 내보내기 → 내보내기 만들기</strong>를 눌러요</li>
-          <li>분석할 계정을 고르고 <strong>기기로 내보내기</strong>를 선택해요</li>
-          <li>정보 맞춤 설정에서 <strong>‘메시지’만</strong> 남겨요</li>
-          <li>기간을 고르고, 형식은 <strong>JSON</strong>으로 바꿔요</li>
-          <li>준비되면 메일이 와요<small>같은 화면에서 ZIP을 내려받아요. 보통 몇 분, 길게는 며칠 걸려요.</small></li>
-          <li class="check">이것만 꼭 확인하세요<small>정보는 ‘메시지’만 체크<br>파일 형식은 ‘JSON’ (HTML은 분석할 수 없어요)</small></li>
-        </ol>
-        <p class="note">인스타그램 메뉴 이름은 바뀔 수 있어요.</p>
-        <div class="cta">
-          <button type="button" class="btn" id="requested">내보내기를 요청했어요</button>
-          <a class="btn btn-weak" href="#upload">이미 파일이 있어요</a>
-        </div>
+    <section data-view="guide" class="screen" hidden>
+      <div class="bar">
+        <button type="button" class="back" id="guide-back" aria-label="이전"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8"/></svg></button>
+        <p class="dots" id="dots" role="status" aria-label="4단계 중 1단계"><i class="now"></i><i></i><i></i><i></i></p>
       </div>
+      <ol class="slides" id="slides" tabindex="-1">
+        <li>
+          <div class="draw" role="img" aria-label="인스타그램 설정에서 계정 센터를 누르고, 이어서 내 정보 및 권한을 눌러요">
+            <div class="sheet s1a">
+              <svg class="gear" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.6"/><path d="M16 3.5v4M16 24.5v4M3.5 16h4M24.5 16h4M7.2 7.2 10 10M22 22l2.8 2.8M7.2 24.8 10 22M22 10l2.8-2.8"/><circle cx="16" cy="16" r="9"/></svg>
+              <p class="hot">계정 센터</p><u></u><u class="w2"></u>
+            </div>
+            <div class="sheet s1b"><u></u><u class="w2"></u><p class="hot">내 정보 및 권한</p><u class="w3"></u></div>
+          </div>
+          <h2 class="title">인스타 설정을 열어요</h2>
+        </li>
+        <li>
+          <div class="draw" role="img" aria-label="내 정보 내보내기, 내보내기 만들기, 기기로 내보내기를 차례로 눌러요">
+            <div class="sheet s2a"><p class="hot">내 정보 내보내기</p><u></u></div>
+            <div class="sheet s2b"><p class="hot">내보내기 만들기</p><u class="w2"></u></div>
+            <div class="sheet s2c"><p class="hot">기기로 내보내기</p><u class="w3"></u></div>
+          </div>
+          <h2 class="title">차례로 눌러요</h2>
+        </li>
+        <li>
+          <div class="draw" role="img" aria-label="정보 맞춤 설정에서는 메시지만 체크하고, 형식은 JSON으로 바꿔요">
+            <div class="sheet s3">
+              <p class="menu">정보 맞춤 설정</p>
+              <p class="off"><b class="box"></b><u></u></p>
+              <p class="hot pick"><b class="box on"><svg viewBox="0 0 20 20"><path d="m4.5 10.5 3.8 3.8 7.4-8"/></svg></b>메시지만</p>
+              <p class="off"><b class="box"></b><u class="w2"></u></p>
+              <p class="menu m2">형식</p>
+              <p class="off"><b class="box round"></b><u class="w3"></u></p>
+              <p class="hot pick"><b class="box round on"></b>JSON</p>
+            </div>
+          </div>
+          <h2 class="title">이 둘만 바꿔요</h2>
+        </li>
+        <li>
+          <div class="draw" role="img" aria-label="보통 몇 분, 길게는 며칠 뒤 메일이 오면 ZIP 파일을 내려받아요">
+            <span class="cloud me"></span>
+            <svg class="mail" viewBox="0 0 300 300" aria-hidden="true">
+              <path class="p0" d="M40 142 138 66q12-9 24 0l98 76v106q0 20-20 20H60q-20 0-20-20Z"/>
+              <path class="p1" d="M92 48q0-14 14-14h64l38 38v128H92Z"/>
+              <path class="ln" d="M170 34v24q0 14 14 14h24"/>
+              <text x="150" y="132" text-anchor="middle">ZIP</text>
+              <path class="p2" d="M40 142l98 72q12 9 24 0l98-72v106q0 20-20 20H60q-20 0-20-20Z"/>
+              <path class="ln soft" d="m47 262 72-62M253 262l-72-62"/>
+            </svg>
+            <p class="when">몇 분~며칠</p>
+          </div>
+          <h2 class="title">요청하면 메일이 와요</h2>
+        </li>
+      </ol>
+
+      <button type="button" class="btn" id="next">다음</button>
+      <a class="link" id="have" href="#upload">파일이 있어요</a>
     </section>
 
-    <section data-view="upload" hidden>
-      <div class="screen">
-        <p class="progress-label">2 / 4</p>
-        <div class="progress" aria-hidden="true"><span class="progress-50"></span></div>
-        <h2 class="title" tabindex="-1">인스타에서 받은<br>zip 파일을 올려주세요</h2>
-        <p class="tip"><svg class="icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7.5 14C5.4 12.7 4 10.8 4 8.5a6 6 0 0 1 12 0c0 2.3-1.4 4.2-3.5 5.5ZM8 17.5h4"/></svg> 형식은 ‘JSON’, ‘메시지’ 체크는 필수예요</p>
-        <label class="drop" for="file">
-          <svg class="drop-art art" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><path d="M7 26v5a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3v-5M20 26V7m-8 8 8-8 8 8"/></svg>
-          <span class="drop-title">눌러서 zip 선택</span>
-          <span class="drop-hint">instagram-….zip (압축을 풀지 마세요)</span>
-          <input type="file" id="file" class="visually-hidden" accept=".zip,application/zip">
-        </label>
-        <p id="upload-status" role="status"></p>
-        <p class="info-box"><svg class="icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><rect x="4" y="9" width="12" height="8.5" rx="2.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg> 대화는 기기 안에서만 분석해요. 서버로 올라가지 않아요.</p>
-        <div class="card">
-          <h3>아직 파일이 안 왔나요?</h3>
-          <p>창을 닫아도 돼요. 이 브라우저로 다시 오면 업로드 화면부터 이어져요. 파일을 다른 기기에서 받는다면 그 기기에서 이 주소를 열어 주세요.</p>
-          <p id="copy-status" class="note" role="status"></p>
-        </div>
-        <p class="cta-links"><a href="#guide">내보내기 방법 다시 보기</a><a href="#intro">처음으로</a></p>
-        <div class="cta">
-          <button type="button" class="btn btn-weak" id="copy-link">이 화면 주소 복사</button>
-        </div>
-      </div>
+    <section data-view="upload" id="upload" class="screen" data-state="idle" hidden>
+      <div class="bar"><a class="back" href="#guide" aria-label="이전"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8"/></svg></a></div>
+      <h2 class="title" id="upload-title" tabindex="-1">받은 ZIP을 올려요</h2>
+      <p id="upload-status" class="lead" role="status"></p>
+      <label class="picker">
+        <span class="drop">
+          <span class="cloud me"></span>
+          <svg class="doc-art" viewBox="80 20 140 200" aria-hidden="true" focusable="false">
+            <path class="p1" d="M92 48q0-14 14-14h64l38 38v118q0 16-16 16h-84q-16 0-16-16Z"/>
+            <path class="ln" d="M170 34v24q0 14 14 14h24"/>
+            <text x="150" y="146" text-anchor="middle">ZIP</text>
+          </svg>
+        </span>
+        <input type="file" id="file" class="visually-hidden" accept=".zip,application/zip" aria-label="ZIP 파일 고르기">
+        <span class="btn" id="pick">ZIP 고르기</span>
+      </label>
+      <button type="button" class="link when-idle" data-open="wait">아직 안 왔어요</button>
+      <a class="link when-error" href="#guide">받는 방법</a>
     </section>
 
-    <section data-view="partner" hidden>
-      <div class="screen">
-        <p class="progress-label">3 / 4</p>
-        <div class="progress" aria-hidden="true"><span class="progress-75"></span></div>
-        <h2 class="title" tabindex="-1">누구를 분석해볼까요?</h2>
-        <p id="me" class="note"></p>
-        <input type="search" id="search" class="search" placeholder="이름 · 아이디 검색" aria-label="이름 또는 아이디 검색" autocomplete="off">
+    <section data-view="partner" class="screen" hidden>
+      <div class="bar"><a class="back" href="#upload" aria-label="이전"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8"/></svg></a></div>
+      <h2 class="title" tabindex="-1">누구와의 대화예요?</h2>
+      <p class="lead">나는 <span id="me" class="name"></span></p>
+      <div id="find" hidden>
+        <input type="search" id="search" placeholder="이름 찾기" aria-label="이름 또는 아이디 찾기" autocomplete="off">
         <div class="chips" role="group" aria-label="정렬">
-          <button type="button" class="chip" data-sort="message" aria-pressed="true">메시지 많은 순</button>
-          <button type="button" class="chip" data-sort="recent" aria-pressed="false">최근 대화</button>
+          <button type="button" data-sort="message" aria-pressed="true">메시지순</button>
+          <button type="button" data-sort="recent" aria-pressed="false">최근순</button>
         </div>
-        <ul id="partners" class="partners"></ul>
-        <p id="partner-more" class="note" role="status"></p>
+      </div>
+      <ul id="partners"></ul>
+      <p id="partner-more" class="lead" role="status"></p>
+    </section>
+
+    <section data-view="relation" class="screen" hidden>
+      <div class="bar"><a class="back" href="#partner" aria-label="이전"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8"/></svg></a></div>
+      <h2 class="title" tabindex="-1">어떤 사이예요?</h2>
+      <div class="options">
+        <button type="button" data-relation="crush"><span>썸</span></button>
+        <button type="button" data-relation="couple"><span>연인</span></button>
+        <button type="button" data-relation="friend"><span>친구</span></button>
       </div>
     </section>
 
-    <section data-view="relation" hidden>
-      <div class="screen">
-        <p class="progress-label">4 / 4</p>
-        <div class="progress" aria-hidden="true"><span class="progress-90"></span></div>
-        <h2 class="title" tabindex="-1">지금 분석하고 싶은 상대와<br>어떤 사이인가요?</h2>
-        <p class="lead">고른 관계에 맞게 해석해드려요.</p>
-        <div class="options">
-          <button type="button" class="option tone-romance" data-relation="crush" aria-pressed="false"><strong>썸</strong><span>아직 썸 타는 사이, 마음은 어느 쪽으로?</span></button>
-          <button type="button" class="option tone-romance" data-relation="couple" aria-pressed="false"><strong>연인</strong><span>사귀는 사이, 누가 더 마음 쓰고 있을까?</span></button>
-          <button type="button" class="option" data-relation="friend" aria-pressed="false"><strong>친구 · 지인</strong><span>우리 우정, 누가 더 노력하고 있을까?</span></button>
-        </div>
-        <div class="cta">
-          <button type="button" class="btn" id="confirm-relation" disabled>이 모드로 할래요</button>
-        </div>
-      </div>
-    </section>
-
-    <section data-view="result" id="result-body" hidden></section>
+    <section data-view="result" id="result-body" class="screen" hidden></section>
   </main>
-  <footer class="wrap">
-    <nav aria-label="바닥글"><a href="/insta-dm/terms/">이용약관</a><a href="/insta-dm/privacy/">개인정보 안내</a><a href="/">Studio HEVV</a><a href="mailto:feedback@studio-hevv.com">feedback@studio-hevv.com</a></nav>
-    <p>Instagram·Meta와 관계없는 별도의 서비스입니다. Instagram은 Meta Platforms, Inc.의 상표이며, Meta는 이 서비스를 제휴·후원·승인하지 않습니다.</p>
-    <p>© 2026 Studio HEVV</p>
-  </footer>
+
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">개인정보 안내</h2>
+    <p>대화 내용, 이름, 분석 결과는 이 기기 밖으로 보내지 않고 저장하지도 않아요.</p>
+    <!--analytics:on--><p>방문과 버튼 클릭 같은 이용 횟수, <span class="nowrap">쿠키·기기·유입</span> 정보는 Google Analytics로 가요.</p><!--/analytics-->
+    <p class="links"><a class="link" href="/insta-dm/privacy/">전문 보기</a><a class="link" href="/insta-dm/terms/">이용약관</a></p>
+    <p class="legal">Instagram·Meta와 관계없는 별도의 서비스입니다. Instagram은 Meta Platforms, Inc.의 상표이며, Meta는 이 서비스를 <span class="nowrap">제휴·후원·승인하지</span> 않습니다.</p>
+    <button type="button" class="btn" data-close>닫기</button>
+  </dialog>
+  <dialog id="wait" aria-labelledby="wait-title">
+    <h2 id="wait-title">창을 닫아도 돼요</h2>
+    <p>이 브라우저로 다시 오면 여기부터 이어져요. 다른 기기에서 받는다면 주소를 옮겨 주세요.</p>
+    <p id="copy-status" class="legal" role="status"></p>
+    <p class="links"><button type="button" class="link" id="copy-link">주소 복사</button><a class="link" href="#guide">받는 방법</a></p>
+    <button type="button" class="btn" data-close>닫기</button>
+  </dialog>
 </body>
 </html>

@@ -3,3 +3,6 @@
 # git worktrees (Claude Code 기본 위치)
 .claude/worktrees/
 __pycache__/
+
+# 인스타 DM 분석 웹앱 빌드 도구
+node_modules/

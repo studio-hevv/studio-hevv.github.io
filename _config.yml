@@ -7,3 +7,5 @@ exclude:
   - docs
   - tests
   - tools
+  # Sources of the built pages (the build output, e.g. insta-dm/, is what gets published).
+  - apps

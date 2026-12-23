@@ -1,0 +1,32 @@
+# 인스타 DM 분석 웹앱
+
+게시 주소는 <https://studio-hevv.com/insta-dm/>. 이 폴더는 소스이고(`_config.yml`에서 게시 제외),
+빌드 결과는 저장소의 `insta-dm/`에 커밋합니다. GitHub Pages가 `main`을 그대로 게시하므로
+**소스를 고치면 다시 빌드해서 `insta-dm/`도 함께 커밋해야 합니다.** `insta-dm/`는 손으로 고치지 않습니다.
+
+```sh
+cd apps/insta-dm
+npm ci
+npm test            # 분석 엔진·측정 모듈 테스트
+npm run typecheck
+npm run build       # ../../insta-dm/ 를 새로 씁니다
+```
+
+미리보기는 저장소 루트를 그대로 서빙합니다(`/brand/` 글꼴·색을 함께 쓰기 때문).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1   # 저장소 루트에서
+open http://127.0.0.1:8000/insta-dm/
+```
+
+화면 확인용 합성 ZIP: `npm run sample-zip -- <출력 폴더>`. 실제 DM은 쓰지 않습니다.
+
+## 지켜야 할 것
+
+- 대화 원문, 상대 이름·계정, 파일 이름, 분석 점수는 기기 밖으로 나가지 않고 저장하지 않습니다.
+- DM에서 온 문자열은 `src/dom.ts`의 `h()`처럼 텍스트로만 넣습니다.
+- 측정 이벤트는 `src/analytics.ts`만 보냅니다. 측정 ID는 `src/config.ts`에 두고, 비어 있으면 아무것도 전송하지 않습니다.
+- 광고와 제3자 스크립트를 넣지 않습니다. 빌드 결과의 CSP는 분석이 꺼져 있으면 `connect-src 'none'`입니다.
+
+엔진(`src/analysis/`)은 종료한 토스 미니앱 `studio-hevv/insta-dm`에서 옮겼습니다. 바꾼 것은 나뉜 대화 파일
+(`message_2.json` …) 합치기, 대화가 하나일 때의 "나" 판별, 테스트의 이름을 가짜 이름으로 바꾼 것입니다.

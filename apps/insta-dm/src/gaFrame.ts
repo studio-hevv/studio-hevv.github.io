@@ -59,7 +59,7 @@ export function startGaFrame(id: string, win: Window & typeof globalThis): void 
     if (message.origin !== win.location.origin || message.source !== win.parent) return;
     const event = parseEvent(message.data);
     if (!event) return;
-    const reason = event.name === 'upload_fail' ? { reason: event.reason } : {};
+    const reason = 'reason' in event ? { reason: event.reason } : {};
     gtag('event', `insta_dm_${event.name}`, { app_surface: APP_SURFACE, ...reason });
   });
 

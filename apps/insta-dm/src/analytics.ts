@@ -4,7 +4,7 @@
 import { GA_MEASUREMENT_ID } from './config';
 import { MEASURED_HOST, parseEvent, type AnalyticsEvent } from './events';
 
-export type { AnalyticsEvent, UploadFailReason } from './events';
+export type { AiFailReason, AnalyticsEvent, UploadFailReason } from './events';
 
 export const FRAME_PATH = '/insta-dm/ga/';
 

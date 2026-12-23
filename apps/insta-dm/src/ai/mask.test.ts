@@ -33,6 +33,15 @@ describe('createMasker', () => {
     expect(mask(input)).toBe(expected);
   });
 
+  it('계정의 숫자 조각이 전화번호·계좌를 쪼개지 않는다', () => {
+    const digits = createMasker({ me: ['하늘1234'], them: ['minji_1234', 'jun.5678', '010'] });
+    expect(digits('010-1234-5678')).toBe('[전화번호]');
+    expect(digits('01012345678')).toBe('[전화번호]');
+    expect(digits('계좌 110-5678-901234')).toBe('계좌 [번호]');
+    expect(digits('minji_1234 랑 minji')).toBe('[상대] 랑 [상대]');
+    expect(nameForms('minji_1234')).not.toContain('1234');
+  });
+
   it('평범한 글, ㅋㅋ·ㅠㅠ, 짧은 숫자는 그대로 둔다', () => {
     for (const text of ['ㅋㅋㅋㅋ 뭐해ㅠㅠ', '12시 30분에 3번 출구 👨‍👩‍👧', '2026년 12월 23일 어때', '응. 좋아']) {
       expect(mask(text)).toBe(text);

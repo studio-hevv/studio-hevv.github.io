@@ -12,7 +12,7 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** 전각 영숫자·기호를 반각으로. NFKC 는 ㅋㅋ·ㅠㅠ 까지 바꿔서 쓰지 않는다. */
 const halfWidth = (s: string) => s.replace(/[\uFF01-\uFF5E]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
 
-/** 이름 하나에서 본문에 나올 만한 꼴: 전체, 띄어쓰기 없이, 각 낱말, 한글 이름의 성을 뺀 이름. 한 글자는 제외. */
+/** 이름 하나에서 본문에 나올 만한 꼴: 전체, 띄어쓰기 없이, 각 낱말, 한글 이름의 성을 뺀 이름. 한 글자와 숫자뿐인 조각은 제외. */
 export function nameForms(name: string): string[] {
   const base = halfWidth(name.normalize('NFC')).trim();
   const plain = base.replace(/[^\p{L}\p{N}\s._]/gu, '').trim();
@@ -26,7 +26,7 @@ export function nameForms(name: string): string[] {
     }
   }
   for (const value of [...forms]) if (/^[가-힣]{3,4}$/.test(value)) forms.add(value.slice(1));
-  return [...forms].filter((value) => [...value].length >= 2);
+  return [...forms].filter((value) => [...value].length >= 2 && !/^\d+$/.test(value));
 }
 
 const EMAIL = /[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi;
@@ -50,8 +50,11 @@ export function createMasker(names: Names): (text: string) => string {
       .replace(/[\u200B\u200C\u2060\uFEFF]/g, '')
       .replace(EMAIL, '[이메일]')
       .replace(URL_LIKE, '[링크]')
-      .replace(HANDLE, '[계정]');
+      .replace(HANDLE, '[계정]')
+      // 번호는 이름보다 먼저 가린다. 이름에 든 숫자가 번호 가운데를 바꾸면 남은 자리가 그대로 나간다.
+      .replace(PHONE, '[전화번호]')
+      .replace(LONG_NUMBER, '[번호]');
     if (pattern) out = out.replace(pattern, (found) => marks.get(found.toLowerCase()) ?? '[이름]');
-    return out.replace(PHONE, '[전화번호]').replace(LONG_NUMBER, '[번호]');
+    return out;
   };
 }

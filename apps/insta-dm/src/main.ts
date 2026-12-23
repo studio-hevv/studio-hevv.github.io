@@ -21,6 +21,7 @@ let selected: AnalysisPartner | null = null;
 let result: ResultView | null = null;
 let relation: Relation | null = null;
 let sort: 'message' | 'recent' = 'message';
+let sampleCounted = false;
 
 function currentView(): View {
   const name = location.hash.slice(1) as View;
@@ -37,7 +38,11 @@ function show(): void {
   for (const el of document.querySelectorAll<HTMLElement>('[data-view]')) el.hidden = el.dataset.view !== section;
 
   if (view === 'result') byId('result-body').replaceChildren(...renderResult(result!));
-  if (view === 'sample') byId('result-body').replaceChildren(...renderResult(sampleResult()));
+  if (view === 'sample') {
+    byId('result-body').replaceChildren(...renderResult(sampleResult()));
+    if (!sampleCounted) track({ name: 'sample_view' });
+    sampleCounted = true;
+  }
   if (view === 'partner') renderPartners();
   if (view === 'relation') renderRelation();
   document.querySelector<HTMLDialogElement>('dialog[open]')?.close();

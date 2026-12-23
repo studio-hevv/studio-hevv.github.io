@@ -19,28 +19,41 @@ function analyticsCopy(): Plugin {
 }
 
 /**
- * 배포 페이지의 CSP. 분석 도구가 꺼져 있으면 connect-src 'none'이라
- * 페이지가 어떤 데이터도 보낼 수 없다. 개발 서버에는 넣지 않는다(HMR이 막힌다).
+ * 배포 페이지의 CSP. 앱·약관·처리방침은 connect-src 'none'이라 어떤 데이터도 보낼 수 없다.
+ * 구글 주소는 대화를 만지지 않는 측정 프레임(ga/)에만 연다. 개발 서버에는 넣지 않는다(HMR이 막힌다).
  */
 function contentSecurityPolicy(): Plugin {
   const ga = 'https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com';
-  const policy = [
+  const appPolicy = [
     "default-src 'self'",
-    analyticsOn ? "script-src 'self' https://*.googletagmanager.com" : "script-src 'self'",
+    "script-src 'self'",
     "style-src 'self'",
     "font-src 'self'",
-    analyticsOn ? `img-src 'self' data: ${ga}` : "img-src 'self' data:",
+    "img-src 'self' data:",
+    "connect-src 'none'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'none'",
+  ];
+  const framePolicy = [
+    "default-src 'none'",
+    analyticsOn ? "script-src 'self' https://www.googletagmanager.com" : "script-src 'self'",
+    "style-src 'self'",
+    analyticsOn ? `img-src ${ga}` : "img-src 'none'",
     analyticsOn ? `connect-src ${ga}` : "connect-src 'none'",
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
-  ].join('; ');
+  ];
   return {
     name: 'content-security-policy',
     apply: 'build',
-    transformIndexHtml: () => [
-      { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: policy }, injectTo: 'head-prepend' },
-    ],
+    transformIndexHtml: (_, ctx) => {
+      const policy = ctx.filename === resolve(__dirname, 'ga/index.html') ? framePolicy : appPolicy;
+      return [
+        { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: policy.join('; ') }, injectTo: 'head-prepend' },
+      ];
+    },
   };
 }
 
@@ -57,6 +70,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         terms: resolve(__dirname, 'terms/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
+        ga: resolve(__dirname, 'ga/index.html'),
       },
     },
   },

@@ -238,3 +238,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px;
   .btn, .option { transition: none; }
   .loading::before { animation: none; }
 }
+
+/* 측정용 숨은 프레임(analytics.ts). */
+.ga-frame {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  visibility: hidden;
+}

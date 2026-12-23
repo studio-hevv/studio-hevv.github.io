@@ -1,37 +1,47 @@
-// 측정 이벤트는 전부 이 모듈을 지난다. 아래 타입에 있는 것만 보낼 수 있어서,
-// 대화 원문·상대 이름·파일 이름·점수는 이벤트에 실을 자리가 없다.
+// 측정 이벤트는 전부 이 모듈을 지난다. 구글 스크립트는 앱 페이지에 넣지 않고
+// 숨은 프레임(/insta-dm/ga/)에서만 실행한다. 프레임에는 대화·이름·파일이 있는 화면이 없어서
+// 구글 애널리틱스의 자동 수집이 켜져 있어도 읽을 것이 없고, 앱이 넘기는 것은 events.ts의 값뿐이다.
 import { GA_MEASUREMENT_ID } from './config';
-import type { IngestFailReason } from './analysis/errors';
+import { MEASURED_HOST, parseEvent, type AnalyticsEvent } from './events';
 
-export type UploadFailReason = IngestFailReason | 'too_large' | 'unknown';
+export type { AnalyticsEvent, UploadFailReason } from './events';
 
-export type AnalyticsEvent =
-  | { name: 'visit' }
-  | { name: 'upload_success' }
-  | { name: 'upload_fail'; reason: UploadFailReason }
-  | { name: 'result_view' }
-  | { name: 'price_click' };
-
-type Gtag = (...args: unknown[]) => void;
+export const FRAME_PATH = '/insta-dm/ga/';
 
 export function createTracker(id: string, win: Window & typeof globalThis): (event: AnalyticsEvent) => void {
-  if (!id) return () => {};
-  const w = win as typeof win & { dataLayer?: unknown[] };
-  const queue = (w.dataLayer ??= []);
-  // gtag.js는 배열이 아니라 arguments 객체만 명령으로 처리한다.
-  const gtag: Gtag = function () {
-    queue.push(arguments);
-  };
-  gtag('js', new Date());
-  gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
-  const script = w.document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
-  w.document.head.appendChild(script);
+  if (!id || win.location.hostname !== MEASURED_HOST) return () => {};
+  let frame: HTMLIFrameElement | undefined;
+  let ready = false;
+  const waiting: AnalyticsEvent[] = [];
+  const post = (event: AnalyticsEvent) => frame?.contentWindow?.postMessage(event, win.location.origin);
 
-  return (event) => {
-    const params = event.name === 'upload_fail' ? { reason: event.reason } : {};
-    gtag('event', `insta_dm_${event.name}`, params);
+  function open(): void {
+    frame = win.document.createElement('iframe');
+    frame.className = 'ga-frame';
+    frame.title = '방문 분석';
+    frame.tabIndex = -1;
+    frame.setAttribute('aria-hidden', 'true');
+    // 프레임이 앱 주소(쿼리 포함)를 referrer로 보지 않게 한다.
+    frame.referrerPolicy = 'no-referrer';
+    frame.addEventListener('load', () => {
+      ready = true;
+      for (const event of waiting.splice(0)) post(event);
+    });
+    frame.src = FRAME_PATH;
+    win.document.body.appendChild(frame);
+  }
+
+  return (input) => {
+    // 측정이 실패해도 앱은 그대로 동작해야 한다.
+    try {
+      const event = parseEvent(input);
+      if (!event) return;
+      if (!frame) open();
+      if (ready) post(event);
+      else waiting.push(event);
+    } catch {
+      // 버린다.
+    }
   };
 }
 

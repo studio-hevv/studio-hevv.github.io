@@ -42,12 +42,22 @@ class InstaDmTests(unittest.TestCase):
                     if url and url.startswith('/'):
                         self.assertTrue((ROOT / url.lstrip('/')).is_file(), url)
 
-    def test_analytics_off_means_the_page_cannot_send_anything(self):
+    def test_only_the_measurement_frame_may_reach_google(self):
         config = (ROOT / 'apps/insta-dm/src/config.ts').read_text()
         measurement_id = re.search(r"GA_MEASUREMENT_ID: string = '([^']*)'", config).group(1)
-        policy = Document('/insta-dm/').attrs('meta', **{'http-equiv': 'Content-Security-Policy'})[0]['content']
+        for path in PAGES:
+            with self.subTest(path=path):
+                policy = Document(path).attrs('meta', **{'http-equiv': 'Content-Security-Policy'})[0]['content']
+                self.assertIn("connect-src 'none'", policy)
+                self.assertNotIn('google', policy)
+        frame = Document('/insta-dm/ga/')
+        policy = frame.attrs('meta', **{'http-equiv': 'Content-Security-Policy'})[0]['content']
+        self.assertIn("default-src 'none'", policy)
+        self.assertEqual('googletagmanager' in policy, bool(measurement_id))
+        self.assertEqual(frame.attrs('meta', name='robots')[0]['content'], 'noindex')
+        for attrs, _ in frame.scripts:
+            self.assertTrue((ROOT / attrs['src'].lstrip('/')).is_file())
         privacy = (APP / 'privacy/index.html').read_text()
-        self.assertEqual("connect-src 'none'" in policy, not measurement_id)
         self.assertEqual('Google Analytics' in privacy, bool(measurement_id), 'rebuild after changing the ID')
 
     def test_github_pages_publishes_every_built_file(self):

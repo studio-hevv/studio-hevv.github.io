@@ -7,7 +7,7 @@ export interface ResultView {
   partnerName: string;
   relation: Relation;
   report: AnalysisReport;
-  /** 가짜 데이터 예시. 가격 버튼이 없고 측정에 넣지 않는다. */
+  /** 가짜 데이터 예시. 가격 버튼이 없고, 봤다는 것은 실제 결과와 따로 센다. */
   sample: boolean;
   onPriceClick: () => void;
 }

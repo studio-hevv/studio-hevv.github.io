@@ -128,7 +128,7 @@ class SEOContractTests(unittest.TestCase):
                 self.assertTrue((ROOT / image[len(ORIGIN) + 1:]).is_file(), f'{path}: missing og:image {image}')
 
     def test_link_preview_images_are_1200x630_files(self):
-        for path in [*HOME.values(), '/brand/']:
+        for path in [*HOME.values(), *CAMERA.values(), '/brand/', '/biblical-dict/', '/gender-reveal/', '/insta-dm/']:
             with self.subTest(path=path):
                 doc = Document(path)
                 image = doc.attrs('meta', property='og:image')[0]['content']

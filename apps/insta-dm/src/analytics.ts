@@ -1,6 +1,6 @@
 // 측정 이벤트는 전부 이 모듈을 지난다. 구글 스크립트는 앱 페이지에 넣지 않고
-// 숨은 프레임(/insta-dm/ga/)에서만 실행한다. 프레임에는 대화·이름·파일이 있는 화면이 없어서
-// 구글 애널리틱스의 자동 수집이 켜져 있어도 읽을 것이 없고, 앱이 넘기는 것은 events.ts의 값뿐이다.
+// 숨은 프레임(/insta-dm/ga/)에서 실행한다. 프레임 문서에는 대화·이름·파일이 없고 앱이 넘기는 것은
+// events.ts의 값뿐이다. 다만 같은 출처라 브라우저가 앱 문서 접근을 막지는 않는다.
 import { GA_MEASUREMENT_ID } from './config';
 import { MEASURED_HOST, parseEvent, type AnalyticsEvent } from './events';
 

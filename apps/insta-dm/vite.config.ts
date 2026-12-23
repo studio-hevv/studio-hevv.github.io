@@ -19,8 +19,8 @@ function analyticsCopy(): Plugin {
 }
 
 /**
- * 배포 페이지의 CSP. 앱·약관·처리방침은 connect-src 'none'이라 어떤 데이터도 보낼 수 없다.
- * 구글 주소는 대화를 만지지 않는 측정 프레임(ga/)에만 연다. 개발 서버에는 넣지 않는다(HMR이 막힌다).
+ * 배포 페이지의 CSP. 앱·약관·처리방침 문서는 connect-src 'none'이라 그 문서의 스크립트는 요청을 보내지 못한다.
+ * 구글 주소는 측정 프레임(ga/)에만 연다. 프레임은 같은 출처라 앱 문서를 읽는 것까지 막지는 않는다. 개발 서버에는 넣지 않는다(HMR이 막힌다).
  */
 function contentSecurityPolicy(): Plugin {
   const ga = 'https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com';

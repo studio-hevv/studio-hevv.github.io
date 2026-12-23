@@ -23,7 +23,7 @@ function comingSoonSheet(): HTMLDialogElement {
     h(
       'p',
       { role: 'status' },
-      '결제되지 않았고, 연락처도 받지 않아요.' + (ANALYTICS_ENABLED ? ' 만들지 정하려고 버튼을 누른 횟수만 세요.' : '')
+      '결제되지 않았고, 연락처도 받지 않아요.' + (ANALYTICS_ENABLED ? ' 만들지 정하려고 버튼을 누른 것은 Google Analytics로 세요.' : '')
     ),
     close
   );

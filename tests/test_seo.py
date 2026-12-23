@@ -127,6 +127,18 @@ class SEOContractTests(unittest.TestCase):
                 self.assertTrue(image.startswith(ORIGIN + '/'))
                 self.assertTrue((ROOT / image[len(ORIGIN) + 1:]).is_file(), f'{path}: missing og:image {image}')
 
+    def test_link_preview_images_are_1200x630_files(self):
+        for path in [*HOME.values(), *CAMERA.values(), '/brand/', '/biblical-dict/', '/gender-reveal/', '/insta-dm/']:
+            with self.subTest(path=path):
+                doc = Document(path)
+                image = doc.attrs('meta', property='og:image')[0]['content']
+                header = (ROOT / image.removeprefix(ORIGIN + '/')).read_bytes()[:24]
+                self.assertEqual((int.from_bytes(header[16:20], 'big'), int.from_bytes(header[20:24], 'big')), (1200, 630))
+                for key, value in [('og:image:width', '1200'), ('og:image:height', '630')]:
+                    self.assertEqual(doc.attrs('meta', property=key)[0]['content'], value)
+                self.assertEqual(doc.attrs('meta', name='twitter:card')[0]['content'], 'summary_large_image')
+                self.assertEqual(doc.attrs('meta', name='twitter:image')[0]['content'], image)
+
     def test_camera_download_buttons_open_the_current_app(self):
         for path in ['/', *CAMERA.values()]:
             with self.subTest(path=path):

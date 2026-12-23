@@ -355,11 +355,13 @@ def head(lang, t, count):
   <meta property="og:title" content="{e(t['title'])}">
   <meta property="og:description" content="{e(description)}">
   <meta property="og:url" content="{ORIGIN}{path}">
-  <meta property="og:image" content="{ORIGIN}/brand/social/og-1200x630.png">
+  <meta property="og:image" content="{ORIGIN}/brand/social/og-home-v2-{lang}.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Studio HEVV">
+  <meta property="og:image:alt" content="Studio HEVV — {e(' '.join(t['h1']))}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{ORIGIN}/brand/social/og-home-v2-{lang}.png">
+  <meta name="twitter:image:alt" content="Studio HEVV — {e(' '.join(t['h1']))}">
   <link rel="preload" href="/brand/fonts/hevv-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/miniapps/{first_screen['slug']}/screen-1.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="/brand/tokens.css?v={ASSET_VERSION}">

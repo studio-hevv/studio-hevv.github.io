@@ -42,20 +42,20 @@ function fakeFrame(hostname = 'studio-hevv.com', search = '', referrer = '') {
 describe('앱 쪽 트래커', () => {
   it.each(['localhost', '127.0.0.1', 'studio-hevv.github.io', 'preview.studio-hevv.com'])('%s 에서는 프레임을 만들지 않는다', (host) => {
     const app = fakeApp(host);
-    createTracker('G-TEST', app.win)({ name: 'visit' });
+    createTracker('G-TEST', app.win)({ name: 'visit', since: 'first' });
     expect(app.appended).toEqual([]);
   });
 
   it('측정 ID가 비면 아무것도 만들지 않는다', () => {
     const app = fakeApp();
-    createTracker('', app.win)({ name: 'visit' });
+    createTracker('', app.win)({ name: 'visit', since: 'first' });
     expect(app.appended).toEqual([]);
   });
 
   it('프레임이 뜬 뒤 허용한 값만 같은 출처로 넘긴다', () => {
     const app = fakeApp();
     const track = createTracker('G-TEST', app.win);
-    track({ name: 'visit', partnerName: '홍길동' } as any);
+    track({ name: 'visit', since: 'd1_6', partnerName: '홍길동' } as any);
     track({ name: 'upload_fail', reason: 'html_export', fileName: '비밀.zip' } as any);
     track({ name: 'upload_fail', reason: '비밀.zip' } as any);
     track({ name: '홍길동' } as any);
@@ -65,7 +65,7 @@ describe('앱 쪽 트래커', () => {
     expect(app.appended).toHaveLength(1);
     expect(app.appended[0].src).toBe('/insta-dm/ga/');
     expect(app.posted).toEqual([
-      [{ name: 'visit' }, ORIGIN],
+      [{ name: 'visit', since: 'd1_6' }, ORIGIN],
       [{ name: 'upload_fail', reason: 'html_export' }, ORIGIN],
       [{ name: 'price_click' }, ORIGIN],
     ]);
@@ -76,12 +76,12 @@ describe('앱 쪽 트래커', () => {
     app.win.document.createElement = () => {
       throw new Error('blocked');
     };
-    expect(() => createTracker('G-TEST', app.win)({ name: 'visit' })).not.toThrow();
+    expect(() => createTracker('G-TEST', app.win)({ name: 'visit', since: 'first' })).not.toThrow();
   });
 });
 
 describe('parseEvent', () => {
-  it.each([null, 'visit', 7, {}, { name: 'toString' }, { name: '__proto__' }, { name: ['visit'] }, { name: 'upload_fail' }, { name: 'upload_fail', reason: 'constructor' }])(
+  it.each([null, 'visit', 7, {}, { name: 'toString' }, { name: '__proto__' }, { name: ['visit'] }, { name: 'upload_fail' }, { name: 'visit' }, { name: 'visit', since: '2026-12-29' }, { name: 'result_view', run: '이새봄' }, { name: 'result_view', since: 'first' }, { name: 'upload_fail', reason: 'constructor' }])(
     '%j 는 버린다',
     (value) => expect(parseEvent(value)).toBeNull()
   );
@@ -94,16 +94,18 @@ describe('측정 프레임', () => {
     frame.send({ name: 'upload_success', score: 87, partnerName: '홍길동' });
     frame.send({ name: 'upload_fail', reason: 'json_parse', fileName: '비밀.zip' });
     frame.send({ name: 'upload_fail', reason: '홍길동' });
-    frame.send({ name: 'result_view' });
+    frame.send({ name: 'result_view', run: 'other_partner', partner: '홍길동' });
+    frame.send({ name: 'reuse', used: '2026-12-29' });
     frame.send({ name: 'sample_view' });
     frame.send({ name: 'page_view', page_title: '홍길동' });
-    frame.send({ name: 'visit' }, { origin: 'https://evil.example' });
-    frame.send({ name: 'visit' }, { source: {} });
+    frame.send({ name: 'visit', since: 'first' }, { origin: 'https://evil.example' });
+    frame.send({ name: 'visit', since: 'first' }, { source: {} });
 
     expect(frame.events()).toEqual([
       ['event', 'insta_dm_upload_success', { app_surface: 'web' }],
       ['event', 'insta_dm_upload_fail', { app_surface: 'web', reason: 'json_parse' }],
-      ['event', 'insta_dm_result_view', { app_surface: 'web' }],
+      ['event', 'insta_dm_result_view', { app_surface: 'web', run: 'other_partner' }],
+      ['event', 'insta_dm_reuse', { app_surface: 'web' }],
       ['event', 'insta_dm_sample_view', { app_surface: 'web' }],
     ]);
     const commands = frame.commands();

@@ -10,8 +10,8 @@
   <title>개인정보 안내 — 인스타 DM 분석</title>
   <meta name="description" content="인스타 DM 분석 웹앱이 어떤 정보를 어떻게 다루는지 안내합니다.">
   <link rel="canonical" href="https://studio-hevv.com/insta-dm/privacy/">
-  <script type="module" crossorigin src="/insta-dm/assets/doc-kT-eMo9f.js"></script>
-  <link rel="stylesheet" crossorigin href="/insta-dm/assets/style-Dj938ztY.css">
+  <script type="module" crossorigin src="/insta-dm/assets/doc-Lf72QvI5.js"></script>
+  <link rel="stylesheet" crossorigin href="/insta-dm/assets/style-xXBF4r8p.css">
 </head>
 <body class="doc-page">
   <header class="site-header wrap">
@@ -20,13 +20,15 @@
   <main class="wrap doc">
     <p><a href="/insta-dm/">← 인스타 DM 분석</a></p>
     <h1>인스타 DM 분석 개인정보 안내</h1>
-    <p class="muted">시행일 2026-12-23</p>
+    <p class="muted">시행일 2026-12-29</p>
 
     <h2>1. 올린 파일과 분석 결과</h2>
     <p>ZIP 파일과 그 안의 대화 내용, 상대 이름·계정, 파일 이름, 분석 결과는 이용자의 브라우저 안에서만 처리합니다. 운영사 서버나 외부 서비스로 보내지 않고, 브라우저 저장소에도 남기지 않습니다. 탭을 닫거나 새로고침하면 사라집니다.</p>
 
     <h2>2. 브라우저에 저장하는 것</h2>
-    <p>안내 마지막의 "요청했어요"를 누르면, 다시 왔을 때 업로드 화면부터 보여주기 위한 표시 하나만 브라우저 저장소(localStorage)에 남깁니다. 업로드에 성공하면 지웁니다. 브라우저의 사이트 데이터 삭제로도 지울 수 있습니다. 이와 별도로 Google Analytics가 아래 3항의 쿠키를 저장합니다.</p>
+    <p>안내 마지막의 "요청했어요"를 누르면, 다시 왔을 때 업로드 화면부터 보여주기 위한 표시 하나를 브라우저 저장소(localStorage)에 남깁니다. 업로드에 성공하면 지웁니다.</p>
+    <p>다시 와서 또 쓰는지 세려고 마지막 방문 날짜와 마지막 분석 날짜, 이 두 날짜도 같은 저장소에 남깁니다. 날짜 자체는 보내지 않고 아래 3항의 구간으로 바꿔서만 보냅니다. 이와 별도로 Google Analytics가 3항의 쿠키를 저장합니다.</p>
+    <p>모두 브라우저의 사이트 데이터 삭제로 지울 수 있습니다.</p>
 
     <h2>3. 방문 분석</h2>
 
@@ -34,6 +36,7 @@
     <p><strong>이 서비스가 보내는 것</strong></p>
     <ul>
       <li>방문, 업로드 성공, 업로드 실패(미리 정한 사유 코드만), 내 파일의 결과 확인, 예시 결과 확인, 상세 리포트 버튼 클릭</li>
+      <li>다시 온 것과 다시 분석한 것: 며칠 만에 왔는지(처음, 같은 날, 1~6일, 7~27일, 28일 이상, 알 수 없음), 분석이 처음인지 다른 날·새로 올린 파일·다른 상대·같은 상대·같은 날에 다시 한 것인지(알 수 없음 포함). 어떤 파일이나 상대인지는 보내지 않습니다.</li>
       <li>웹앱에서 보냈다는 고정 표시, 고정된 페이지 주소와 제목</li>
       <li>들어온 사이트의 도메인, 주소에 붙은 유입 표시(utm_source·utm_medium·utm_campaign 중 정해진 형식의 값)</li>
     </ul>

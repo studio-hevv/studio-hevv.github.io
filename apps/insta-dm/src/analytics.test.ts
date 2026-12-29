@@ -96,7 +96,6 @@ describe('측정 프레임', () => {
     frame.send({ name: 'upload_fail', reason: '홍길동' });
     frame.send({ name: 'result_view', run: 'other_partner', partner: '홍길동' });
     frame.send({ name: 'reuse', used: '2026-12-29' });
-    frame.send({ name: 'promo_click', href: 'https://example.com' });
     frame.send({ name: 'sample_view' });
     frame.send({ name: 'page_view', page_title: '홍길동' });
     frame.send({ name: 'visit', since: 'first' }, { origin: 'https://evil.example' });
@@ -107,7 +106,6 @@ describe('측정 프레임', () => {
       ['event', 'insta_dm_upload_fail', { app_surface: 'web', reason: 'json_parse' }],
       ['event', 'insta_dm_result_view', { app_surface: 'web', run: 'other_partner' }],
       ['event', 'insta_dm_reuse', { app_surface: 'web' }],
-      ['event', 'insta_dm_promo_click', { app_surface: 'web' }],
       ['event', 'insta_dm_sample_view', { app_surface: 'web' }],
     ]);
     const commands = frame.commands();

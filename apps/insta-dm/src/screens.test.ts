@@ -1,12 +1,9 @@
 // @vitest-environment jsdom
 // 결과 화면에서 빠지면 안 되는 안내를 본다.
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { analyzeThread } from './analysis/report';
 import type { AnalysisReport } from './analysis/report-types';
 import { FAIL_MESSAGES } from './load';
-import { PROMO } from './promo';
 import { renderResult } from './result';
 import { sampleThread, SAMPLE_ME, SAMPLE_PARTNER } from './sample';
 
@@ -15,7 +12,7 @@ const report = analyzeThread(sampleThread(), SAMPLE_ME, { mode: 'romance', stage
 function render(score: Partial<AnalysisReport['score']> = {}, sample = false, onPriceClick = () => {}): HTMLElement {
   const root = document.createElement('div');
   root.append(
-    ...renderResult({ partnerName: SAMPLE_PARTNER, relation: 'crush', report: { ...report, score: { ...report.score, ...score } }, sample, onPriceClick, promo: { onView: () => {}, onClick: () => {} } })
+    ...renderResult({ partnerName: SAMPLE_PARTNER, relation: 'crush', report: { ...report, score: { ...report.score, ...score } }, sample, onPriceClick })
   );
   return root;
 }
@@ -45,18 +42,6 @@ describe('결과 화면', () => {
     expect(root.querySelector('dialog')!.textContent).toContain('결제되지 않았고');
     expect(render({}, true).querySelector('#price')).toBeNull();
     expect(render({}, true).textContent).toContain('가짜 대화');
-  });
-});
-
-describe('다른 앱 카드', () => {
-  it('내 결과에만 있고, 주소는 홈에 있는 것과 같고, 새 탭에서 연다', () => {
-    const card = render().querySelector<HTMLAnchorElement>('.promo')!;
-    const home = readFileSync(resolve(__dirname, '../../../index.html'), 'utf8');
-    expect(home).toContain(`href="${PROMO.href}" rel="noopener" aria-label="토스에서 열기: ${PROMO.name}"`);
-    expect(home).toContain(PROMO.icon);
-    expect(card.getAttribute('href')).toBe(PROMO.href);
-    expect(card.target).toBe('_blank');
-    expect(render({}, true).querySelector('.promo')).toBeNull();
   });
 });
 

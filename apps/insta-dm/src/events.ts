@@ -17,9 +17,7 @@ export type AnalyticsEvent =
   | { name: 'result_view'; run: Run }
   | { name: 'reuse' }
   | { name: 'sample_view' }
-  | { name: 'price_click' }
-  | { name: 'promo_view' }
-  | { name: 'promo_click' };
+  | { name: 'price_click' };
 
 /** 측정은 이 주소에서만 켠다. */
 export const MEASURED_HOST = 'studio-hevv.com';
@@ -33,8 +31,6 @@ const NAMES: Record<AnalyticsEvent['name'], true> = {
   reuse: true,
   sample_view: true,
   price_click: true,
-  promo_view: true,
-  promo_click: true,
 };
 
 const REASONS: Record<UploadFailReason, true> = {

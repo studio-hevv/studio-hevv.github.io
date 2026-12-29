@@ -29,19 +29,6 @@ let sort: 'message' | 'recent' = 'message';
 let sampleCounted = false;
 /** 이 탭에서 성공한 업로드 수. 다른 파일로 다시 했는지 구분할 때만 쓴다. */
 let uploads = 0;
-// 카드는 페이지를 연 동안 본 것 한 번, 누른 것 한 번만 센다.
-let promoSeen = false;
-let promoClicked = false;
-const promo = {
-  onView: () => {
-    if (!promoSeen) track({ name: 'promo_view' });
-    promoSeen = true;
-  },
-  onClick: () => {
-    if (!promoClicked) track({ name: 'promo_click' });
-    promoClicked = true;
-  },
-};
 
 function currentView(): View {
   const name = location.hash.slice(1) as View;
@@ -87,7 +74,6 @@ function sampleResult(): ResultView {
     report: analyzeThread(sampleThread(), SAMPLE_ME, relationContext('crush')),
     sample: true,
     onPriceClick: () => {},
-    promo,
   };
 }
 
@@ -206,7 +192,6 @@ function analyze(relation: Relation): void {
       if (!priceCounted) track({ name: 'price_click' });
       priceCounted = true;
     },
-    promo,
   };
   for (const event of resultEvents(uploads, selected.id)) track(event);
   go('result');

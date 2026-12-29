@@ -3,17 +3,15 @@ import { ANALYTICS_ENABLED } from './analytics';
 import { closable } from './dialogs';
 import { h } from './dom';
 import { pairStage } from './pair';
-import { promoCard, type PromoCounts } from './promo';
 import { coverTitle, previewHook, relationContext, type Relation } from './present';
 
 export interface ResultView {
   partnerName: string;
   relation: Relation;
   report: AnalysisReport;
-  /** 가짜 데이터 예시. 가격 버튼과 다른 앱 카드가 없고, 봤다는 것은 실제 결과와 따로 센다. */
+  /** 가짜 데이터 예시. 가격 버튼이 없고, 봤다는 것은 실제 결과와 따로 센다. */
   sample: boolean;
   onPriceClick: () => void;
-  promo: PromoCounts;
 }
 
 /** 결과 화면에 보여 주는 사실(analysis/facts.ts의 key)과 짧은 이름 */
@@ -78,5 +76,5 @@ export function renderResult(view: ResultView): Node[] {
   });
   const links = h('p', { class: 'links' }, h('a', { class: 'link', href: '#partner' }, '다른 상대'), h('a', { class: 'link', href: '#upload' }, '다른 파일'));
   const veil = h('div', { class: 'veil', 'aria-hidden': 'true' });
-  return [...nodes, h('div', { class: 'paid' }, veil, h('h3', {}, previewHook(report)), price, links), promoCard(view.promo), sheet];
+  return [...nodes, h('div', { class: 'paid' }, veil, h('h3', {}, previewHook(report)), price, links), sheet];
 }

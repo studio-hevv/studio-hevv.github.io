@@ -18,14 +18,15 @@ export async function loadExport(file: Pick<Blob, 'size' | 'arrayBuffer'>): Prom
   }
 }
 
-export const FAIL_MESSAGES: Record<UploadFailReason, string> = {
-  not_a_zip: 'ZIP 파일을 열지 못했어요. 인스타그램에서 받은 .zip 파일을 압축을 풀지 말고 그대로 올려 주세요.',
-  too_many_files: '파일 안의 항목이 너무 많아요. 내보낼 때 ‘메시지’만 선택하고 기간을 줄여서 다시 받아 주세요.',
-  too_large_unzipped: '대화 데이터를 풀면 너무 커서 이 브라우저에서 읽을 수 없어요. 내보낼 때 기간을 줄여서 다시 받아 주세요.',
-  html_export: 'HTML 형식으로 내보낸 파일이에요. 내보낼 때 형식을 ‘JSON’으로 바꿔서 다시 받아 주세요.',
-  no_messages: '파일 안에 DM이 없어요. 내보낼 때 ‘메시지’를 선택하고 형식은 ‘JSON’으로 해 주세요.',
-  json_parse: '파일 안의 대화 데이터가 손상됐어요. 내보내기를 다시 받아 주세요.',
-  no_partners: '1:1 대화를 찾지 못했어요. 단체방만 있는 파일은 분석할 수 없어요.',
-  too_large: '파일이 1GB를 넘어요. 내보낼 때 ‘메시지’만 선택하고 기간을 줄여서 다시 받아 주세요.',
-  unknown: '파일을 읽지 못했어요. 인스타그램에서 받은 JSON 형식 ZIP인지 확인해 주세요.',
+/** 실패 화면의 제목(무슨 일인지)과 한 줄(무엇을 하면 되는지) */
+export const FAIL_MESSAGES: Record<UploadFailReason, { title: string; fix: string }> = {
+  not_a_zip: { title: 'ZIP을 열 수 없어요', fix: '압축을 풀지 말고 받은 그대로 올려 주세요' },
+  too_many_files: { title: '파일이 너무 많아요', fix: '‘메시지’만 골라 기간을 줄여 다시 받아 주세요' },
+  too_large_unzipped: { title: '대화가 너무 많아요', fix: '기간을 줄여 다시 받아 주세요' },
+  html_export: { title: 'HTML 파일이에요', fix: '형식을 JSON으로 바꿔 다시 받아 주세요' },
+  no_messages: { title: 'DM이 없는 파일이에요', fix: '‘메시지’를 골라 JSON으로 다시 받아 주세요' },
+  json_parse: { title: '파일이 손상됐어요', fix: '내보내기를 다시 받아 주세요' },
+  no_partners: { title: '1:1 대화가 없어요', fix: '단체방만으로는 분석할 수 없어요' },
+  too_large: { title: '1GB가 넘는 파일이에요', fix: '‘메시지’만 골라 기간을 줄여 다시 받아 주세요' },
+  unknown: { title: '파일을 읽지 못했어요', fix: '인스타에서 받은 JSON 형식 ZIP인지 확인해 주세요' },
 };

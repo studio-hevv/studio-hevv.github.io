@@ -1,4 +1,6 @@
 """Validate the published Insta DM web app in insta-dm/ (built from apps/insta-dm)."""
+import html
+import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -27,6 +29,28 @@ class InstaDmTests(unittest.TestCase):
         self.assertTrue((ROOT / image.removeprefix(ORIGIN + '/')).is_file())
         locs = [e.text for e in ET.parse(ROOT / 'sitemap.xml').getroot().iter() if e.tag.endswith('loc')]
         self.assertIn(ORIGIN + '/insta-dm/', locs)
+
+    def test_folded_faq_matches_its_structured_data_and_names_the_search_term(self):
+        text = (APP / 'index.html').read_text()
+        blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)]
+        faq = next(b for b in blocks if b['@type'] == 'FAQPage')['mainEntity']
+        folded = ''.join(re.findall(r'<details>.*?</details>', text, re.S))
+        shown = [(html.unescape(q), html.unescape(a)) for q, a in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', folded, re.S)]
+        self.assertEqual(shown, [(q['name'], q['acceptedAnswer']['text']) for q in faq])
+        self.assertRegex(folded, r'<h2>[^<]*인스타 DM 분석')
+
+    def test_legal_pages_and_trademark_notice_are_reachable_from_footer_and_dialog(self):
+        text = (APP / 'index.html').read_text()
+        for pattern in [r'<footer>.*?</footer>', r'<dialog id="privacy".*?</dialog>']:
+            part = re.search(pattern, text, re.S).group(0)
+            with self.subTest(part=part[:20]):
+                self.assertIn('href="/insta-dm/terms/"', part)
+                self.assertIn('href="/insta-dm/privacy/"', part)
+                self.assertIn('Instagram은 Meta Platforms, Inc.의 상표', part)
+
+    def test_font_license_is_published_with_the_font(self):
+        self.assertTrue(list(APP.glob('assets/hevv-dm-sans-*.woff2')))
+        self.assertIn('SIL OPEN FONT LICENSE', (APP / 'licenses/SUIT-OFL.txt').read_text())
 
     def test_no_third_party_scripts_and_local_assets_resolve(self):
         for path in PAGES:

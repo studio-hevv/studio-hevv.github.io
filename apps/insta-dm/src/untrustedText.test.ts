@@ -34,11 +34,11 @@ describe('DM에서 온 문자열', () => {
     const root = document.createElement('div');
     root.append(
       ...partnerItems(data.partners, data.partners, () => {}),
-      ...renderResult({ partnerName: partner.name, relation: 'crush', report, sample: false, onPriceClick: () => {} })
+      ...renderResult({ partnerName: partner.name, relation: 'crush', report, sample: false, onPriceClick: () => {}, promo: { onView: () => {}, onClick: () => {} } })
     );
     root.querySelector<HTMLButtonElement>('#price')!.click();
 
-    expect(root.querySelectorAll('img, script, svg, iframe')).toHaveLength(0);
+    expect(root.querySelectorAll('img:not(.promo > img), script, svg, iframe')).toHaveLength(0);
     expect([...root.querySelectorAll('*')].flatMap((el) => el.getAttributeNames()).filter((a) => a.startsWith('on'))).toEqual([]);
     expect(root.textContent).toContain(partner.name);
   });

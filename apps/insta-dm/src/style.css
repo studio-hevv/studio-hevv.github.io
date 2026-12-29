@@ -179,6 +179,12 @@ svg text { font: 500 32px var(--voice); fill: var(--deep); }
 .veil { aspect-ratio: 350 / 165; background: url(./assets/veil.webp) center/100% 100% no-repeat; }
 .paid h3 { margin: 24px 0 20px; }
 .paid .links { margin-top: 8px; }
+.promo { display: flex; align-items: center; gap: 14px; min-height: 76px; margin-top: 40px; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.promo img { flex: none; border-radius: 13px; }
+.promo span { flex: 1; min-width: 0; }
+.promo strong { display: block; font-weight: 500; letter-spacing: -.02em; }
+.promo small { color: var(--mauve); font-size: var(--t4); font-weight: 450; }
+.promo .open { flex: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 dialog { width: min(100%, 430px); max-width: none; margin: auto auto 0; padding: 32px 24px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 32px 32px 0 0; background: #fff; color: var(--deep); }
 dialog::backdrop { background: rgb(58 53 101 / .45); }

@@ -87,16 +87,17 @@ class SEOContractTests(unittest.TestCase):
                 self.assertEqual(doc.attrs('meta', **{'http-equiv': 'refresh'})[0]['content'], f'0; url={target}')
                 self.assertIn(target, {a.get('href') for a in doc.attrs('a')})
 
-    def test_old_selah_documents_stay_readable_and_name_the_new_address(self):
-        """The app and the store listings link to these URLs, so the text stays here; search engines get the new address."""
+    def test_old_selah_documents_send_visitors_to_the_same_page_on_the_selah_site(self):
+        """Old app versions (1.11.5 and earlier) still open these URLs. The text lives only on selah.studio-hevv.com."""
         for old, new in SELAH.items():
             for name in SELAH_DOCS:
                 with self.subTest(path=old + name):
                     doc = Document(f'{old}{name}/')
-                    self.assertEqual(doc.attrs('link', rel='canonical')[0]['href'], f'{SELAH_ORIGIN}{new}{name}/')
-                    self.assertFalse(doc.attrs('meta', **{'http-equiv': 'refresh'}))
-                    text = (ROOT / old.strip('/') / name / 'index.html').read_text()
-                    self.assertGreater(len(text), 3000, 'the document body must still be published here')
+                    target = f'{SELAH_ORIGIN}{new}{name}/'
+                    self.assertEqual(doc.attrs('link', rel='canonical')[0]['href'], target)
+                    self.assertEqual(doc.attrs('meta', **{'http-equiv': 'refresh'})[0]['content'], f'0; url={target}')
+                    self.assertIn(target, {a.get('href') for a in doc.attrs('a')})
+                    self.assertIn(f'location.replace("{target}" + location.search + location.hash)', ''.join(body for _, body in doc.scripts))
 
     def test_home_is_the_generated_page(self):
         # The four home pages are written by tools/build_home.py; a hand edit would be lost on the next run.
